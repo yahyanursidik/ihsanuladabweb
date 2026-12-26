@@ -1,0 +1,24 @@
+---
+/** A classroom before the lesson: the school drawn on the board, seats ready in rows. */
+const nodes = [[930, 170], [930, 330], [1450, 170], [1450, 330]];
+---
+<rect width="1600" height="800" fill="var(--art-navy)" /><path d="M0 0h1600v560H0z" fill="var(--art-navy-low)" />
+<path d="M840 70h700v380H840z" fill="var(--art-floor)" /><path d="M856 86h668v348H856z" fill="var(--art-green)" />
+<g fill="none" stroke="var(--art-paper)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M1080 330v-96l110-70 110 70v96zM1062 246l128-82 128 82" /><path d="M1168 330v-46h44v46M1110 264h30v30h-30zM1240 264h30v30h-30zM1190 164v-46h34l-10 13 10 13h-34" />
+  <path d="M966 180l96 40M966 322l96-20M1414 180l-96 40M1414 322l-96-20" stroke-dasharray="2 15" />
+  <path d="M1030 384c100 20 220 20 320 0" stroke="var(--art-gold)" />
+</g>
+{nodes.map(([x, y]) => <circle cx={x} cy={y} r="42" fill="none" stroke="var(--art-gold)" stroke-width="6" />)}
+<g fill="none" stroke="var(--art-paper)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M908 178c8-8 16-8 22 0 6-8 14-8 22 0v-20c-8-8-16-8-22 0-6-8-14-8-22 0z" /><path class="keep" d="M912 346v-14M924 346v-26M936 346v-18M948 346v-36" /><path d="M1450 150l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" /><path class="keep" d="M1432 330l12 12 24-26" />
+</g>
+<path d="M880 434h620v14H880z" fill="var(--art-wood)" /><path d="M1290 424h40v10h-40z" fill="var(--art-paper)" /><path d="M1342 426h26v8h-26z" fill="var(--art-gold)" /><path d="M1400 416h64v18h-64z" fill="var(--art-berry)" />
+<g class="keep"><circle cx="760" cy="150" r="52" fill="var(--art-paper)" stroke="var(--art-gold)" stroke-width="9" /><path d="M760 118v32l22 14" fill="none" stroke="var(--art-line)" stroke-width="6" stroke-linecap="round" /></g>
+<path d="M0 560h1600v240H0z" fill="var(--art-wood-deep)" /><path d="M0 560h1600v10H0z" fill="var(--art-soil)" />
+{/* teacher's table */}
+<path d="M1060 500h280v16h-280z" fill="var(--art-wall-warm)" /><path d="M1076 516h248v76h-248z" fill="var(--art-wood)" /><path d="M1100 474h70v26h-70z" fill="var(--art-cyan)" /><path d="M1106 456h58v18h-58z" fill="var(--art-gold)" /><path d="M1278 470h30l-4 30h-22z" fill="var(--art-paper)" /><path d="M1293 470c-3-22-14-28-24-30 2 18 10 28 24 30zm0 0c0-24 8-34 20-38 2 18-6 32-20 38z" fill="var(--art-leaf)" />
+{/* rows of desks */}
+{[[820, 610, 0.8], [1080, 610, 0.8], [1340, 610, 0.8], [720, 700, 1.12], [1080, 700, 1.12], [1440, 700, 1.12]].map(([x, y, s], i) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 0h200v16H0z" fill="var(--art-floor)" /><path d="M10 16h180v28H10z" fill="var(--art-wood)" /><path d="M20 44v66M180 44v66" stroke="var(--art-floor)" stroke-width="11" /><path d="M62-6c14-10 26-9 38 0 12-9 24-10 38 0v6H62z" fill="var(--art-paper)" /><path d="M150-14h32v14h-32z" fill={['var(--art-berry)', 'var(--art-gold)', 'var(--art-leaf)'][i % 3]} /><path d="M44 66h112v18H44z" fill={['var(--art-cyan)', 'var(--art-green)', 'var(--art-roof)'][i % 3]} /><path d="M56 84v36M144 84v36" stroke="var(--art-line)" stroke-width="8" /></g>
+))}

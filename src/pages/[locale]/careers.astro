@@ -1,0 +1,9 @@
+---
+import LocalCareers from '../../components/site/LocalCareers.astro';
+import { otherLocales } from '../../i18n/routes';
+
+export const getStaticPaths = () => otherLocales.map((locale) => ({ params: { locale } }));
+const { locale } = Astro.params as { locale: (typeof otherLocales)[number] };
+---
+
+<LocalCareers locale={locale} />

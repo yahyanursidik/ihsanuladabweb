@@ -1,0 +1,14 @@
+---
+/** A pair of house sandals, 40 x 34 units, seen from the step above. */
+interface Props { x: number; y: number; scale?: number; sole?: string; strap?: string }
+const { x, y, scale = 1, sole = 'var(--art-wood)', strap = 'var(--art-line)' } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y}) scale(${scale})`}>
+  {[0, 21].map((offset) => (
+    <g transform={`translate(${offset} 0)`}>
+      <path d="M9 0c6 0 8 6 7.500 13S14 22 15 27s-2 8-6 8-7-3-6-8 0-7-1-14S3 0 9 0z" fill={sole} />
+      <path d="M9 7c-1 5-4 7-6.500 9M9 7c1 5 4 7 6.500 8" fill="none" stroke={strap} stroke-width="3" stroke-linecap="round" />
+    </g>
+  ))}
+</g>

@@ -1,0 +1,62 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import HeroScene from '../illustrations/HeroScene.astro';
+import HouseScene from '../illustrations/HouseScene.astro';
+import LegalRecord from './LegalRecord.astro';
+import Nonprofit from './Nonprofit.astro';
+import { homeCopy, localeMeta, type Locale } from '../../i18n/home';
+import { localHref } from '../../i18n/routes';
+import { localText } from '../../i18n/site';
+
+/** English or Arabic summary of the About page. */
+interface Props { locale: Exclude<Locale, 'id'> }
+const { locale } = Astro.props;
+const t = localText[locale].about;
+const home = homeCopy[locale];
+---
+
+<HomeLayout locale={locale} page="/tentang-kami/" title={t.title} description={t.description}>
+  <main id="konten">
+    <section class="hero hero--page scene-hero scene-hero--about" aria-labelledby="about-title">
+      <HeroScene name="about" label="" mirror={locale === 'ar'} />
+      <div class="wrap">
+        <div class="hero__copy">
+          <h1 id="about-title">{t.h1}</h1>
+          <p>{t.lead}</p>
+          <div class="actions">
+            <a class="button button--gold" href="#legalitas">{home.hero.secondary}</a>
+            <a class="button button--line" href="#nirlaba">{home.nav.nonprofit}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split split--center" aria-labelledby="house-title">
+      <div class="split__lead">
+        <h2 id="house-title">{t.houseTitle}</h2>
+        <p>{t.houseBody}</p>
+        <a class="text-link" href={localHref('/program/', locale)}>{t.houseLink}</a>
+      </div>
+      <HouseScene copy={home} base={localeMeta[locale].path} />
+    </section>
+
+    <section class="tint" aria-labelledby="mission-title">
+      <div class="wrap split">
+        <div class="split__lead"><h2 id="mission-title">{t.missionTitle}</h2></div>
+        <ul class="topics">{t.mission.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section id="nirlaba" aria-labelledby="nonprofit-title"><Nonprofit locale={locale} /></section>
+    <section class="ia-legal-band" id="legalitas" aria-labelledby="legal-title"><LegalRecord locale={locale} board /></section>
+
+    <section class="wrap split" aria-labelledby="values-title">
+      <div class="split__lead">
+        <h2 id="values-title">{t.valuesTitle}</h2>
+        <p>{t.team}</p>
+        <a class="text-link" href="/tentang-kami/#tim" hreflang="id">{t.teamLink}</a>
+      </div>
+      <ul class="topics">{t.values.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ul>
+    </section>
+  </main>
+</HomeLayout>

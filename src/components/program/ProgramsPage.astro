@@ -1,0 +1,32 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import ProgramFinder from '../ProgramFinder.astro';
+import FoundationNote from '../site/FoundationNote.astro';
+import { contactUrl, foundation } from '../../data/foundation';
+import { homeCopy, type Locale } from '../../i18n/home';
+
+/** Every programme on one page, with search and a choice of audience. */
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = homeCopy[locale];
+const consult = t.support.ways.find((way) => way.kind === 'consult')!;
+---
+
+<HomeLayout locale={locale} page="/program/" title={`${t.nav.programs} | ${t.meta.title.split(':')[0]}`} description={`${t.catalogue.body} ${t.meta.description}`}>
+  <main id="konten">
+    <section class="wrap programs" aria-labelledby="programs-title">
+      <header class="section-head">
+        <h1 id="programs-title">{t.catalogue.title}</h1>
+        <p>{t.catalogue.body} {t.catalogue.languageNote}</p>
+      </header>
+      <ProgramFinder locale={locale} />
+    </section>
+    <section class="tint">
+      <div class="wrap"><ul class="next">
+        <li><h2>{consult.title}</h2><p>{consult.body}</p><a class="button button--green" href={contactUrl(t.nav.contactMessage)}>{consult.action}</a></li>
+        <li><h2>{t.catalogue.formsTitle}</h2><p>{t.catalogue.formsBody}</p><a class="text-link" href={foundation.links}>{t.nav.forms}</a></li>
+      </ul></div>
+    </section>
+    <FoundationNote locale={locale} />
+  </main>
+</HomeLayout>

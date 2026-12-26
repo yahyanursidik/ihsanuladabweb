@@ -1,0 +1,118 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import LegalRecord from '../site/LegalRecord.astro';
+import Nonprofit from '../site/Nonprofit.astro';
+import Emblem from '../illustrations/Emblem.astro';
+import Doorstep from '../illustrations/Doorstep.astro';
+import Hills from '../illustrations/Hills.astro';
+import HouseScene from '../illustrations/HouseScene.astro';
+import Pavilion from '../illustrations/Pavilion.astro';
+import Room from '../illustrations/Room.astro';
+import { contactUrl } from '../../data/foundation';
+import { getProgram } from '../../data/programs';
+import { homeCopy, type EducatorId, type Locale, type RoomId } from '../../i18n/home';
+import { localHref } from '../../i18n/routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = homeCopy[locale];
+const rooms: RoomId[] = ['iapa', 'father', 'fitrah', 'hbl', 'deenup', 'ushuluna'];
+const educators: EducatorId[] = ['hta', 'pkgq', 'iaiee'];
+const ways = {
+  consult: contactUrl(t.nav.contactMessage),
+  volunteer: localHref('/karir-pengabdian/', locale),
+  give: contactUrl(t.support.giveMessage),
+};
+---
+
+<HomeLayout locale={locale} page="/" title={t.meta.title} description={t.meta.description} imageAlt={t.meta.ogAlt}>
+
+    <main id="konten">
+      <section class="hero" aria-labelledby="hero-title">
+        <Hills />
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <h1 id="hero-title">{t.hero.title}</h1>
+            <p>{t.hero.lead}</p>
+            <div class="actions">
+              <a class="button button--gold" href="#keluarga">{t.hero.primary}</a>
+              <a class="button button--line" href="#legalitas">{t.hero.secondary}</a>
+            </div>
+          </div>
+          <figure class="hero__art">
+            <HouseScene copy={t} />
+            <figcaption>{t.hero.art}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="nirlaba" aria-labelledby="nonprofit-title"><Nonprofit locale={locale} /></section>
+
+      <section class="family" id="keluarga" aria-labelledby="family-title">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="family-title">{t.family.title}</h2>
+            <p>{t.family.body}</p>
+          </header>
+          <div class="rooms" id="program">
+            {rooms.map((id) => {
+              const room = t.family.rooms[id];
+              const program = getProgram(id);
+              return (
+                <article class:list={['room', `room--${id}`]} id={`ruang-${id}`}>
+                  <Room name={id} stones={t.stones} class="room__art" />
+                  <div class="room__copy">
+                    <h3>{room.room}</h3>
+                    <p class="room__who">{room.who}</p>
+                    <p>{room.need}</p>
+                    <a class="text-link" href={localHref(program.href, locale)}>{t.family.more} <bdi>{program.name}</bdi></a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section class="educators" id="pendidik" aria-labelledby="educators-title">
+        <div class="wrap educators__grid">
+          <Pavilion label={t.educators.art} />
+          <div>
+            <h2 id="educators-title">{t.educators.title}</h2>
+            <p>{t.educators.body}</p>
+            <ul>
+              {educators.map((id) => (
+                <li><a href={localHref(getProgram(id).href, locale)}><Emblem name={id} size={56} /><strong><bdi>{getProgram(id).name}</bdi></strong><span>{t.educators.items[id]}</span></a></li>
+              ))}
+            </ul>
+            <div class="actions"><a class="button button--green" href={localHref('/program/', locale)}>{t.nav.allPrograms}</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap steps" id="cara-belajar" aria-labelledby="steps-title">
+        <h2 id="steps-title">{t.steps.title}</h2>
+        <ol>
+          {t.steps.items.map((step) => <li><h3>{step.title}</h3><p>{step.body}</p></li>)}
+        </ol>
+      </section>
+
+      <section class="ia-legal-band" id="legalitas" aria-labelledby="legal-title"><LegalRecord locale={locale} /></section>
+
+      <section class="wrap support" id="dukung" aria-labelledby="support-title">
+        <div class="support__copy">
+          <h2 id="support-title">{t.support.title}</h2>
+          <p>{t.support.body}</p>
+          <ul>
+            {t.support.ways.map((way) => (
+              <li>
+                <div><h3>{way.title}</h3><p>{way.body}</p></div>
+                <a class="text-link" href={ways[way.kind]}>{way.action}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Doorstep label={t.support.art} />
+      </section>
+    </main>
+</HomeLayout>

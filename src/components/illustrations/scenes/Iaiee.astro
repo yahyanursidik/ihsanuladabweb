@@ -1,0 +1,23 @@
+---
+/** A school that is half drawing, half building: quality moves from plan to daily practice. */
+---
+<rect width="1600" height="800" fill="var(--art-navy)" />
+<g stroke="var(--art-navy-low)" stroke-width="2">{Array.from({ length: 33 }, (_, i) => <path d={`M${i * 50} 0v800`} />)}{Array.from({ length: 16 }, (_, i) => <path d={`M0 ${i * 50}h1600`} />)}</g>
+<path d="M1190 0h410v800h-410z" fill="var(--art-navy-low)" /><circle cx="1440" cy="180" r="84" fill="var(--art-gold)" /><circle cx="1440" cy="180" r="62" fill="var(--art-glow)" />
+<path d="M1190 600c120-60 260-70 410-30v230h-410z" fill="var(--art-hill-far)" />
+{/* the plan */}
+<g fill="none" stroke="var(--art-blue-soft)" stroke-width="5" stroke-linejoin="round">
+  <path d="M1190 320H840v310h350M810 330l110-94h270M1190 236V150l-90 86M1100 236v84" /><path d="M880 372h60v70h-60zM980 372h60v70h-60zM1080 372h60v70h-60zM880 492h60v70h-60zM980 492h60v70h-60z" /><path d="M910 372v70M1010 372v70M1110 372v70M910 492v70M1010 492v70" stroke-width="3" /><path d="M1090 630V500h100" />
+</g>
+<g stroke="var(--art-gold)" stroke-width="4" fill="none"><path d="M840 676h350M840 662v28M1190 662v28M776 320v310M762 320h28M762 630h28" /><path d="M856 668l-16 8 16 8M1174 668l16 8-16 8M768 336l8-16 8 16M768 614l8 16 8-16" /></g>
+{/* the building */}
+<path d="M1190 320h350v310h-350z" fill="var(--art-wall)" /><path d="M1190 236h270l110 94v0h-380z" fill="var(--art-roof)" /><path d="M1190 306h362l18 24h-380z" fill="var(--art-roof-deep)" /><path d="M1190 150l90 86v84h-90z" fill="var(--art-wall-warm)" /><path d="M1190 138l108 102h-26l-82-78z" fill="var(--art-roof-deep)" /><path d="M1190 210a28 28 0 0 1 0 56z" fill="var(--art-glow)" />
+<path d="M1190 138V80" stroke="var(--art-paper)" stroke-width="6" /><path d="M1193 82h56l-14 16 14 16h-56z" fill="var(--art-gold)" />
+{[[1330, 372], [1430, 372], [1330, 492], [1430, 492]].map(([x, y]) => <g><path d={`M${x} ${y}h70v70h-70z`} fill="var(--art-cyan)" /><path d={`M${x} ${y}h35v70h-35z`} fill="var(--art-wall-cyan)" /><path d={`M${x - 6} ${y + 70}h82v10h-82z`} fill="var(--art-stone-deep)" /></g>)}
+<path d="M1190 372h70v70h-70z" fill="var(--art-cyan)" /><path d="M1190 500h100v130h-100z" fill="var(--art-green)" /><path d="M1190 512h88v118h-88z" fill="var(--art-glow)" /><path d="M1190 512l44 16v102h-44z" fill="var(--art-wood)" />
+<path d="M1190 630h390v16h-390z" fill="var(--art-stone)" /><path d="M1190 646h410v14h-410z" fill="var(--art-stone-deep)" />
+{[[1572, 640, 1.2]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 0v-90" stroke="var(--art-wood-deep)" stroke-width="10" /><path d="M0-170c44 0 56 44 46 72-10 26-82 26-92 0-10-28 2-72 46-72z" fill="var(--art-leaf)" /></g>)}
+<path d="M1190 60v660" stroke="var(--art-gold)" stroke-width="6" stroke-dasharray="18 12" />
+{/* dividers, rule and checklist */}
+<path d="M940 730l330-60 6 34-330 60z" fill="var(--art-gold)" /><g stroke="var(--art-line)" stroke-width="3">{Array.from({ length: 15 }, (_, i) => <path d={`M${956 + i * 21} ${729 - i * 3.8}l${i % 5 ? 2 : 4} ${i % 5 ? 11 : 20}`} />)}</g>
+<g class="keep"><path d="M1370 668h150v132h-150z" fill="var(--art-wood)" /><path d="M1382 684h126v116h-126z" fill="var(--art-paper)" /><path d="M1418 656h54v24h-54z" fill="var(--art-gold)" /><g fill="none" stroke="var(--art-green)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M1396 710l8 8 14-16M1396 746l8 8 14-16M1396 782l8 8 14-16" /></g><path d="M1432 712h60M1432 748h60M1432 784h40" stroke="var(--art-stone-deep)" stroke-width="6" stroke-linecap="round" /></g>

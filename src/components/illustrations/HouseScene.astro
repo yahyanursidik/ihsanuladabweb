@@ -1,0 +1,85 @@
+---
+import Room from './Room.astro';
+import Sandals from './Sandals.astro';
+import type { HomeCopy, RoomId } from '../../i18n/home';
+import { getProgram } from '../../data/programs';
+
+/** The hero: a cutaway house where every room links to the programme it stands for. */
+/** `base` points the rooms at the homepage when the house is shown on another page. */
+interface Props { copy: HomeCopy; base?: string }
+const { copy, base = '' } = Astro.props;
+const rooms: { id: RoomId; x: number; y: number; w: number; h: number; clip?: string }[] = [
+  { id: 'deenup', x: 260, y: 54, w: 240, h: 160, clip: 'attic' },
+  { id: 'fitrah', x: 136, y: 218, w: 240, h: 160 },
+  { id: 'hbl', x: 384, y: 218, w: 240, h: 160 },
+  { id: 'iapa', x: 136, y: 386, w: 240, h: 160 },
+  { id: 'father', x: 384, y: 386, w: 240, h: 160 },
+];
+---
+
+<svg class="house" viewBox="70 0 640 690" role="group" aria-label={copy.hero.art}>
+  <defs>
+    <clipPath id="attic"><path d="M380 34L618 214H142z" /></clipPath>
+    <clipPath id="base"><rect x="118" y="558" width="524" height="92" rx="6" /></clipPath>
+  </defs>
+
+  {/* trees behind the house */}
+  <g aria-hidden="true">
+    <path d="M100 560V420" stroke="var(--art-wood-deep)" stroke-width="10" stroke-linecap="round" />
+    <path d="M100 330c30 0 44 26 38 50 14 12 10 48-14 52-10 14-38 14-48 0-24-4-28-40-14-52-6-24 8-50 38-50z" fill="var(--art-leaf)" />
+    <path d="M100 440v-60M100 412l16-16M100 398l-14-14" stroke="var(--art-green)" stroke-width="4" stroke-linecap="round" />
+    <path d="M668 560v-92" stroke="var(--art-wood-deep)" stroke-width="8" stroke-linecap="round" />
+    <path d="M668 392c20 0 30 18 26 34 10 9 6 34-10 36-8 10-24 10-32 0-16-2-20-27-10-36-4-16 6-34 26-34z" fill="var(--art-leaf)" />
+  </g>
+
+  {/* shell */}
+  <g aria-hidden="true">
+    <rect x="126" y="206" width="508" height="352" fill="var(--art-wood-deep)" />
+    <path d="M380 18L642 216H118z" fill="var(--art-wood-deep)" />
+  </g>
+
+  {rooms.map((room) => (
+    <a class="house-room" href={`${base}#ruang-${room.id}`} aria-label={`${copy.family.rooms[room.id].room}: ${getProgram(room.id).name}`}>
+      <g clip-path={room.clip && `url(#${room.clip})`}>
+        {room.clip && <Fragment><rect x="130" y="30" width="500" height="160" fill="var(--art-wall-night)" /><rect x="130" y="190" width="500" height="24" fill="var(--art-wood)" /></Fragment>}
+        <Room name={room.id} x={room.x} y={room.y} width={room.w} height={room.h} />
+      </g>
+      {room.clip
+        ? <path class="house-room__ring" d="M380 50L596 211H164z" />
+        : <rect class="house-room__ring" x={room.x} y={room.y} width={room.w} height={room.h} />}
+    </a>
+  ))}
+
+  {/* roof */}
+  <g aria-hidden="true">
+    <path d="M380 0L674 222l-16 20L380 34 102 242l-16-20z" fill="var(--art-roof)" />
+    <path d="M380 0L674 222l-6 8L380 14 92 230l-6-8z" fill="var(--art-roof-deep)" />
+  </g>
+
+  <a class="house-room" href={`${base}#ruang-ushuluna`} aria-label={`${copy.family.rooms.ushuluna.room}: ${getProgram('ushuluna').name}`}>
+    <g clip-path="url(#base)">
+      <rect x="118" y="558" width="524" height="92" fill="var(--art-soil)" />
+      {copy.stones.map((stone, i) => {
+        const fills = ['var(--art-gold)', 'var(--art-wall-green)', 'var(--art-wall-cyan)', 'var(--art-glow)'];
+        const x = 126 + i * 128;
+        return (
+          <Fragment>
+            <rect x={x} y="566" width="122" height="46" rx="6" fill={fills[i]} />
+            <text class="art-text" x={x + 61} y="596" text-anchor="middle" font-size="20" font-weight="700" fill="var(--art-line)">{stone}</text>
+          </Fragment>
+        );
+      })}
+      <g fill="var(--art-stone)"><rect x="92" y="618" width="112" height="40" rx="6" /><rect x="210" y="618" width="122" height="40" rx="6" /><rect x="338" y="618" width="122" height="40" rx="6" /><rect x="466" y="618" width="122" height="40" rx="6" /><rect x="594" y="618" width="80" height="40" rx="6" /></g>
+    </g>
+    <rect class="house-room__ring" x="118" y="558" width="524" height="92" />
+  </a>
+
+  {/* family sandals left at the step */}
+  <g aria-hidden="true">
+    <path d="M642 566h60v18h-60z" fill="var(--art-stone)" /><path d="M642 584h68v66h-68z" fill="var(--art-stone-deep)" />
+    <Sandals x={650} y={598} scale={0.62} sole="var(--art-wood-deep)" strap="var(--art-gold)" />
+    <Sandals x={680} y={601} scale={0.52} sole="var(--art-berry)" strap="var(--art-paper)" />
+    <Sandals x={654} y={626} scale={0.4} sole="var(--art-green)" strap="var(--art-paper)" />
+    <Sandals x={680} y={628} scale={0.34} sole="var(--art-roof)" strap="var(--art-paper)" />
+  </g>
+</svg>

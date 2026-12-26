@@ -1,50 +1,62 @@
 ---
-import { ArrowRight, Search } from '@lucide/astro';
+import { Search } from '@lucide/astro';
 import { programs } from '../data/programs';
+import { homeCopy, programCopy, type Locale } from '../i18n/home';
+import Emblem from './illustrations/Emblem.astro';
+import { localHref } from '../i18n/routes';
 import '../styles/program-finder.css';
+
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const text = homeCopy[locale].catalogue;
+const items = programs.map((program) => ({ ...program, ...(locale === 'id' ? {} : programCopy[locale][program.id]) }));
+const groups = Object.entries(text.groups);
 ---
-<div class="program-finder" data-program-finder>
-  <form class="program-finder-controls" role="search" aria-label="Cari program">
-    <label class="program-search"><span>Cari program</span><div><Search size={20} aria-hidden="true" /><input type="search" name="search" placeholder="Nama atau kebutuhan belajar" autocomplete="off" /></div></label>
-    <label><span>Kebutuhan belajar</span><select name="audience"><option value="all">Semua kebutuhan</option><option value="keluarga">Orang tua dan keluarga</option><option value="anak">Anak dan remaja</option><option value="dewasa">Muslim dewasa</option><option value="pendidik">Pendidik dan lembaga</option></select></label>
+<div class="program-finder" data-program-finder data-locale={locale} data-count={text.count} data-count-for={text.countFor}>
+  <form class="program-finder-controls" role="search" aria-label={text.form}>
+    <label class="program-search"><span>{text.search}</span><div><Search size={20} aria-hidden="true" /><input type="search" name="search" placeholder={text.placeholder} autocomplete="off" /></div></label>
+    <fieldset class="program-audience"><legend>{text.need}</legend><div>{groups.map(([value, label]) => <label><input type="radio" name="audience" value={value} checked={value === 'all'} /><span>{label}</span></label>)}</div></fieldset>
   </form>
-  <p class="program-finder-count" role="status" aria-live="polite" aria-atomic="true" data-program-count>{programs.length} program</p>
+  <p class="program-finder-count" role="status" aria-live="polite" aria-atomic="true" data-program-count>{text.count.replace('{n}', String(items.length))}</p>
   <div class="program-finder-results">
-    {programs.map((program) => <article data-program-result data-group={program.group} data-search={`${program.name} ${program.audience} ${program.focus} ${program.summary}`.toLocaleLowerCase('id')}>
-      <a href={program.href}>
-        <img src={program.image} alt="" width="240" height="180" loading="lazy" />
-        <div><small>{program.audience}</small><h3>{program.name}</h3><p>{program.summary}</p><span>Lihat program<ArrowRight size={17} aria-hidden="true" /></span></div>
+    {items.map((program) => <article data-program-result data-group={program.group} data-search={`${program.name} ${program.audience} ${locale === 'id' ? program.focus : ''} ${program.summary}`.toLocaleLowerCase(locale)}>
+      <a href={localHref(program.href, locale)}>
+        <Emblem name={program.id} size={96} />
+        <div><h2><bdi>{program.name}</bdi></h2><p class="program-finder-audience">{program.audience}</p><p>{program.summary}</p><span>{text.view}</span></div>
       </a>
     </article>)}
   </div>
-  <div class="program-finder-empty" data-program-empty hidden><h3>Program belum ditemukan.</h3><p>Coba kata lain atau tampilkan semua kebutuhan.</p><button type="button" data-program-reset>Tampilkan semua</button></div>
+  <div class="program-finder-empty" data-program-empty hidden><h2>{text.emptyTitle}</h2><p>{text.emptyBody}</p><button type="button" data-program-reset>{text.reset}</button></div>
 </div>
 <script>
   const finder = document.querySelector<HTMLElement>('[data-program-finder]');
   if (finder) {
     const form = finder.querySelector('form')!;
-    const search = finder.querySelector<HTMLInputElement>('input')!;
-    const audience = finder.querySelector<HTMLSelectElement>('select')!;
+    const search = finder.querySelector<HTMLInputElement>('input[type="search"]')!;
+    const choices = [...finder.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    const choose = (value: string) => { const choice = choices.find((item) => item.value === value); if (choice) choice.checked = true; };
     const results = [...finder.querySelectorAll<HTMLElement>('[data-program-result]')];
+    const { locale = 'id', count: countText = '{n}', countFor = '{n}' } = finder.dataset;
     const update = () => {
-      const query = search.value.trim().toLocaleLowerCase('id');
+      const query = search.value.trim().toLocaleLowerCase(locale);
       const words = query.split(/\s+/).filter(Boolean);
+      const audience = choices.find((item) => item.checked)?.value ?? 'all';
       let count = 0;
       results.forEach((result) => {
-        const visible = (audience.value === 'all' || result.dataset.group === audience.value)
+        const visible = (audience === 'all' || result.dataset.group === audience)
           && words.every((word) => result.dataset.search!.includes(word));
         result.hidden = !visible;
         if (visible) count++;
       });
-      finder.querySelector('[data-program-count]')!.textContent = `${count} program${query ? ` untuk "${search.value.trim()}"` : ''}`;
+      finder.querySelector('[data-program-count]')!.textContent = (query ? countFor : countText).replace('{n}', String(count)).replace('{q}', () => search.value.trim());
       finder.querySelector<HTMLElement>('[data-program-empty]')!.hidden = count > 0;
     };
     form.addEventListener('submit', (event) => event.preventDefault());
     search.addEventListener('input', update);
-    audience.addEventListener('change', update);
+    choices.forEach((choice) => choice.addEventListener('change', update));
     finder.querySelector('[data-program-reset]')!.addEventListener('click', () => {
       search.value = '';
-      audience.value = 'all';
+      choose('all');
       update();
       search.focus();
     });

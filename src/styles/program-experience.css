@@ -26,10 +26,6 @@
 .program-experience a { color: var(--program-accent); }
 .program-experience :is(a, summary):focus-visible { outline: var(--rule-strong) solid var(--program-accent); outline-offset: var(--space-3xs); }
 .program-overview { border-bottom: var(--rule-hair) solid var(--program-rule); }
-.program-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); padding-block: var(--space-md); font-size: var(--text-sm); }
-.program-breadcrumb a { display: inline-flex; gap: var(--space-2xs); align-items: center; min-height: 2.75rem; white-space: nowrap; }
-.program-breadcrumb > span { color: var(--program-muted); overflow-wrap: anywhere; }
-.program-breadcrumb > svg { flex: none; color: var(--program-muted); }
 .program-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: var(--space-md); border-block: var(--rule-hair) solid var(--program-rule); }
 .program-facts > div { padding-inline: var(--space-lg); min-width: 0; }
 .program-facts > div:first-child { padding-left: 0; }
@@ -59,7 +55,7 @@
 .program-related { padding-block: var(--space-2xl); }
 .program-related > div { margin-top: var(--space-lg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
 .program-related a { display: flex; align-items: start; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-md); border-top: var(--rule-strong) solid var(--program-rule); }
-.program-related a > span { display: grid; gap: var(--space-xs); min-width: 0; }
+.program-related a > span { flex: 1; display: grid; gap: var(--space-xs); min-width: 0; }
 .program-related strong { color: var(--program-ink); line-height: 1.4; }
 .program-related small { color: var(--program-muted); font-size: var(--text-sm); line-height: 1.6; }
 .program-related svg { flex: none; }

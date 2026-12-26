@@ -1,0 +1,35 @@
+---
+import { GraduationCap, House, Info, Menu, MessageCircle } from '@lucide/astro';
+import { contactUrl, foundation } from '../../data/foundation';
+import { programs } from '../../data/programs';
+import { homeCopy, localeMeta, type Locale } from '../../i18n/home';
+import { localHref } from '../../i18n/routes';
+
+/** Fixed navigation for small screens. `contact` lets a programme page open its own WhatsApp message. */
+interface Props { locale: Locale; page: string; contact?: string }
+const { locale, page, contact } = Astro.props;
+const t = homeCopy[locale];
+const home = localeMeta[locale].path;
+const anchor = page === '/' ? '' : home;
+const here = (path: string) => (page === path ? 'page' : undefined);
+const inPrograms = programs.some((program) => program.href === page);
+---
+
+<nav class="ia-bottom-nav" aria-label={t.nav.bottomLabel}>
+  <a href={home} aria-current={here('/')}><House size={22} aria-hidden="true" /><span>{t.nav.home}</span></a>
+  <a href={localHref('/program/', locale)} aria-current={here('/program/') ?? (inPrograms ? 'true' : undefined)}><GraduationCap size={22} aria-hidden="true" /><span>{t.nav.programs}</span></a>
+  <a href={localHref('/tentang-kami/', locale)} aria-current={here('/tentang-kami/')}><Info size={22} aria-hidden="true" /><span>{t.nav.aboutShort}</span></a>
+  <a href={contact ?? contactUrl(t.nav.contactMessage)}><MessageCircle size={22} aria-hidden="true" /><span>{t.nav.contactShort}</span></a>
+  <details data-menu>
+    <summary><Menu size={22} aria-hidden="true" /><span>{t.nav.menu}</span></summary>
+    <div>
+      <a href={`${anchor}#keluarga`}>{t.nav.family}</a>
+      <a href={`${anchor}#legalitas`}>{t.nav.legal}</a>
+      <a href={`${anchor}#nirlaba`}>{t.nav.nonprofit}</a>
+      <a href={`${anchor}#dukung`}>{t.nav.support}</a>
+      <a href={localHref('/karir-pengabdian/', locale)} aria-current={here('/karir-pengabdian/')}>{t.nav.careers}</a>
+      <a href={foundation.links}>{t.nav.forms}</a>
+      <a href={foundation.lms}>{t.nav.lms}</a>
+    </div>
+  </details>
+</nav>

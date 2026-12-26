@@ -1,0 +1,27 @@
+---
+/** One long table with a place set for each of the five ways to contribute. The seats are open. */
+const seats = [850, 1010, 1170, 1330, 1490];
+const stools = ['berry', 'cyan', 'gold', 'leaf', 'roof'];
+---
+<rect width="1600" height="800" fill="var(--art-umber)" />
+<path d="M0 0h1600v130H0z" fill="var(--art-umber-low)" /><path d="M0 130h1600v10H0z" fill="var(--art-wood-deep)" />
+<path d="M760 180h800v210H760z" fill="var(--art-green)" /><path d="M760 180h800v210H760z" fill="none" stroke="var(--art-wood)" stroke-width="12" />
+<g fill="none" stroke="var(--art-paper)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+  <path d="M850 330c60-90 100-90 160-40s100 40 160-20 110-40 160 10 100 20 160-50" stroke-dasharray="2 16" />
+</g>
+{seats.map((x, i) => <circle cx={x} cy={[330, 290, 270, 280, 230][i]} r="15" fill={`var(--art-${stools[i]})`} stroke="var(--art-paper)" stroke-width="5" />)}
+<path d="M0 640h1600v160H0z" fill="var(--art-wood-deep)" /><path d="M0 640h1600v8H0z" fill="var(--art-soil)" />
+{seats.map((x) => <g><path d={`M${x} 0v72`} stroke="var(--art-line)" stroke-width="5" /><path d={`M${x - 26} 100L${x - 78} 508h156L${x + 26} 100z`} fill="var(--art-glow)" opacity=".16" /><path d={`M${x - 40} 106c0-26 16-38 40-38s40 12 40 38z`} fill="var(--art-gold)" /><path d={`M${x - 16} 106a16 14 0 0 0 32 0z`} fill="var(--art-glow)" /></g>)}
+{/* stools behind the table edge */}
+{seats.map((x, i) => <g><path d={`M${x - 26} 650l-14 104M${x + 26} 650l14 104M${x - 34} 712h68`} stroke="var(--art-wood)" stroke-width="10" stroke-linecap="round" /><rect x={x - 48} y="630" width="96" height="26" rx="10" fill={`var(--art-${stools[i]})`} /></g>)}
+<path d="M740 506h860v34H740z" fill="var(--art-floor)" /><path d="M740 540h860v12H740z" fill="var(--art-wood)" /><path d="M790 552v200M1570 552v200" stroke="var(--art-wood)" stroke-width="22" />
+{/* volunteering: a basket of parcels */}
+<path d="M806 452h88l-12 54h-64z" fill="var(--art-wood)" /><path d="M810 470h80M814 488h72" stroke="var(--art-wood-deep)" stroke-width="4" /><path d="M818 424h34v28h-34z" fill="var(--art-berry)" /><path d="M850 412h30v40h-30z" fill="var(--art-paper)" /><path d="M835 424v28M850 432h30" stroke="var(--art-gold)" stroke-width="5" />
+{/* internship: laptop and notes */}
+<path d="M962 436h86v58h-86z" fill="var(--art-line)" /><path d="M969 443h72v44h-72z" fill="var(--art-wall-cyan)" /><path d="M978 456h34M978 468h50" stroke="var(--art-cyan)" stroke-width="5" stroke-linecap="round" /><path d="M950 494h110l8 12H942z" fill="var(--art-stone)" />
+{/* teaching: books and a hand bell */}
+<path d="M1112 488h74v18h-74z" fill="var(--art-green)" /><path d="M1118 470h66v18h-66z" fill="var(--art-berry)" /><path d="M1110 452h70v18h-70z" fill="var(--art-paper)" /><path d="M1202 506c0-30 6-46 20-46s20 16 20 46z" fill="var(--art-gold)" /><path d="M1222 460v-26" stroke="var(--art-wood-deep)" stroke-width="9" stroke-linecap="round" />
+{/* administration: folders and a stamp */}
+<path d="M1284 424h22v82h-22z" fill="var(--art-cyan)" /><path d="M1308 432h20v74h-20z" fill="var(--art-paper)" /><path d="M1330 420h22v86h-22z" fill="var(--art-roof)" /><path d="M1290 440h10M1336 438h10M1313 448h10" stroke="var(--art-glow)" stroke-width="5" /><path d="M1364 490h34v16h-34zM1376 462h10v28h-10z" fill="var(--art-wood-deep)" /><circle cx="1381" cy="458" r="11" fill="var(--art-berry)" />
+{/* strategy: map and compass */}
+<path d="M1430 494l34-10 34 10 38-10v22h-106z" fill="var(--art-paper)" /><path d="M1440 498c20-10 40 8 84-8" stroke="var(--art-roof)" stroke-width="3" fill="none" stroke-dasharray="6 5" /><circle cx="1500" cy="446" r="32" fill="var(--art-gold)" /><circle cx="1500" cy="446" r="23" fill="var(--art-paper)" /><path d="M1512 430l-7 21-17 11 7-21z" fill="var(--art-roof)" />

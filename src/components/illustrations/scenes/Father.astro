@@ -1,0 +1,19 @@
+---
+/** Sunrise over the Sukawana tea terraces. Large and small footprints share one path. */
+const steps = [[1010, 762, 1, -24], [1066, 722, 0.92, -30], [1130, 690, 0.84, -34], [1196, 652, 0.74, -20], [1236, 606, 0.62, 4], [1228, 562, 0.52, 14]];
+---
+<rect width="1600" height="800" fill="var(--art-sky)" /><path d="M0 0h1600v470H0z" fill="var(--art-sky-low)" />
+<circle cx="1190" cy="350" r="300" fill="var(--art-hill-far)" /><circle cx="1190" cy="350" r="220" fill="var(--art-dawn)" /><circle cx="1190" cy="350" r="150" fill="var(--art-glow)" />
+{/* Tangkuban Parahu, the upturned boat */}
+<path d="M560 470l250-150 70-16 90 20 150-8 80-18 60 14 340 158v110H560z" fill="var(--art-hill-far)" />
+<path d="M400 520c240-70 480-60 700-30s320-10 500-40v350H400z" fill="var(--art-hill-mid)" />
+<g fill="var(--art-paper)" opacity=".28"><path d="M760 446c60-18 120-10 160 0 60-14 100-4 130 8-90 14-200 12-290-8zM1300 430c50-14 100-8 130 0 40-8 70-2 90 6-70 12-150 10-220-6z" /></g>
+{/* tea rows */}
+<path d="M360 640c280-120 600-140 860-90s280-10 380-30v280H360z" fill="var(--art-green)" />
+{[0, 1, 2, 3, 4, 5].map((i) => <path d={`M${380 + i * 6} ${650 + i * 30}c240-${104 - i * 6} 480-${116 - i * 8} ${800 - i * 26}-${82 - i * 14}`} fill="none" stroke="var(--art-leaf)" stroke-width={13 + i * 3} stroke-linecap="round" stroke-dasharray={`${36 + i * 5} ${7 + i}`} />)}
+{[0, 1, 2, 3, 4, 5].map((i) => <path d={`M${1290 + i * 6} ${576 + i * 38}c110 ${-6 + i * 4} 220 ${-20 + i * 2} 330-${34 - i * 4}`} fill="none" stroke="var(--art-leaf)" stroke-width={13 + i * 3} stroke-linecap="round" stroke-dasharray={`${36 + i * 5} ${7 + i}`} />)}
+{/* path */}
+<path d="M1210 530h28c10 50 60 70 30 130-26 50-110 60-120 140H900c30-90 200-110 270-170 40-34 44-60 40-100z" fill="var(--art-wall-warm)" />
+{steps.map(([x, y, s, r]) => <g transform={`translate(${x} ${y}) scale(${s}) rotate(${-r + 40})`} fill="var(--art-wood)"><path d="M-22-16c10-4 16 6 14 18s-2 22-9 22-9-10-10-20-3-17 5-20z" /><path d="M10-44c10-4 16 6 14 18S22-4 15-4 6-14 5-24s-3-17 5-20z" /><path d="M46 6c6-2 10 4 9 11s-2 14-6 14-6-7-6-13-1-11 3-12zM64-14c6-2 10 4 9 11s-2 14-6 14-6-7-6-13-1-11 3-12z" /></g>)}
+{/* silver oaks among the tea */}
+{[[930, 560, 0.9], [1420, 560, 1.2], [1530, 600, 1.55], [760, 600, 0.7]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 0v-190" stroke="var(--art-wood-deep)" stroke-width="9" /><path d="M0-240c16 20 26 34 22 50 14 10 22 26 14 42 10 14 8 34-8 40-18 8-40 8-56 0-16-6-18-26-8-40-8-16 0-32 14-42-4-16 6-30 22-50z" fill="var(--art-hill-near)" /></g>)}

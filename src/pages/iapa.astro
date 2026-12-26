@@ -1,18 +1,16 @@
 ---
 import {
   ArrowRight,
-  Baby,
+  ToyBrick,
   BookOpenCheck,
   Brain,
   CalendarDays,
   Check,
-  ChevronDown,
   CircleCheck,
   Compass,
   HandHeart,
   HeartHandshake,
   House,
-  Menu,
   MessageCircle,
   MoonStar,
   NotebookTabs,
@@ -21,24 +19,14 @@ import {
   UsersRound,
   Waypoints,
 } from '@lucide/astro';
+import { programContactUrl } from '../data/programs';
+import HeroScene from '../components/illustrations/HeroScene.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProgramOverview from '../components/ProgramOverview.astro';
 import ProgramGuide from '../components/ProgramGuide.astro';
 import '../styles/iapa-redesign.css';
 
-const whatsappUrl = 'https://wa.me/6285179676003';
-
-const iapaProgramMenu = [
-  ['Semua Program', '/#program'],
-  ['The Father Project', '/program/the-father-project/'],
-  ['The Fitrah Journey', '/program/the-fitrah-journey/'],
-  ['Headmaster & Teacher Academy', '/program/headmaster-teacher-academy/'],
-  ['Kaderisasi Guru Quran PAUD & SD', '/program/kaderisasi-guru-quran-paud-sd/'],
-  ['IAIEE', '/program/iaiee/'],
-  ['Ushuluna', '/program/ushuluna/'],
-  ['DeenUp', '/program/deenup/'],
-  ['IAIS Home-Based Learning', '/program/homebased-learning/'],
-];
+const whatsappUrl = programContactUrl('iapa');
 
 const iapaPrinciples = [
   {
@@ -154,55 +142,13 @@ const iapaOutcomes = [
 <BaseLayout
   title="Ihsanul Adab Parenting Academy - Belajar Mengasuh dengan Adab"
   description="IAPA adalah ruang belajar orang tua Muslim untuk memahami anak, menata emosi, dan membangun rumah yang lebih tenang sesuai tauhid, adab, dan fitrah."
+  page="/iapa/"
+  contact={programContactUrl('iapa')}
 >
   <div class="hm-iapa">
-    <a class="hm-iapa-skip" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-iapa-masthead hm-masthead">
-      <div class="hm-iapa-nav-shell">
-        <a class="hm-iapa-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="46" height="46" />
-          <span>
-            <strong>Ihsanul Adab</strong>
-            <small>Parenting Academy</small>
-          </span>
-        </a>
-
-        <nav class="hm-iapa-desktop-nav" aria-label="Navigasi IAPA">
-          <a href="#alur">Alur Belajar</a>
-          <a href="#program-iapa">Program</a>
-          <a href="#pendekatan">Pendekatan</a>
-        </nav>
-
-        <div class="hm-iapa-nav-actions">
-          <details class="hm-iapa-program-menu">
-            <summary>
-              Program lain
-              <ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
-            </summary>
-            <div>
-              {iapaProgramMenu.map(([label, href]) => <a href={href}>{label}</a>)}
-              <a href="https://hub.ihsanuladab.or.id/">Akses LMS IA</a>
-            </div>
-          </details>
-          <a class="hm-iapa-nav-cta" href={whatsappUrl}>
-            <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
-            <span>Tanya program</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
     <main id="konten">
-      <section class="hm-iapa-hero" aria-labelledby="iapa-title">
-        <img
-          src="/images/iapa-family-garden-hero.png"
-          alt="Keluarga Muslim terdiri dari ayah, ibu, dan dua anak berjalan bersama menuju rumah, seluruhnya tampak dari belakang"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-        />
-        <div class="hm-iapa-hero-shade" aria-hidden="true"></div>
+      <section class="hm-iapa-hero scene-hero scene-hero--iapa" aria-labelledby="iapa-title">
+        <HeroScene name="iapa" label="Rumah keluarga selepas magrib: pintu terbuka, dan pakaian ayah, ibu, serta dua anak di tali jemuran" />
         <div class="hm-iapa-hero-inner">
           <p class="hm-iapa-eyebrow">Ruang belajar orang tua Muslim</p>
           <h1 id="iapa-title">Ihsanul Adab Parenting Academy</h1>
@@ -213,11 +159,11 @@ const iapaOutcomes = [
           <div class="hm-iapa-actions">
             <a class="hm-iapa-button hm-iapa-button-primary" href={whatsappUrl}>
               Konsultasi program
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
             <a class="hm-iapa-button hm-iapa-button-quiet" href="#alur">
               Lihat alur belajar
-              <Waypoints size={18} strokeWidth={1.8} aria-hidden="true" />
+              <Waypoints size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -226,7 +172,7 @@ const iapaOutcomes = [
       <section class="hm-iapa-principles" aria-label="Tiga pijakan IAPA">
         {iapaPrinciples.map(({ icon: Icon, title, detail }) => (
           <article>
-            <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
+            <Icon size={24} stroke-width={1.7} aria-hidden="true" />
             <div>
               <h2>{title}</h2>
               <p>{detail}</p>
@@ -266,12 +212,12 @@ const iapaOutcomes = [
             {iapaParentingFlow.map(({ icon: Icon, title, detail }, index) => (
               <li style={'--flow-index: ' + index}>
                 <div class="hm-iapa-flow-icon">
-                  <Icon size={26} strokeWidth={1.7} aria-hidden="true" />
+                  <Icon size={26} stroke-width={1.7} aria-hidden="true" />
                   <span>{String(index + 1).padStart(2, '0')}</span>
                 </div>
                 <h3>{title}</h3>
                 <p>{detail}</p>
-                {index < iapaParentingFlow.length - 1 && <ArrowRight class="hm-iapa-flow-arrow" size={24} strokeWidth={1.6} aria-hidden="true" />}
+                {index < iapaParentingFlow.length - 1 && <ArrowRight class="hm-iapa-flow-arrow" size={24} stroke-width={1.6} aria-hidden="true" />}
               </li>
             ))}
           </ol>
@@ -292,7 +238,7 @@ const iapaOutcomes = [
           {iapaPrograms.map(({ icon: Icon, title, summary, points, note }, index) => (
             <article class="hm-iapa-reveal">
               <div class="hm-iapa-program-index">
-                <Icon size={25} strokeWidth={1.7} aria-hidden="true" />
+                <Icon size={25} stroke-width={1.7} aria-hidden="true" />
                 <span>{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div class="hm-iapa-program-copy">
@@ -302,7 +248,7 @@ const iapaOutcomes = [
               <ul>
                 {points.map((point) => (
                   <li>
-                    <Check size={17} strokeWidth={1.8} aria-hidden="true" />
+                    <Check size={17} stroke-width={1.8} aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -316,7 +262,7 @@ const iapaOutcomes = [
       <section class="hm-iapa-approach" id="pendekatan">
         <div class="hm-iapa-section">
           <div class="hm-iapa-approach-intro hm-iapa-reveal">
-            <BookOpenCheck size={38} strokeWidth={1.5} aria-hidden="true" />
+            <BookOpenCheck size={38} stroke-width={1.5} aria-hidden="true" />
             <h2>Bagaimana IAPA menjaga proses belajar tetap membumi?</h2>
             <p>
               Materi diterjemahkan menjadi langkah yang dapat dicoba, diamati, lalu diperbaiki. Orang tua tidak didorong mengejar kesempurnaan.
@@ -344,7 +290,7 @@ const iapaOutcomes = [
         <ul>
           {iapaAudiences.map((item) => (
             <li class="hm-iapa-reveal">
-              <Baby size={22} strokeWidth={1.7} aria-hidden="true" />
+              <ToyBrick size={22} stroke-width={1.7} aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
@@ -354,7 +300,7 @@ const iapaOutcomes = [
       <section class="hm-iapa-outcomes">
         <div class="hm-iapa-section">
           <div class="hm-iapa-outcome-heading hm-iapa-reveal">
-            <HeartHandshake size={42} strokeWidth={1.5} aria-hidden="true" />
+            <HeartHandshake size={42} stroke-width={1.5} aria-hidden="true" />
             <h2>Perubahan seperti apa yang diikhtiarkan?</h2>
           </div>
           <ul>
@@ -362,7 +308,7 @@ const iapaOutcomes = [
               <li class="hm-iapa-reveal">
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <p>{item}</p>
-                <CircleCheck size={22} strokeWidth={1.7} aria-hidden="true" />
+                <CircleCheck size={22} stroke-width={1.7} aria-hidden="true" />
               </li>
             ))}
           </ul>
@@ -372,70 +318,23 @@ const iapaOutcomes = [
       <ProgramGuide id="iapa" />
       <section class="hm-iapa-cta" id="kontak">
         <div class="hm-iapa-section">
-          <ShieldCheck size={34} strokeWidth={1.5} aria-hidden="true" />
+          <ShieldCheck size={34} stroke-width={1.5} aria-hidden="true" />
           <h2>Mulai belajar dari keadaan keluarga hari ini.</h2>
           <p>
-            Tidak. Proses belajar justru dapat dimulai dari persoalan yang sedang dihadapi hari ini. Ceritakan kebutuhan keluarga Anda kepada admin IAPA.
+            Proses belajar dapat dimulai dari persoalan yang sedang dihadapi hari ini. Ceritakan kebutuhan keluarga Anda kepada admin IAPA.
           </p>
           <div class="hm-iapa-actions">
             <a class="hm-iapa-button hm-iapa-button-primary" href={whatsappUrl}>
               Bicara dengan admin
-              <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+              <MessageCircle size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
             <a class="hm-iapa-text-link" href="#program-iapa">
               Bandingkan program
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="hm-iapa-footer">
-      <a class="hm-iapa-brand" href="/">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="42" height="42" />
-        <span>
-          <strong>Yayasan Pendidikan Ihsanul Adab</strong>
-          <small>Mendidik dengan adab, menumbuhkan dengan ilmu.</small>
-        </span>
-      </a>
-      <nav aria-label="Navigasi footer IAPA">
-        <a href="/tentang-kami/">Tentang Kami</a>
-        <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-        <a href="/#program">Program Lain</a>
-      </nav>
-      <p>© 2026 Ihsanul Adab</p>
-    </footer>
-
-    <nav class="hm-mobile-bottom-nav hm-iapa-bottom-nav" aria-label="Navigasi bawah IAPA">
-      <a href="/">
-        <House size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Beranda</span>
-      </a>
-      <a href="#alur">
-        <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Alur</span>
-      </a>
-      <a href="#program-iapa">
-        <NotebookTabs size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Program</span>
-      </a>
-      <a href="#pendekatan">
-        <BookOpenCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Belajar</span>
-      </a>
-      <details>
-        <summary>
-          <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-          <span>Menu</span>
-        </summary>
-        <div>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Semua Program</a>
-          <a href={whatsappUrl}>WhatsApp Admin</a>
-        </div>
-      </details>
-    </nav>
   </div>
 </BaseLayout>

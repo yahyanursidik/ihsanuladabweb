@@ -1,0 +1,22 @@
+---
+/** The Bandung to Jakarta train on a viaduct. What moves above rests on what stands below. */
+const piers = [100, 300, 500, 700, 900, 1100, 1300, 1500];
+---
+<rect width="1600" height="800" fill="var(--art-olive)" /><path d="M0 0h1600v460H0z" fill="var(--art-olive-low)" />
+<circle cx="1260" cy="210" r="170" fill="var(--art-dawn)" opacity=".5" /><circle cx="1260" cy="210" r="116" fill="var(--art-glow)" />
+<path d="M480 460l210-140 120 60 170-130 160 110 130-70 150 100 180-70v300H480z" fill="var(--art-hill-far)" />
+<g fill="var(--art-paper)" opacity=".22"><path d="M700 250c50-14 90-8 120 0 40-10 80-4 110 8-80 12-160 10-230-8zM1380 130c40-12 80-8 110 0 34-8 60-2 90 6-70 12-140 10-200-6z" /></g>
+<path d="M360 640c200-100 420-120 640-70s400 10 600-50v280H360z" fill="var(--art-hill-mid)" />
+{/* viaduct */}
+{piers.map((x) => <g><path d={`M${x - 24} 392h48l22 408h-92z`} fill="var(--art-stone)" /><path d={`M${x + 4} 392h20l22 408h-42z`} fill="var(--art-stone-deep)" /><path d={`M${x - 40} 380h80v26h-80z`} fill="var(--art-wall)" /></g>)}
+{piers.map((x) => <path d={`M${x + 24} 396c8 0 14 10 14 22 6-52 30-84 62-84s56 32 62 84c0-12 6-22 14-22v-40H${x + 24}z`} fill="var(--art-stone)" transform="translate(0 14)" />)}
+<path d="M0 350h1600v34H0z" fill="var(--art-wall)" /><path d="M0 384h1600v9H0z" fill="var(--art-stone-deep)" />
+<g stroke="var(--art-wood-deep)" stroke-width="5"><path d="M0 344h1600" />{Array.from({ length: 40 }, (_, i) => <path d={`M${12 + i * 40} 344v8`} />)}</g>
+{/* train */}
+{[1180, 1410].map((x) => <g><path d={`M${x} 214h222v112H${x}z`} fill="var(--art-paper)" /><path d={`M${x} 286h222v18H${x}z`} fill="var(--art-roof)" /><path d={`M${x} 304h222v22H${x}z`} fill="var(--art-blue)" />{[14, 66, 118, 170].map((d) => <rect x={x + d} y="232" width="40" height="38" rx="5" fill="var(--art-glow)" />)}</g>)}
+<path d="M1172 326H842c0-30 18-52 52-74 40-28 82-38 130-38h148z" fill="var(--art-paper)" /><path d="M854 286h318v18H846z" fill="var(--art-roof)" /><path d="M846 304h326v22H842z" fill="var(--art-blue)" /><path d="M900 262c30-20 58-30 90-32v32z" fill="var(--art-line)" />{[1012, 1064, 1116].map((x) => <rect x={x} y="232" width="40" height="38" rx="5" fill="var(--art-glow)" />)}<circle cx="864" cy="296" r="8" fill="var(--art-glow)" /><path d="M856 292L560 258v78z" fill="var(--art-glow)" opacity=".22" />
+<g fill="var(--art-line)">{[900, 960, 1080, 1140, 1220, 1270, 1330, 1380, 1450, 1500, 1560].map((x) => <circle cx={x} cy="332" r="13" />)}</g><path d="M880 318h720v8H880z" fill="var(--art-line)" />
+{/* valley */}
+<path d="M300 760c240-90 480-90 700-50s380 0 600-40v130H300z" fill="var(--art-hill-near)" />
+<path d="M1010 800c10-50 120-50 100-90s-70-40-40-80h26c-20 34 50 40 66 80s-40 50-40 90z" fill="var(--art-cyan)" />
+{[[790, 720, 1], [1210, 706, 0.9], [1390, 722, 1.2], [1000, 690, 0.7]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 0v-70" stroke="var(--art-wood-deep)" stroke-width="9" /><path d="M0-130c40 4 48 40 40 60-8 22-70 22-80 0-8-22 0-58 40-60z" fill="var(--art-leaf)" /></g>)}

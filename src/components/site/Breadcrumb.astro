@@ -1,0 +1,23 @@
+---
+import { ChevronRight, House } from '@lucide/astro';
+import { programs } from '../../data/programs';
+import { homeCopy, localeMeta, type Locale } from '../../i18n/home';
+import { localHref } from '../../i18n/routes';
+
+/** Path from the homepage to this page, worked out from its Indonesian path. */
+interface Props { locale: Locale; page: string }
+const { locale, page } = Astro.props;
+const t = homeCopy[locale].nav;
+const program = programs.find((item) => item.href === page);
+const current = program?.name ?? ({ '/program/': t.programs, '/tentang-kami/': t.about, '/karir-pengabdian/': t.careers } as Record<string, string>)[page];
+---
+
+{current && (
+  <nav class="ia-crumbs" aria-label={t.crumbs}>
+    <ol class="ia-wrap">
+      <li><a href={localeMeta[locale].path}><House size={16} aria-hidden="true" />{t.home}</a></li>
+      {program && <li><ChevronRight size={15} aria-hidden="true" /><a href={localHref('/program/', locale)}>{t.programs}</a></li>}
+      <li><ChevronRight size={15} aria-hidden="true" /><span aria-current="page"><bdi>{current}</bdi></span></li>
+    </ol>
+  </nav>
+)}

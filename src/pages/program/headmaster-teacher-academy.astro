@@ -1,4 +1,6 @@
 ---
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
@@ -11,93 +13,18 @@ import {
   CircleCheck,
   ClipboardCheck,
   Compass,
-  ExternalLink,
   GraduationCap,
   HandHeart,
-  House,
   Lightbulb,
-  Menu,
-  MessageCircle,
   Network,
   NotebookPen,
   Presentation,
   Route,
-  School,
   ShieldCheck,
   Target,
   UsersRound,
-  Waypoints,
 } from '@lucide/astro';
 import '../../styles/headmaster-teacher-academy-redesign.css';
-
-const navItems = [
-  ['Beranda', '/'],
-  ['Tentang Kami', '/tentang-kami/'],
-  ['Karir & Pengabdian', '/karir-pengabdian/'],
-  ['Tentang HTA', '#tentang-hta'],
-  ['Alur Belajar', '#alur-belajar'],
-  ['Program', '#program-hta'],
-  ['Peserta', '#untuk-siapa'],
-  ['Kontak', '#kontak'],
-];
-
-const programMenuItems = [
-  {
-    label: 'Semua Program',
-    href: '/#program',
-    note: 'Ikhtisar layanan',
-  },
-  {
-    label: 'Ihsanul Adab Parenting Academy',
-    href: '/iapa/',
-    note: 'Parenting Islami keluarga',
-  },
-  {
-    label: 'The Father Project',
-    href: '/program/the-father-project/',
-    note: 'Komunitas ayah Muslim',
-  },
-  {
-    label: 'The Fitrah Journey',
-    href: '/program/the-fitrah-journey/',
-    note: 'Fitrah muslimah dewasa',
-  },
-  {
-    label: 'Headmaster & Teacher Academy',
-    href: '/program/headmaster-teacher-academy/',
-    note: 'Pengembangan guru dan sekolah',
-  },
-  {
-    label: 'PKGQ PAUD & SD',
-    href: '/program/kaderisasi-guru-quran-paud-sd/',
-    note: 'Kaderisasi guru Al-Quran',
-  },
-  {
-    label: 'IAIEE',
-    href: '/program/iaiee/',
-    note: 'Konsultasi mutu pendidikan',
-  },
-  {
-    label: 'Ushuluna',
-    href: '/program/ushuluna/',
-    note: 'Fondasi Islam bertahap',
-  },
-  {
-    label: 'Ihsanul Adab Quran Academy',
-    href: '/#program',
-    note: 'Pembelajaran Al-Quran keluarga',
-  },
-  {
-    label: 'DeenUp',
-    href: '/program/deenup/',
-    note: 'Pembinaan remaja Muslim',
-  },
-  {
-    label: 'IAIS Home-Based Learning',
-    href: '/program/homebased-learning/',
-    note: 'Sekolah Islam dari rumah',
-  },
-];
 
 const realities = [
   'Guru ingin kelas lebih hidup, tetapi sering tersita administrasi dan masalah perilaku murid.',
@@ -220,105 +147,20 @@ const learningFlow = [
   },
 ];
 
-const whatsappUrl = 'https://wa.me/6285179676003';
-const consultUrl = 'https://berbagi.link/ypihsanuladab';
-const lmsUrl = 'https://hub.ihsanuladab.or.id/';
+const whatsappUrl = programContactUrl('hta');
+const consultUrl = programContactUrl('hta');
 ---
 
 <BaseLayout
   title="Headmaster & Teacher Academy (HTA) - Yayasan Pendidikan Ihsanul Adab"
   description="HTA adalah pusat pembinaan guru dan pemimpin sekolah Islam berbasis tauhid, adab, dan profesionalisme."
+  page="/program/headmaster-teacher-academy/"
+  contact={programContactUrl('hta')}
 >
   <div class="hm-hta">
-  <a class="skip-link hm-hta-skip" href="#konten">Lewati ke konten utama</a>
-
-  <header class="site-header hm-hta-header">
-    <div class="topbar">
-      <div class="topbar-inner">
-        <span>Pengembangan guru dan pemimpin sekolah Islam</span>
-        <a href={whatsappUrl}>
-          Konsultasi HTA
-          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-
-    <div class="nav-shell">
-      <a class="brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="58" height="58" />
-        <span>
-          <strong>HTA</strong>
-          <small>Headmaster & Teacher Academy</small>
-        </span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Navigasi Headmaster & Teacher Academy">
-        <a href="/">Beranda</a>
-        <details class="nav-dropdown">
-          <summary aria-label="Buka daftar program">Program</summary>
-          <div class="nav-program-panel">
-            {programMenuItems.map((item) => (
-              <a
-                href={item.href}
-                aria-current={item.href === '/program/headmaster-teacher-academy/' ? 'page' : undefined}
-              >
-                <span>{item.label}</span>
-                <small>{item.note}</small>
-              </a>
-            ))}
-          </div>
-        </details>
-        <a href="#tentang-hta" data-section-link="tentang-hta">Tentang</a>
-        <a href="#alur-belajar" data-section-link="alur-belajar">Alur</a>
-        <a href="#program-hta" data-section-link="program-hta">Program HTA</a>
-        <a href="#untuk-siapa" data-section-link="untuk-siapa">Peserta</a>
-      </nav>
-
-      <a class="nav-cta" href={lmsUrl}>
-        Akses LMS
-        <ExternalLink size={15} strokeWidth={1.8} aria-hidden="true" />
-      </a>
-
-      <details class="mobile-menu">
-        <summary aria-label="Buka menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </summary>
-        <div class="mobile-panel">
-          <a href="/">Beranda</a>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <div class="mobile-program-group">
-            <strong>Program</strong>
-            {programMenuItems.map((item) => (
-              <a href={item.href}>
-                <span>{item.label}</span>
-                <small>{item.note}</small>
-              </a>
-            ))}
-          </div>
-          {navItems.slice(3).map(([label, href]) => <a href={href}>{label}</a>)}
-          <a class="button primary" href={lmsUrl}>
-            Akses LMS
-            <ExternalLink size={17} strokeWidth={1.8} aria-hidden="true" />
-          </a>
-        </div>
-      </details>
-    </div>
-    <div class="page-progress" aria-hidden="true"><span></span></div>
-  </header>
-
-  <main id="konten">
-    <section class="hta-hero" aria-labelledby="hta-title">
-      <img
-        src="/images/hta-faceless-teacher-classroom-hero.png"
-        alt="Guru ikhwan dan peserta kelas tampak dari belakang saat mempelajari diagram pengembangan sekolah"
-        width="1674"
-        height="936"
-        fetchpriority="high"
-      />
-      <div class="hta-hero-shade" aria-hidden="true"></div>
+    <main id="konten">
+    <section class="hta-hero scene-hero scene-hero--hta" aria-labelledby="hta-title">
+      <HeroScene name="hta" label="Ruang kelas dengan gambar sekolah di papan tulis dan bangku yang siap dipakai" />
       <div class="hta-hero-content">
         <p class="eyebrow">Headmaster & Teacher Academy</p>
         <h1 id="hta-title">Headmaster &amp; Teacher Academy</h1>
@@ -328,18 +170,18 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
           melalui pembinaan yang bertahap dan dekat dengan realitas lapangan.
         </p>
         <div class="hero-signals" aria-label="Ringkasan Headmaster and Teacher Academy">
-          <span><UsersRound size={16} strokeWidth={1.8} aria-hidden="true" />Guru & pimpinan</span>
-          <span><BriefcaseBusiness size={16} strokeWidth={1.8} aria-hidden="true" />Berbasis kasus</span>
-          <span><Route size={16} strokeWidth={1.8} aria-hidden="true" />Bertahap</span>
+          <span><UsersRound size={16} stroke-width={1.8} aria-hidden="true" />Guru & pimpinan</span>
+          <span><BriefcaseBusiness size={16} stroke-width={1.8} aria-hidden="true" />Berbasis kasus</span>
+          <span><Route size={16} stroke-width={1.8} aria-hidden="true" />Bertahap</span>
         </div>
         <div class="hero-actions">
           <a class="button primary" href={consultUrl}>
             Konsultasi program
-            <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+            <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
           </a>
           <a class="button secondary" href="#alur-belajar">
             Lihat alur HTA
-            <ArrowDown size={18} strokeWidth={1.8} aria-hidden="true" />
+            <ArrowDown size={18} stroke-width={1.8} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -387,7 +229,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
         <div class="hta-foundation">
           {foundations.map(({ icon: Icon, title, body }) => (
             <article>
-              <Icon size={27} strokeWidth={1.55} aria-hidden="true" />
+              <Icon size={27} stroke-width={1.55} aria-hidden="true" />
               <strong>{title}</strong>
               <p>{body}</p>
             </article>
@@ -405,7 +247,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
         {goals.map((goal, index) => (
           <article>
             <div>
-              <Target size={22} strokeWidth={1.6} aria-hidden="true" />
+              <Target size={22} stroke-width={1.6} aria-hidden="true" />
               <span>{String(index + 1).padStart(2, '0')}</span>
             </div>
             <p>{goal}</p>
@@ -423,12 +265,12 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
         {learningFlow.map(({ icon: Icon, ...step }, index) => (
           <li style={'--flow-order: ' + index}>
             <div>
-              <Icon size={25} strokeWidth={1.6} aria-hidden="true" />
+              <Icon size={25} stroke-width={1.6} aria-hidden="true" />
               <small>{String(index + 1).padStart(2, '0')}</small>
             </div>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
-            {index < learningFlow.length - 1 && <ArrowRight class="hta-flow-arrow" size={23} strokeWidth={1.6} aria-hidden="true" />}
+            {index < learningFlow.length - 1 && <ArrowRight class="hta-flow-arrow" size={23} stroke-width={1.6} aria-hidden="true" />}
           </li>
         ))}
       </ol>
@@ -443,7 +285,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
         {mainPrograms.map(({ icon: Icon, ...program }, index) => (
           <article>
             <div class="program-meta">
-              <Icon size={25} strokeWidth={1.55} aria-hidden="true" />
+              <Icon size={25} stroke-width={1.55} aria-hidden="true" />
               <p>{program.label}</p>
               <small>{String(index + 1).padStart(2, '0')}</small>
             </div>
@@ -452,7 +294,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
             <span>{program.fit}</span>
             <a href={consultUrl}>
               Tanyakan program
-              <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={17} stroke-width={1.8} aria-hidden="true" />
             </a>
           </article>
         ))}
@@ -467,7 +309,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
       <div class="hta-difference-grid">
         {differences.map((item) => (
           <span>
-            <ShieldCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+            <ShieldCheck size={21} stroke-width={1.7} aria-hidden="true" />
             <span>{item}</span>
           </span>
         ))}
@@ -482,7 +324,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
       <ul class="check-list">
         {audiences.map((audience) => (
           <li>
-            <CircleCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+            <CircleCheck size={21} stroke-width={1.7} aria-hidden="true" />
             <span>{audience}</span>
           </li>
         ))}
@@ -491,21 +333,21 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
 
     <section class="section hta-webinar">
       <article>
-        <Presentation size={34} strokeWidth={1.45} aria-hidden="true" />
+        <Presentation size={34} stroke-width={1.45} aria-hidden="true" />
         <p class="eyebrow">Langkah pertama tidak harus besar</p>
         <h2>Mulailah dari majelis webinar HTA.</h2>
         <p>Webinar Headmaster & Teacher Academy membahas topik yang dekat dengan kebutuhan sekolah Islam dan mudah ditindaklanjuti.</p>
         <ul>
           {webinarTopics.map((topic) => (
             <li>
-              <Check size={17} strokeWidth={2} aria-hidden="true" />
+              <Check size={17} stroke-width={2} aria-hidden="true" />
               <span>{topic}</span>
             </li>
           ))}
         </ul>
       </article>
       <article>
-        <Lightbulb size={34} strokeWidth={1.45} aria-hidden="true" />
+        <Lightbulb size={34} stroke-width={1.45} aria-hidden="true" />
         <p class="eyebrow">Mulai langkah kecil Anda sekarang</p>
         <h2>Tentukan titik perbaikan yang paling mendesak.</h2>
         <p>Ceritakan kebutuhan guru, kepala sekolah, atau lembaga Anda. Admin akan membantu menjelaskan program yang paling relevan.</p>
@@ -515,7 +357,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
         </div>
         <a class="button primary" href={consultUrl}>
           Konsultasi HTA
-          <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+          <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
         </a>
       </article>
     </section>
@@ -533,72 +375,15 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
       <div class="cta-actions">
         <a class="button primary" href={consultUrl}>
           Konsultasi program
-          <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+          <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
         </a>
-        <a class="button secondary" href={whatsappUrl}>
-          WhatsApp admin
-          <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+        <a class="button secondary" href="/program/">
+          Lihat program lain
+          <ArrowRight size={17} aria-hidden="true" />
         </a>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="footer-statement">
-      <div>
-        <p class="eyebrow">Headmaster & Teacher Academy</p>
-        <h2>Guru bertumbuh. Pemimpin lebih jernih. Sekolah bergerak dengan arah.</h2>
-      </div>
-      <School size={44} strokeWidth={1.3} aria-hidden="true" />
-    </div>
-    <div class="footer-meta">
-      <a class="footer-brand" href="/">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="44" height="44" />
-        <div>
-          <p>Yayasan Pendidikan Ihsanul Adab</p>
-          <span>Mendidik dengan adab. Menumbuhkan dengan ilmu.</span>
-        </div>
-      </a>
-      <nav aria-label="Navigasi footer HTA">
-        {navItems.map(([label, href]) => <a href={href}>{label}</a>)}
-      </nav>
-      <div>
-        <a href={lmsUrl}>Akses LMS</a>
-        <span>&copy; 2026 Ihsanul Adab</span>
-      </div>
-    </div>
-  </footer>
-
-  <nav class="hm-mobile-bottom-nav hm-hta-bottom-nav" aria-label="Navigasi bawah HTA">
-    <a href="/">
-      <House size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Beranda</span>
-    </a>
-    <a href="#alur-belajar" data-section-link="alur-belajar">
-      <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Alur</span>
-    </a>
-    <a href="#program-hta" data-section-link="program-hta">
-      <GraduationCap size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Program</span>
-    </a>
-    <a href={whatsappUrl}>
-      <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Tanya</span>
-    </a>
-    <details>
-      <summary>
-        <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Menu</span>
-      </summary>
-      <div>
-        <a href="/tentang-kami/">Tentang Kami</a>
-        <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-        <a href="/#program">Semua Program</a>
-        <a href={lmsUrl}>Akses LMS</a>
-      </div>
-    </details>
-  </nav>
 
   <script>
     const htaRevealTargets = document.querySelectorAll(
@@ -624,59 +409,6 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
 
       htaRevealTargets.forEach((item) => htaObserver.observe(item));
     }
-
-    const htaHeader = document.querySelector('.hm-hta-header');
-    const htaProgress = document.querySelector('.hm-hta .page-progress span');
-    const htaSectionLinks = [...document.querySelectorAll('.hm-hta [data-section-link]')];
-    const htaSections = htaSectionLinks
-      .map((link) => document.getElementById(link.getAttribute('data-section-link') || ''))
-      .filter((section, index, collection) => section && collection.indexOf(section) === index);
-    const htaDetails = [...document.querySelectorAll('.hm-hta .nav-dropdown, .hm-hta .hm-hta-bottom-nav details')];
-
-    const syncHtaNavigation = () => {
-      const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollRange > 0 ? Math.min(window.scrollY / scrollRange, 1) : 0;
-      htaProgress?.style.setProperty('transform', `scaleX(${progress})`);
-      htaHeader?.classList.toggle('is-scrolled', window.scrollY > 16);
-
-      const marker = Math.max(
-        (htaHeader?.getBoundingClientRect().height || 0) + 32,
-        window.innerHeight * 0.4,
-      );
-      let activeId = '';
-      htaSections.forEach((section) => {
-        if (section.getBoundingClientRect().top <= marker) activeId = section.id;
-      });
-
-      htaSectionLinks.forEach((link) => {
-        const isActive = link.getAttribute('data-section-link') === activeId;
-        link.classList.toggle('is-active', isActive);
-        if (isActive) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    };
-
-    htaDetails.forEach((detail) => {
-      detail.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => detail.removeAttribute('open'));
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      htaDetails.forEach((detail) => {
-        if (!detail.contains(event.target)) detail.removeAttribute('open');
-      });
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      htaDetails.forEach((detail) => detail.removeAttribute('open'));
-    });
-
-    window.addEventListener('scroll', syncHtaNavigation, { passive: true });
-    window.addEventListener('resize', syncHtaNavigation);
-    document.fonts?.ready.then(syncHtaNavigation);
-    syncHtaNavigation();
   </script>
   </div>
 </BaseLayout>

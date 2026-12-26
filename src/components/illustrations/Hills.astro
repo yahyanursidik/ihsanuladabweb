@@ -1,0 +1,12 @@
+---
+/** West Bandung highlands behind the hero: ridges, tea terraces, the last stars before fajr. */
+const stars = [[90, 40, 2], [230, 72, 1.5], [410, 30, 2], [610, 62, 1.5], [745, 110, 1.5], [860, 40, 2], [1530, 60, 1.5], [1450, 130, 2], [1370, 34, 1.5]];
+---
+
+<svg class="hills" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g class="stars" fill="var(--art-glow)">{stars.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}</g>
+  <path d="M0 400l140-70 120 40 190-150 70 34 60-20 180 150 180-60 220 90 160-110 120 60 160-40v300H0z" fill="var(--art-hill-far)" />
+  <path d="M0 470c160-60 300-70 460-20s320 40 480-10 360-70 660 10v170H0z" fill="var(--art-hill-mid)" />
+  <path d="M0 540c220-50 420-40 640-10s560 20 960-30v120H0z" fill="var(--art-hill-near)" />
+  <g fill="none" stroke="var(--art-hill-far)" stroke-width="3"><path d="M0 566c220-46 420-38 640-10s560 20 960-26" /><path d="M0 594c220-40 420-36 640-10s560 18 960-22" /></g>
+</svg>

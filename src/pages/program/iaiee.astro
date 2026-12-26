@@ -1,4 +1,6 @@
 ---
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
@@ -11,9 +13,7 @@ import {
   CircleCheck,
   ClipboardCheck,
   Compass,
-  House,
-  Layers3,
-  Menu,
+  Layers,
   MessageCircle,
   SearchCheck,
   ShieldCheck,
@@ -21,73 +21,7 @@ import {
 } from '@lucide/astro';
 import '../../styles/iaiee-redesign.css';
 
-const consultationUrl = 'https://berbagi.link/ypihsanuladab';
-const whatsappUrl = 'https://wa.me/6285179676003';
-const lmsUrl = 'https://hub.ihsanuladab.or.id/';
-
-const navItems = [
-  ['Beranda', '/'],
-  ['Tentang Kami', '/tentang-kami/'],
-  ['Karir & Pengabdian', '/karir-pengabdian/'],
-  ['Tentang IAIEE', '#tentang-iaiee'],
-  ['Diagnosa Mutu', '#diagnosa'],
-  ['Layanan', '#layanan'],
-  ['Alur', '#alur'],
-  ['FAQ', '#faq'],
-];
-
-const programMenuItems = [
-  {
-    label: 'Semua Program',
-    href: '/#program',
-    note: 'Peta ekosistem belajar',
-  },
-  {
-    label: 'Ihsanul Adab Parenting Academy',
-    href: '/iapa/',
-    note: 'Parenting Islami keluarga',
-  },
-  {
-    label: 'The Father Project',
-    href: '/program/the-father-project/',
-    note: 'Komunitas ayah Muslim',
-  },
-  {
-    label: 'The Fitrah Journey',
-    href: '/program/the-fitrah-journey/',
-    note: 'Ruang tumbuh muslimah',
-  },
-  {
-    label: 'Headmaster & Teacher Academy',
-    href: '/program/headmaster-teacher-academy/',
-    note: 'Pengembangan guru dan sekolah',
-  },
-  {
-    label: 'PKGQ PAUD & SD',
-    href: '/program/kaderisasi-guru-quran-paud-sd/',
-    note: "Kaderisasi guru Al-Qur'an",
-  },
-  {
-    label: 'IAIEE',
-    href: '/program/iaiee/',
-    note: 'Konsultasi mutu pendidikan',
-  },
-  {
-    label: 'Ushuluna',
-    href: '/program/ushuluna/',
-    note: 'Fondasi Islam bertahap',
-  },
-  {
-    label: 'DeenUp',
-    href: '/program/deenup/',
-    note: 'Pembinaan remaja Muslim',
-  },
-  {
-    label: 'IAIS Home-Based Learning',
-    href: '/program/homebased-learning/',
-    note: 'Sekolah Islam dari rumah',
-  },
-];
+const consultationUrl = programContactUrl('iaiee');
 
 const qualitySignals = [
   { icon: SearchCheck, title: 'Diagnosa', body: 'membaca kondisi lembaga dengan data dan konteks' },
@@ -228,59 +162,13 @@ const faqs = [
 <BaseLayout
   title="IAIEE - Ihsanul Adab Institute for Educational Excellence"
   description="IAIEE mendampingi lembaga pendidikan Islam membangun sistem mutu yang terpercaya, terukur, dan berkelanjutan berlandaskan tauhid dan adab."
+  page="/program/iaiee/"
+  contact={programContactUrl('iaiee')}
 >
   <div class="hm-iaiee">
-    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-iaiee-header">
-      <div class="hm-iaiee-notice">
-        <span>IAIEE · Pendampingan mutu pendidikan Islam</span>
-        <a href={consultationUrl}>Jadwalkan penjajakan <ArrowRight size={15} aria-hidden="true" /></a>
-      </div>
-      <div class="hm-iaiee-nav-wrap">
-        <a class="hm-iaiee-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="46" height="46" />
-          <span><strong>IAIEE</strong><small>Ihsanul Adab Institute</small></span>
-        </a>
-
-        <nav class="hm-iaiee-desktop-nav" aria-label="Navigasi IAIEE">
-          <a href="#tentang-iaiee">Tentang</a>
-          <a href="#diagnosa">Diagnosa</a>
-          <a href="#layanan">Layanan</a>
-          <a href="#alur">Alur kerja</a>
-          <details class="hm-iaiee-program-menu">
-            <summary>Program lain <ArrowDown size={14} strokeWidth={2} aria-hidden="true" /></summary>
-            <div>
-              <span>Ekosistem belajar Ihsanul Adab</span>
-              {programMenuItems.map((item) => (
-                <a href={item.href}><strong>{item.label}</strong><small>{item.note}</small></a>
-              ))}
-            </div>
-          </details>
-        </nav>
-
-        <div class="hm-iaiee-nav-actions">
-          <a class="hm-iaiee-lms" href={lmsUrl}>Akses LMS</a>
-          <a class="hm-iaiee-nav-cta" href={consultationUrl}>Konsultasi <ArrowRight size={16} aria-hidden="true" /></a>
-        </div>
-
-        <details class="hm-iaiee-mobile-menu">
-          <summary aria-label="Buka navigasi IAIEE"><Menu size={22} aria-hidden="true" /></summary>
-          <div>
-            <a href="#tentang-iaiee">Tentang IAIEE</a>
-            <a href="#diagnosa">Diagnosa mutu</a>
-            <a href="#layanan">Layanan</a>
-            <a href="#alur">Alur kerja</a>
-            <a href="#faq">FAQ</a>
-            <a href={lmsUrl}>Akses LMS IA</a>
-            <a class="hm-iaiee-mobile-cta" href={consultationUrl}>Konsultasi mutu</a>
-          </div>
-        </details>
-      </div>
-    </header>
-
     <main id="konten">
-      <section class="hm-iaiee-hero" aria-labelledby="iaiee-title">
+      <section class="hm-iaiee-hero scene-hero scene-hero--iaiee" aria-labelledby="iaiee-title">
+        <HeroScene name="iaiee" label="Gedung sekolah, separuh masih gambar rencana dan separuh sudah berdiri" />
         <div class="hm-iaiee-hero-copy">
           <p class="hm-iaiee-kicker">Sistem mutu yang dapat dijalankan</p>
           <h1 id="iaiee-title">IAIEE</h1>
@@ -295,22 +183,13 @@ const faqs = [
           </div>
           <span class="hm-iaiee-hero-note"><CircleCheck size={17} aria-hidden="true" /> Online, onsite, atau hybrid sesuai kesiapan lembaga.</span>
         </div>
-        <figure class="hm-iaiee-hero-visual">
-          <img
-            src="/images/iaiee-quality-assurance-hero.png"
-            alt="Meja kerja mutu pendidikan berisi folder, dokumen audit, tablet grafik abstrak, kompas, dan mushaf tertutup tanpa figur makhluk bernyawa"
-            width="1280"
-            height="853"
-          />
-          <figcaption><span>IAIEE</span><strong>Quality assurance for Islamic education</strong></figcaption>
-        </figure>
       </section>
 
       <ProgramOverview id="iaiee" />
       <section class="hm-iaiee-signals" aria-label="Ringkasan pendekatan IAIEE">
         {qualitySignals.map(({ icon: Icon, title, body }) => (
           <article>
-            <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
+            <Icon size={23} stroke-width={1.7} aria-hidden="true" />
             <div><strong>{title}</strong><span>{body}</span></div>
           </article>
         ))}
@@ -333,7 +212,7 @@ const faqs = [
             agar perbaikan tidak berhenti sebagai materi pelatihan.
           </p>
           </div>
-          <aside><ShieldCheck size={28} strokeWidth={1.55} aria-hidden="true" /><p>Manajemen mutu adalah alat untuk menjaga amanah pendidikan secara lebih tertib.</p></aside>
+          <aside><ShieldCheck size={28} stroke-width={1.55} aria-hidden="true" /><p>Manajemen mutu adalah alat untuk menjaga amanah pendidikan secara lebih tertib.</p></aside>
         </div>
       </section>
 
@@ -357,18 +236,18 @@ const faqs = [
         </div>
         <ol class="hm-iaiee-map-nodes">
           {process.map((item, index) => {
-            const icons = [MessageCircle, SearchCheck, Waypoints, Layers3, ChartNoAxesCombined];
+            const icons = [MessageCircle, SearchCheck, Waypoints, Layers, ChartNoAxesCombined];
             const Icon = icons[index];
             return (
               <li data-iaiee-reveal>
                 <span class="hm-iaiee-map-index">{String(index + 1).padStart(2, '0')}</span>
-                <span class="hm-iaiee-map-icon"><Icon size={23} strokeWidth={1.65} aria-hidden="true" /></span>
+                <span class="hm-iaiee-map-icon"><Icon size={23} stroke-width={1.65} aria-hidden="true" /></span>
                 <div><h3>{item.title}</h3><p>{item.body}</p></div>
               </li>
             );
           })}
         </ol>
-        <div class="hm-iaiee-map-legend"><Compass size={19} strokeWidth={1.7} aria-hidden="true" /><span>Setiap langkah dilandasi tauhid, adab, data yang cukup, dan kapasitas riil lembaga.</span></div>
+        <div class="hm-iaiee-map-legend"><Compass size={19} stroke-width={1.7} aria-hidden="true" /><span>Setiap langkah dilandasi tauhid, adab, data yang cukup, dan kapasitas riil lembaga.</span></div>
       </section>
 
       <section class="hm-iaiee-principles" aria-labelledby="principles-title">
@@ -411,7 +290,7 @@ const faqs = [
               <span class="hm-iaiee-package-number">0{index + 1}</span>
               <h3>{item.name}</h3>
               <p>{item.fit}</p>
-              <ul>{item.outputs.map((output) => <li><Check size={16} strokeWidth={2.2} aria-hidden="true" />{output}</li>)}</ul>
+              <ul>{item.outputs.map((output) => <li><Check size={16} stroke-width={2.2} aria-hidden="true" />{output}</li>)}</ul>
               <a href={consultationUrl}>Konsultasikan <ArrowRight size={17} aria-hidden="true" /></a>
             </article>
           ))}
@@ -420,7 +299,7 @@ const faqs = [
 
       <section class="hm-iaiee-outcomes" aria-labelledby="outcomes-title">
         <div><p class="hm-iaiee-kicker">Yang dibawa pulang tim</p><h2 id="outcomes-title">Output yang bisa dipakai, bukan sekadar bahan presentasi.</h2></div>
-        <ul>{outputs.map((output) => <li><BookOpenCheck size={21} strokeWidth={1.65} aria-hidden="true" /><span>{output}</span></li>)}</ul>
+        <ul>{outputs.map((output) => <li><BookOpenCheck size={21} stroke-width={1.65} aria-hidden="true" /><span>{output}</span></li>)}</ul>
       </section>
 
       <section class="hm-iaiee-impact" aria-labelledby="impact-title">
@@ -436,23 +315,9 @@ const faqs = [
       <ProgramGuide id="iaiee" />
       <section class="hm-iaiee-cta" id="kontak" aria-labelledby="cta-title">
         <div><p class="hm-iaiee-kicker">Mulai dengan konteks lembaga Anda</p><h2 id="cta-title">Mari tentukan langkah pertama yang paling masuk akal.</h2><p>Ceritakan kondisi lembaga Anda. IAIEE membantu memetakan kebutuhan, prioritas, dan bentuk pendampingan yang sesuai.</p></div>
-        <div><a class="hm-iaiee-button hm-iaiee-button--light" href={consultationUrl}>Konsultasi mutu <ArrowRight size={18} aria-hidden="true" /></a><a class="hm-iaiee-link-light" href={whatsappUrl}>WhatsApp admin</a></div>
+        <div><a class="hm-iaiee-button hm-iaiee-button--light" href={consultationUrl}>Konsultasi mutu <ArrowRight size={18} aria-hidden="true" /></a><a class="hm-iaiee-link-light" href="/program/">Lihat program lain</a></div>
       </section>
     </main>
-
-    <footer class="hm-iaiee-footer">
-      <div><a class="hm-iaiee-brand" href="/"><img src="/images/logo-ihsanul-adab.png" alt="" width="46" height="46" /><span><strong>IAIEE</strong><small>Yayasan Pendidikan Ihsanul Adab</small></span></a><p>Menguatkan mutu pendidikan Islam melalui arah yang jernih, proses yang tertib, dan pendampingan yang dapat dijalankan.</p></div>
-      <nav aria-label="Navigasi footer IAIEE"><a href="#tentang-iaiee">Tentang</a><a href="#layanan">Layanan</a><a href="#alur">Alur kerja</a><a href="#faq">FAQ</a><a href={consultationUrl}>Konsultasi</a></nav>
-      <small>© 2026 Yayasan Pendidikan Ihsanul Adab</small>
-    </footer>
-
-    <nav class="hm-iaiee-bottom-nav" aria-label="Navigasi bawah IAIEE">
-      <a href="/"><House size={19} strokeWidth={1.8} aria-hidden="true" /><span>Beranda</span></a>
-      <a href="#diagnosa"><SearchCheck size={19} strokeWidth={1.8} aria-hidden="true" /><span>Diagnosa</span></a>
-      <a href="#layanan"><Layers3 size={19} strokeWidth={1.8} aria-hidden="true" /><span>Layanan</span></a>
-      <a href="#alur"><Waypoints size={19} strokeWidth={1.8} aria-hidden="true" /><span>Alur</span></a>
-      <a href={consultationUrl}><MessageCircle size={19} strokeWidth={1.8} aria-hidden="true" /><span>Hubungi</span></a>
-    </nav>
   </div>
 
   <script>

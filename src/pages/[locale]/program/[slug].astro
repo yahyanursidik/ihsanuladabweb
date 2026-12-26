@@ -1,0 +1,14 @@
+---
+import LocalProgram from '../../../components/program/LocalProgram.astro';
+import { programs, type ProgramId } from '../../../data/programs';
+import { otherLocales } from '../../../i18n/routes';
+
+/** Every programme under /program/. The parenting academy lives at /iapa/ and has its own route. */
+export const getStaticPaths = () => otherLocales.flatMap((locale) => programs
+  .filter((program) => program.href.startsWith('/program/'))
+  .map((program) => ({ params: { locale, slug: program.href.split('/')[2] }, props: { id: program.id } })));
+const { locale } = Astro.params as { locale: (typeof otherLocales)[number] };
+const { id } = Astro.props as { id: ProgramId };
+---
+
+<LocalProgram id={id} locale={locale} />

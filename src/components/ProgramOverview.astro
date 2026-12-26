@@ -1,9 +1,15 @@
 ---
-import { BookOpenCheck, CalendarDays, ChevronRight, House, UsersRound } from '@lucide/astro';
+import { BookOpenCheck, CalendarDays, UsersRound } from '@lucide/astro';
 import { getProgram, type ProgramId } from '../data/programs';
+import { homeCopy, type RoomId } from '../i18n/home';
+import { siteCopy } from '../i18n/site';
+import Room from './illustrations/Room.astro';
+import PlaceBand from './site/PlaceBand.astro';
 import '../styles/program-experience.css';
 interface Props { id: ProgramId; }
 const program = getProgram(Astro.props.id);
+const { house, places, educatorNeeds } = siteCopy.id;
+const need = program.id in educatorNeeds ? educatorNeeds[program.id as 'hta'] : homeCopy.id.family.rooms[program.id as RoomId].need;
 const facts = [
   { icon: UsersRound, label: 'Untuk siapa', value: program.audience },
   { icon: CalendarDays, label: program.id === 'iaiee' ? 'Bentuk layanan' : 'Bentuk belajar', value: program.format },
@@ -12,20 +18,18 @@ const facts = [
 ---
 <section class="program-overview program-experience" data-program-theme={program.id} aria-label={`Ringkasan ${program.name}`}>
   <div class="program-inner">
-    <nav class="program-breadcrumb" aria-label="Jejak halaman">
-      <a href="/"><House size={15} aria-hidden="true" /><span>Beranda</span></a>
-      <ChevronRight size={14} aria-hidden="true" />
-      <a href="/#program">Program</a>
-      <ChevronRight size={14} aria-hidden="true" />
-      <span aria-current="page">{program.name}</span>
-    </nav>
+    <PlaceBand title={places[program.id]} body={`${need} ${house.body}`} link={{ label: house.link, href: '/#keluarga' }}>
+      <Room name={program.id} stones={homeCopy.id.stones} />
+    </PlaceBand>
     <dl class="program-facts">
       {facts.map(({ icon: Icon, label, value }) => <div><dt><Icon size={20} aria-hidden="true" />{label}</dt><dd>{value}</dd></div>)}
     </dl>
-    <nav class="program-section-links" aria-label={`Jelajahi ${program.name}`}>
-      {program.sections.map(([label, href]) => <a href={href}>{label}</a>)}
-      <a href="#persiapan">Persiapan</a>
-      <a href="#faq-program">Tanya jawab</a>
-    </nav>
   </div>
 </section>
+<div class="program-jump program-experience" data-program-theme={program.id}>
+  <nav class="program-inner program-section-links" aria-label={`Jelajahi ${program.name}`}>
+    {program.sections.map(([label, href]) => <a href={href}>{label}</a>)}
+    <a href="#persiapan">Persiapan</a>
+    <a href="#faq-program">Tanya jawab</a>
+  </nav>
+</div>

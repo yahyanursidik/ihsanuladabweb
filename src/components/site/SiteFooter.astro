@@ -1,0 +1,43 @@
+---
+import { contactUrl, foundation } from '../../data/foundation';
+import { homeCopy, localeMeta, type Locale } from '../../i18n/home';
+import { localHref } from '../../i18n/routes';
+
+interface Props { locale: Locale; page: string }
+const { locale, page } = Astro.props;
+const t = homeCopy[locale];
+const home = page === '/' ? '' : localeMeta[locale].path;
+const { address } = foundation;
+---
+
+<footer class="ia-footer" id={page === '/' ? 'kontak' : undefined}>
+  <div class="ia-wrap">
+    <p class="ia-footer__statement">{t.footer.statement}</p>
+    <div class="ia-footer__details">
+      <div>
+        <h2>{t.footer.address}</h2>
+        <address lang="id" dir="ltr">{address.street}<br />{address.locality}, {address.region} {address.postalCode}<br />Indonesia</address>
+      </div>
+      <div>
+        <h2>{t.footer.contact}</h2>
+        <a href={`mailto:${foundation.email}`}><bdi>{foundation.email}</bdi></a>
+        <a href={contactUrl(t.nav.contactMessage)}>WhatsApp <bdi dir="ltr">{foundation.phone}</bdi></a>
+      </div>
+      <div>
+        <h2>{t.footer.follow}</h2>
+        <a href={foundation.instagram}>Instagram</a>
+        <a href={foundation.linkedin}>LinkedIn</a>
+      </div>
+      <nav aria-label={t.footer.navLabel}>
+        <a href={localHref('/program/', locale)}>{t.nav.programs}</a>
+        <a href={`${home}#legalitas`}>{t.nav.legal}</a>
+        <a href={`${home}#nirlaba`}>{t.nav.nonprofit}</a>
+        <a href={localHref('/tentang-kami/', locale)}>{t.nav.about}</a>
+        <a href={localHref('/karir-pengabdian/', locale)}>{t.nav.careers}</a>
+        <a href={foundation.links}>{t.nav.forms}</a>
+        <a href={foundation.lms}>{t.nav.lms}</a>
+      </nav>
+    </div>
+    <p class="ia-footer__legal"><bdi lang="id">{foundation.legalName}</bdi>. {t.footer.legal}, <bdi dir="ltr">{foundation.decree}</bdi>.</p>
+  </div>
+</footer>

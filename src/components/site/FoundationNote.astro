@@ -1,0 +1,34 @@
+---
+import { foundation } from '../../data/foundation';
+import { homeCopy, localeMeta, type Locale } from '../../i18n/home';
+import { siteCopy } from '../../i18n/site';
+import Sandals from '../illustrations/Sandals.astro';
+
+/** Short statement of who runs the programme, for every page below the homepage. */
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const t = siteCopy[locale].note;
+const label = (key: string) => homeCopy[locale].legal.rows.find((row) => row.key === key)!.label;
+---
+
+<aside class="ia-note" aria-labelledby="note-title">
+  <div class="ia-wrap ia-note__grid">
+    <div class="ia-note__copy">
+      <svg viewBox="0 0 150 44" width="150" height="44" aria-hidden="true" focusable="false">
+        <Sandals x={0} y={2} scale={1} sole="var(--art-gold)" strap="var(--art-soil)" />
+        <Sandals x={50} y={6} scale={0.86} sole="var(--art-berry)" strap="var(--art-paper)" />
+        <Sandals x={94} y={14} scale={0.66} sole="var(--art-leaf)" strap="var(--art-paper)" />
+        <Sandals x={128} y={22} scale={0.46} sole="var(--art-roof)" strap="var(--art-paper)" />
+      </svg>
+      <h2 id="note-title">{t.title}</h2>
+      <p>{t.body}</p>
+    </div>
+    <div>
+      <dl>
+        <div><dt>{label('decree')}</dt><dd><bdi dir="ltr">{foundation.decree}</bdi></dd></div>
+        <div><dt>{label('nib')}</dt><dd><bdi dir="ltr">{foundation.nib}</bdi><span>{t.nib}</span></dd></div>
+      </dl>
+      <a class="ia-link" href={`${localeMeta[locale].path}#legalitas`}>{t.link}</a>
+    </div>
+  </div>
+</aside>

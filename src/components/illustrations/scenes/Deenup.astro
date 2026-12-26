@@ -1,0 +1,24 @@
+---
+/** A rooftop after isya. The stars line up into a compass needle. */
+const towers = [[640, 470, 80], [720, 420, 60], [790, 500, 90], [880, 440, 70], [1290, 460, 76], [1366, 410, 64], [1430, 490, 90], [1520, 430, 80]];
+const star = [[1120, 60], [1176, 196], [1120, 292], [1064, 196]];
+---
+<rect width="1600" height="800" fill="var(--art-teal)" /><path d="M0 380h1600v220H0z" fill="var(--art-teal-low)" />
+<g fill="var(--art-glow)">{[[640, 90], [720, 200], [820, 70], [900, 260], [960, 120], [1290, 90], [1360, 230], [1500, 60], [1560, 190], [760, 320], [1250, 320]].map(([x, y], i) => <circle cx={x} cy={y} r={i % 3 ? 3 : 5} />)}</g>
+<circle cx="1440" cy="170" r="72" fill="var(--art-glow)" /><g fill="var(--art-gold)" opacity=".55"><circle cx="1420" cy="150" r="13" /><circle cx="1462" cy="190" r="17" /><circle cx="1456" cy="136" r="8" /></g>
+{/* constellation */}
+<path d="M1120 60l56 136-56 96-56-96zM1064 196h112" fill="none" stroke="var(--art-glow)" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" /><path d="M1120 60l56 136h-112z" fill="var(--art-gold)" opacity=".35" />
+{star.map(([x, y], i) => <path d={`M${x} ${y - 22}l6 16 16 6-16 6-6 16-6-16-16-6 16-6z`} fill={i ? 'var(--art-paper)' : 'var(--art-gold)'} transform={i ? undefined : `translate(${x} ${y}) scale(1.5) translate(${-x} ${-y})`} />)}
+{/* skyline */}
+{towers.map(([x, y, w], i) => <g><path d={`M${x} ${y}h${w}v200h-${w}z`} fill={i % 2 ? 'var(--art-hill-near)' : 'var(--art-hill-mid)'} />{[0, 1, 2, 3].map((r) => [0, 1].map((c) => (i + r + c) % 3 !== 0 && <rect x={x + 14 + c * (w / 2 - 4)} y={y + 20 + r * 30} width="14" height="14" fill="var(--art-gold)" />))}</g>)}
+<path d="M990 470h260v180H990z" fill="var(--art-cyan)" /><path d="M1030 470c0-60 50-70 90-120 40 50 90 60 90 120z" fill="var(--art-gold)" /><path d="M1114 318h12v36h-12z" fill="var(--art-gold)" /><path d="M960 390h26v260h-26zM1254 390h26v260h-26z" fill="var(--art-wall-cyan)" /><path d="M954 390l19-40 19 40zM1248 390l19-40 19 40z" fill="var(--art-gold)" /><g fill="var(--art-glow)">{[1024, 1080, 1136, 1192].map((x) => <path d={`M${x} 580v-36c0-16 9-20 16-28 7 8 16 12 16 28v36z`} />)}</g>
+{/* roof terrace */}
+<path d="M0 590h1600v30H0z" fill="var(--art-stone)" /><path d="M0 620h1600v180H0z" fill="var(--art-soil)" /><g stroke="var(--art-wood-deep)" stroke-width="3"><path d="M0 690h1600M900 620l-60 180M1140 620v180M1380 620l60 180" /></g>
+<path d="M700 590V330M1560 590V330" stroke="var(--art-wood)" stroke-width="12" /><path d="M700 336c200 130 640 130 860 0" fill="none" stroke="var(--art-line)" stroke-width="4" />
+{[[780, 376], [880, 408], [990, 428], [1250, 430], [1370, 408], [1480, 374]].map(([x, y]) => <g><circle cx={x} cy={y + 12} r="22" fill="var(--art-glow)" opacity=".25" /><circle cx={x} cy={y + 12} r="11" fill="var(--art-glow)" /></g>)}
+{/* mat, bag, board, ball, books */}
+<path d="M880 780l60-90h400l60 90z" fill="var(--art-berry)" /><path d="M912 770l42-66h372l42 66z" fill="none" stroke="var(--art-wall-blush)" stroke-width="4" />
+<path d="M960 610c0-34 22-52 52-52s52 18 52 52v92H960z" fill="var(--art-gold)" /><path d="M978 646h68v56h-68z" fill="var(--art-roof)" /><path d="M992 560c0-26 40-26 40 0" fill="none" stroke="var(--art-roof)" stroke-width="8" /><path d="M996 660h32" stroke="var(--art-glow)" stroke-width="6" />
+<path d="M1100 726c24-16 46-14 66 0 20-14 42-16 66 0v8h-132z" fill="var(--art-paper)" /><path d="M1250 716h74v14h-74z" fill="var(--art-leaf)" /><path d="M1256 702h62v14h-62z" fill="var(--art-cyan)" /><path d="M1284 676h28l-4 26h-20z" fill="var(--art-paper)" />
+<path d="M1404 716c40 14 130 14 170 0" fill="none" stroke="var(--art-dawn)" stroke-width="14" stroke-linecap="round" /><circle cx="1440" cy="742" r="13" fill="var(--art-paper)" /><circle cx="1538" cy="742" r="13" fill="var(--art-paper)" />
+<circle cx="800" cy="720" r="36" fill="var(--art-paper)" /><path d="M800 700l19 14-7 22h-24l-7-22zM800 684v16M819 714l16-6M812 736l10 14M788 736l-10 14M781 714l-16-6" fill="var(--art-line)" stroke="var(--art-line)" stroke-width="4" />

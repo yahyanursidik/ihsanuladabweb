@@ -1,0 +1,27 @@
+---
+/** Dawn over the West Bandung highlands: a lit house, its neighbours, and the path to the door. */
+const village = [[880, 520, 0.7], [985, 560, 0.85], [1452, 536, 0.8], [1546, 580, 0.95]];
+---
+<rect width="1600" height="800" fill="var(--art-sky)" />
+<g fill="var(--art-glow)">{[[700, 90], [812, 180], [930, 70], [1010, 210], [1490, 110], [1560, 230], [600, 200]].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}</g>
+<circle cx="1230" cy="350" r="250" fill="var(--art-sky-low)" /><circle cx="1230" cy="350" r="190" fill="var(--art-gold)" /><circle cx="1230" cy="350" r="150" fill="var(--art-glow)" />
+<path d="M420 560l180-130 110 50 170-150 80 60 90-60 170 160 150-90 230 140v260H420z" fill="var(--art-hill-far)" />
+<path d="M0 620c260-90 520-100 780-40s520 10 820-40v260H0z" fill="var(--art-hill-mid)" />
+{village.map(([x, y, s]) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-46 0h92v56h-92z" fill="var(--art-wall)" /><path d="M-62 4L0-46 62 4z" fill="var(--art-roof)" /><path d="M-26 14h20v20h-20z" fill="var(--art-glow)" /><path d="M8 16h22v40H8z" fill="var(--art-wood-deep)" /></g>
+))}
+<path d="M560 720c200-110 420-150 670-140s280 40 370 60v160H560z" fill="var(--art-green)" />
+<g fill="none" stroke="var(--art-leaf)" stroke-width="5" opacity=".7"><path d="M620 722c200-90 380-116 560-112" /><path d="M660 762c190-90 340-120 500-122" /><path d="M1310 612c120 6 210 26 290 50" /><path d="M1340 652c100 8 190 30 260 56" /></g>
+{/* path to the door */}
+<path d="M1206 590h48c10 60 90 90 70 130-14 28-70 44-60 80H930c40-70 190-70 230-120 26-32 34-60 46-90z" fill="var(--art-wall-warm)" />
+{/* house */}
+<path d="M1070 400h320v196h-320z" fill="var(--art-wall)" /><path d="M1070 400h320v18h-320z" fill="var(--art-wood-deep)" opacity=".35" />
+<path d="M1020 410l210-172 210 172z" fill="var(--art-roof)" /><path d="M1020 410l210-172 210 172h-46L1230 276 1066 410z" fill="var(--art-roof-deep)" />
+<path d="M1330 268v-48h30v74z" fill="var(--art-wood-deep)" />
+<circle cx="1230" cy="350" r="26" fill="var(--art-glow)" stroke="var(--art-wood-deep)" stroke-width="7" /><path d="M1230 324v52M1204 350h52" stroke="var(--art-wood-deep)" stroke-width="5" />
+<path d="M1194 470h72v126h-72z" fill="var(--art-glow)" stroke="var(--art-wood-deep)" stroke-width="9" /><path d="M1194 470l30 14v112h-30z" fill="var(--art-wood)" />
+{[1100, 1300].map((x) => <g><path d={`M${x} 462h62v62h-62z`} fill="var(--art-glow)" stroke="var(--art-wood-deep)" stroke-width="8" /><path d={`M${x + 31} 462v62M${x} 493h62`} stroke="var(--art-wood-deep)" stroke-width="5" /></g>)}
+<path d="M1180 596h100v12h-100z" fill="var(--art-stone)" />
+{/* trees */}
+{[[1010, 590, 1.25], [1470, 612, 1.5], [860, 640, 0.9]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-6-60h12v64H-6z" fill="var(--art-wood-deep)" /><path d="M0-170c34 0 50 34 46 62s-22 52-46 52-42-24-46-52 12-62 46-62z" fill="var(--art-leaf)" /><path d="M0-170c34 0 50 34 46 62s-22 52-46 52c20-40 26-80 0-114z" fill="var(--art-green)" /></g>)}
+<path d="M0 760c300-60 620-50 900 0s480 20 700-20v60H0z" fill="var(--art-hill-near)" />

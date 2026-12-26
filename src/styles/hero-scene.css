@@ -1,0 +1,42 @@
+/* Hallmark · design-system: design.md · vector hero scenes, shared by every inner page */
+/* The doubled class keeps these rules above the older page stylesheets. */
+html body .scene-hero.scene-hero.scene-hero.scene-hero {
+  position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; align-content: center;
+  width: 100%; max-width: none; min-height: clamp(36rem, 48vw, 46rem); margin: 0; padding-block: 0; background: var(--hero-base); color: var(--color-ui-white);
+}
+html body .scene-hero.scene-hero.scene-hero.scene-hero::before,
+html body .scene-hero.scene-hero.scene-hero.scene-hero::after { content: none; }
+:where(.scene-hero) { --hero-base: var(--art-sky); }
+.scene-hero > .hero-scene { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; }
+.hero-scene--mirror { transform: scaleX(-1); }
+.hero-scene--mirror .keep { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
+.scene-hero--careers { --hero-base: var(--art-umber); }
+.scene-hero--fitrah { --hero-base: var(--art-plum); }
+.scene-hero--ushuluna { --hero-base: var(--art-olive); }
+.scene-hero--hbl, .scene-hero--pkgq { --hero-base: var(--art-hill-near); }
+.scene-hero--hta, .scene-hero--iaiee { --hero-base: var(--art-navy); }
+.scene-hero--deenup { --hero-base: var(--art-teal); }
+
+html body .scene-hero.scene-hero.scene-hero.scene-hero > div { min-height: 0; margin-block: 0; padding-block: var(--space-xl); }
+html body .scene-hero.scene-hero.scene-hero.scene-hero > div :is(h1, p, dl, [class*='actions'], [class*='stats'], [class*='signals'], [class*='note']),
+html body .scene-hero.scene-hero.scene-hero.scene-hero > aside { max-width: min(32rem, 42vw); }
+/* Place names sit on the drawing, so they carry their own ground. */
+html body .scene-hero.scene-hero.scene-hero.scene-hero > p {
+  position: absolute; inset: auto var(--space-lg) var(--space-lg) auto; display: inline-flex; align-items: center; gap: var(--space-2xs); width: auto; margin: 0; padding: var(--space-2xs) var(--space-sm);
+  border: 0; border-radius: var(--radius-control); background: var(--hero-base); color: var(--color-ui-white); font-family: var(--font-body); font-size: var(--text-sm); text-shadow: none;
+}
+
+/* On narrow desktops the headline reaches further into the drawing. */
+@media (min-width: 62.01rem) and (max-width: 76rem) { .hero-scene__shade { transform: translateX(270px); } }
+/* On wide screens the text column starts further in, so the quiet area grows with it. */
+@media (min-width: 100rem) { .hero-scene__shade { transform: translateX(150px); } }
+@media (max-width: 62rem) {
+  html body .scene-hero.scene-hero.scene-hero.scene-hero { --scene-height: clamp(15rem, 56vw, 27rem); min-height: 0; padding-block: 0 calc(var(--scene-height) + var(--space-sm)); }
+  .scene-hero > .hero-scene { inset-block: auto 0; height: var(--scene-height); }
+  .hero-scene__shade { display: none; }
+  html body .scene-hero.scene-hero.scene-hero.scene-hero > div { padding-block: var(--space-xl) var(--space-md); }
+  html body .scene-hero.scene-hero.scene-hero.scene-hero > div :is(h1, p, dl, [class*='actions'], [class*='stats'], [class*='signals'], [class*='note']),
+  html body .scene-hero.scene-hero.scene-hero.scene-hero > aside { max-width: 40rem; }
+  html body .scene-hero.scene-hero.scene-hero.scene-hero > p { inset: auto var(--space-sm) var(--space-sm) auto; }
+}
+html body .scene-hero.scene-hero.scene-hero.scene-hero > aside svg { color: var(--art-gold); }

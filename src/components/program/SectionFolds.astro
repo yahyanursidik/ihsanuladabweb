@@ -1,0 +1,89 @@
+---
+/**
+ * On phones, folds the sections between the contents bar and the program guide under their headings.
+ * The first one stays open, and so does a section marked `data-fold-open`. Without JavaScript, and on wider screens, everything is simply shown.
+ * The script is inline so that the sections are folded before the page is painted.
+ */
+---
+
+<template id="fold-icon"><svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></template>
+<div class="fold-all program-inner" hidden><button type="button" aria-pressed="false" data-open="Buka semua bagian" data-close="Lipat semua bagian">Buka semua bagian</button></div>
+<script is:inline>
+  (() => {
+    const jump = document.querySelector('.program-jump');
+    const guide = document.querySelector('.program-guide');
+    const bar = document.querySelector('.fold-all');
+    if (!jump || !guide || !bar) return;
+    const phone = matchMedia('(max-width: 48rem)');
+    const all = bar.querySelector('button');
+
+    const folds = [];
+    for (let section = jump.nextElementSibling; section && section !== guide; section = section.nextElementSibling) {
+      const headings = [...section.querySelectorAll('h2')];
+      headings.forEach((heading) => {
+        const root = headings.length > 1 ? heading.closest('article') : section;
+        if (!root) return;
+        // Everything after the heading, at each level up to the section, belongs to the fold.
+        const parts = [];
+        for (let node = heading; node !== root; node = node.parentElement) {
+          for (let next = node.nextElementSibling; next; next = next.nextElementSibling) parts.push(next);
+        }
+        if (parts.length) folds.push({ root, heading, parts, open: folds.length === 0 || root.hasAttribute('data-fold-open') });
+      });
+    }
+    if (!folds.length) return;
+    folds[0].root.before(bar);
+
+    const label = () => {
+      const opened = folds.every((fold) => fold.open);
+      all.setAttribute('aria-pressed', String(opened));
+      all.textContent = opened ? all.dataset.close : all.dataset.open;
+    };
+    const set = (fold, open) => {
+      fold.open = open;
+      fold.root.classList.toggle('is-folded', phone.matches && !open);
+      fold.button?.setAttribute('aria-expanded', String(open));
+      label();
+    };
+    const apply = () => {
+      bar.hidden = !phone.matches;
+      folds.forEach((fold) => {
+        if (phone.matches && !fold.button) {
+          fold.button = document.createElement('button');
+          fold.button.type = 'button';
+          fold.button.className = 'fold-button';
+          const text = document.createElement('span');
+          text.append(...fold.heading.childNodes);
+          fold.button.append(text, document.getElementById('fold-icon').content.cloneNode(true));
+          fold.button.addEventListener('click', () => set(fold, !fold.open));
+          fold.heading.append(fold.button);
+          fold.root.classList.add('is-foldable');
+          fold.parts.forEach((part) => part.setAttribute('data-fold-part', ''));
+        } else if (!phone.matches && fold.button) {
+          fold.heading.replaceChildren(...fold.button.firstElementChild.childNodes);
+          fold.button = undefined;
+          fold.root.classList.remove('is-foldable');
+          fold.parts.forEach((part) => part.removeAttribute('data-fold-part'));
+        }
+        set(fold, fold.open);
+      });
+    };
+    // A link to a folded section, or to something inside it, opens it first.
+    const reveal = (hash) => {
+      const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) folds.forEach((fold) => { if (!fold.open && (fold.root.contains(target) || target.contains(fold.root))) set(fold, true); });
+    };
+    all.addEventListener('click', () => {
+      const open = !folds.every((fold) => fold.open);
+      folds.forEach((fold) => set(fold, open));
+    });
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) reveal(link.hash);
+    }, true);
+    addEventListener('hashchange', () => reveal(location.hash));
+    phone.addEventListener('change', apply);
+    apply();
+    reveal(location.hash);
+  })();
+</script>

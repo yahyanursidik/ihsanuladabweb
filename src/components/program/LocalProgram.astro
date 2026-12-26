@@ -1,0 +1,100 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Emblem from '../illustrations/Emblem.astro';
+import HeroScene from '../illustrations/HeroScene.astro';
+import Room from '../illustrations/Room.astro';
+import FoundationNote from '../site/FoundationNote.astro';
+import { foundation } from '../../data/foundation';
+import { getProgram, type ProgramId } from '../../data/programs';
+import { homeCopy, localeMeta, programCopy, type Locale, type RoomId } from '../../i18n/home';
+import { programText } from '../../i18n/programs';
+import { localHref } from '../../i18n/routes';
+import { localText, siteCopy } from '../../i18n/site';
+
+/** English or Arabic summary of a programme page. */
+interface Props { id: ProgramId; locale: Exclude<Locale, 'id'> }
+const { id, locale } = Astro.props;
+const program = getProgram(id);
+const text = programText[locale][id];
+const { audience, summary } = programCopy[locale][id];
+const label = localText[locale].programLabels;
+const site = siteCopy[locale];
+const home = homeCopy[locale];
+const need = id in site.educatorNeeds ? site.educatorNeeds[id as 'hta'] : home.family.rooms[id as RoomId].need;
+const contact = `${foundation.whatsapp}?text=${encodeURIComponent(label.message.replace('{name}', program.name))}`;
+const last = program.scholarship ? label.scholarshipQuestion : label.lastQuestion;
+const questions = [...text.questions, [last.question, last.answer]];
+---
+
+<HomeLayout locale={locale} page={program.href} title={`${program.name} | ${home.meta.title.split(':')[0]}`} description={summary} contact={contact}>
+  <main id="konten">
+    <section class:list={["hero", "hero--page", "scene-hero", `scene-hero--${id}`]} aria-labelledby="program-title">
+      <HeroScene name={id} label="" mirror={locale === 'ar'} />
+      <div class="wrap">
+        <div class="hero__copy">
+          <h1 id="program-title"><bdi>{program.name}</bdi></h1>
+          <p>{summary}</p>
+          <div class="actions">
+            <a class="button button--gold" href={contact}>{label.ask}</a>
+            <a class="button button--line" href="#materi">{label.topics.replace(/\.$/, '')}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>{label.who}</dt><dd>{audience}</dd></div>
+        <div><dt>{label.format}</dt><dd>{text.format}</dd></div>
+        <div><dt>{label.focus}</dt><dd>{text.focus}</dd></div>
+      </dl>
+    </div>
+
+    <section class="wrap split" id="materi" aria-labelledby="topics-title">
+      <div class="split__lead">
+        <h2 id="topics-title">{label.topics}</h2>
+        <div class="split__art"><Room name={id} stones={home.stones} /></div>
+        <p><strong>{site.places[id]}</strong> {need}</p>
+        <a class="text-link" href={`${localeMeta[locale].path}#keluarga`}>{site.house.link}</a>
+      </div>
+      <ul class="topics">
+        {text.topics.map(([title, body]) => <li><h3><bdi>{title}</bdi></h3><p>{body}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="tint" aria-labelledby="prepare-title">
+      <div class="wrap split">
+        <div class="split__lead">
+          <h2 id="prepare-title">{label.prepare}</h2>
+          <p>{label.prepareBody}</p>
+          <a class="text-link" href={contact}>{label.ask}</a>
+        </div>
+        <ol class="topics topics--numbered">
+          {text.preparation.map((item) => <li><p>{item}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap split" aria-labelledby="questions-title">
+      <div class="split__lead"><h2 id="questions-title">{label.questions}</h2></div>
+      <div class="faq program-faq">
+        {questions.map(([question, answer]) => <details><summary><span>{question}</span><ChevronDown size={20} aria-hidden="true" /></summary><p>{answer}</p></details>)}
+      </div>
+    </section>
+
+    <section class="wrap split" aria-labelledby="related-title">
+      <div class="split__lead">
+        <h2 id="related-title">{label.related}</h2>
+        <a class="text-link" href={program.href} hreflang="id">{label.fullPage}</a>
+      </div>
+      <ul class="links">
+        {program.related.map((other) => (
+          <li><a href={localHref(getProgram(other).href, locale)}><Emblem name={other} size={56} /><strong><bdi>{getProgram(other).name}</bdi></strong><span>{programCopy[locale][other].summary}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <FoundationNote locale={locale} />
+  </main>
+</HomeLayout>

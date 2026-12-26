@@ -1,0 +1,22 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Doorstep from '../components/illustrations/Doorstep.astro';
+import { homeCopy } from '../i18n/home';
+---
+
+<HomeLayout locale="id" page="/404/" title="Halaman tidak ditemukan | Ihsanul Adab" description="Halaman ini tidak ada atau sudah dipindahkan." noindex>
+  <main id="konten">
+    <section class="wrap support" aria-labelledby="missing-title">
+      <div class="support__copy">
+        <h1 id="missing-title">Halaman ini tidak ada.</h1>
+        <p>Alamatnya mungkin salah ketik atau sudah dipindahkan. Anda bisa mulai lagi dari sini.</p>
+        <div class="actions">
+          <a class="button button--green" href="/program/">Lihat semua program</a>
+          <a class="text-link" href="/">Ke beranda</a>
+        </div>
+        <p class="other-languages"><a class="text-link" href="/en/" lang="en">This page does not exist. Go to the English homepage</a><a class="text-link" href="/ar/" lang="ar" dir="rtl">هذه الصفحة غير موجودة. إلى الصفحة الرئيسية بالعربية</a></p>
+      </div>
+      <Doorstep label={homeCopy.id.support.art} />
+    </section>
+  </main>
+</HomeLayout>

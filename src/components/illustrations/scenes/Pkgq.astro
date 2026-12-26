@@ -1,0 +1,27 @@
+---
+/** Online talaqqi: one recitation crosses from the teacher's window to the student's. */
+const wave = [26, 54, 92, 140, 190, 140, 214, 160, 214, 140, 190, 140, 92, 54, 26];
+---
+<rect width="1600" height="800" fill="var(--art-hill-near)" />
+<path d="M0 0h1600v620H0z" fill="var(--art-hill-mid)" />
+<g fill="none" stroke="var(--art-hill-far)" stroke-width="3">{[0, 1, 2, 3, 4, 5, 6].map((i) => <path d={`M${660 + i * 140} 0l70 60 70-60M${660 + i * 140} 60l70-60 70 60`} />)}</g>
+{[[700, 0], [1320, 1]].map(([x, night]) => (
+  <g>
+    <path d={`M${x} 610V260c0-40 40-60 60-90 20-28 34-44 50-60 16 16 30 32 50 60 20 30 60 50 60 90v350z`} fill={night ? 'var(--art-navy-low)' : 'var(--art-wall-cyan)'} />
+    <circle cx={x + 110} cy="250" r="36" fill={night ? 'var(--art-glow)' : 'var(--art-gold)'} />{night && <circle cx={x + 124} cy="242" r="30" fill="var(--art-navy-low)" />}
+    <path d={`M${x} 440c50-40 90-40 130-14s60 10 90-6v190H${x}z`} fill={night ? 'var(--art-navy)' : 'var(--art-leaf)'} />
+    <path d={`M${x + 66} 520h88v90h-88z`} fill={night ? 'var(--art-blue)' : 'var(--art-wall)'} /><path d={`M${x + 66} 520c0-26 20-34 44-56 24 22 44 30 44 56z`} fill="var(--art-green)" /><path d={`M${x + 98} 560h24v50h-24z`} fill="var(--art-glow)" /><path d={`M${x + 174} 430h22v180h-22z`} fill={night ? 'var(--art-blue-soft)' : 'var(--art-paper)'} /><path d={`M${x + 168} 430l17-34 17 34z`} fill="var(--art-gold)" />
+    <path d={`M${x} 610V260c0-40 40-60 60-90 20-28 34-44 50-60 16 16 30 32 50 60 20 30 60 50 60 90v350`} fill="none" stroke="var(--art-gold)" stroke-width="16" stroke-linejoin="round" />
+  </g>
+))}
+{/* the voice between them */}
+<g stroke-linecap="round" stroke-width="15">{wave.map((h, i) => <path d={`M${952 + i * 24} ${300 - h / 2}v${h}`} stroke={i % 2 ? 'var(--art-gold)' : 'var(--art-glow)'} />)}</g>
+<path d="M0 610h1600v190H0z" fill="var(--art-wood)" /><path d="M0 610h1600v12H0z" fill="var(--art-wood-deep)" />
+<path d="M600 800l100-140h840l100 140z" fill="var(--art-berry)" /><path d="M664 790l74-108h766l74 108z" fill="none" stroke="var(--art-gold)" stroke-width="5" /><g fill="var(--art-gold)">{[820, 960, 1290, 1430].map((x) => <path d={`M${x} 716l20 20-20 20-20-20z`} />)}</g>
+{/* mushaf on its stand */}
+<path d="M1020 560l170 180M1220 560l-170 180" stroke="var(--art-wood-deep)" stroke-width="24" stroke-linecap="round" /><path d="M1020 560l170 180M1220 560l-170 180" stroke="var(--art-floor)" stroke-width="12" stroke-linecap="round" />
+<path d="M1120 590c-50-46-116-56-186-46l18 62c60-8 116 6 168 38 52-32 108-46 168-38l18-62c-70-10-136 0-186 46z" fill="var(--art-green)" />
+<path d="M1120 576c-46-42-108-52-172-44l16 54c56-6 108 8 156 38 48-30 100-44 156-38l16-54c-64-8-126 2-172 44z" fill="var(--art-paper)" /><path d="M1120 576v48" stroke="var(--art-stone-deep)" stroke-width="4" />
+<g fill="none" stroke="var(--art-stone-deep)" stroke-width="4" stroke-linecap="round"><path d="M978 548c40-2 78 8 110 28M984 564c38-2 72 6 104 26M1262 548c-40-2-78 8-110 28M1256 564c-38-2-72 6-104 26" /></g>
+{/* headphones, the student's side */}
+<path d="M1376 716v-22c0-58 94-58 94 0v22" fill="none" stroke="var(--art-paper)" stroke-width="12" /><rect x="1362" y="704" width="28" height="44" rx="10" fill="var(--art-gold)" /><rect x="1456" y="704" width="28" height="44" rx="10" fill="var(--art-gold)" />

@@ -1,11 +1,17 @@
 ---
 import { ArrowRight, ChevronDown, ClipboardCheck, MessageCircle } from '@lucide/astro';
 import { getProgram, programContactUrl, type ProgramId } from '../data/programs';
+import Emblem from './illustrations/Emblem.astro';
+import SectionFolds from './program/SectionFolds.astro';
+import FoundationNote from './site/FoundationNote.astro';
 import '../styles/program-experience.css';
 interface Props { id: ProgramId; }
 const program = getProgram(Astro.props.id);
 const contactUrl = programContactUrl(program.id);
-const questions = [...program.questions, {
+const questions = [...program.questions, program.scholarship ? {
+  question: 'Apakah peserta membayar?',
+  answer: `Tidak. Peserta ${program.name} belajar dengan beasiswa. Tanyakan kepada admin jadwal pembukaan, jumlah tempat, dan ketentuan beasiswanya.`,
+} : {
   question: 'Bagaimana mengetahui jadwal, biaya, dan ketersediaan?',
   answer: `Hubungi admin dengan menyebut ${program.name} dan kebutuhan Anda. Mintalah informasi kelas atau layanan yang tersedia, jadwal, biaya, persyaratan, serta ketentuan pendaftaran sebelum menentukan pilihan.`,
 }];
@@ -33,8 +39,10 @@ const questions = [...program.questions, {
     <div>
       {program.related.map((id) => {
         const related = getProgram(id);
-        return <a href={related.href}><span><strong>{related.name}</strong><small>{related.summary}</small></span><ArrowRight size={20} aria-hidden="true" /></a>;
+        return <a href={related.href}><Emblem name={id} size={56} /><span><strong>{related.name}</strong><small>{related.summary}</small></span><ArrowRight size={20} aria-hidden="true" /></a>;
       })}
     </div>
   </section>
 </div>
+<SectionFolds />
+<FoundationNote />

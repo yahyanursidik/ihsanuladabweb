@@ -2,38 +2,24 @@
 import {
   ArrowRight,
   BookOpenCheck,
-  ChevronDown,
   CircleCheck,
   Compass,
-  ExternalLink,
   Footprints,
   HeartHandshake,
   House,
   Landmark,
-  Menu,
   MessageCircle,
   Mountain,
   ShieldCheck,
   UserRound,
   UsersRound,
-  Waypoints,
 } from '@lucide/astro';
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
 import '../../styles/father-project-redesign.css';
-
-const programMenuItems = [
-  ['Semua Program', '/#program'],
-  ['Ihsanul Adab Parenting Academy', '/iapa/'],
-  ['The Fitrah Journey', '/program/the-fitrah-journey/'],
-  ['Headmaster & Teacher Academy', '/program/headmaster-teacher-academy/'],
-  ['Kaderisasi Guru Quran PAUD & SD', '/program/kaderisasi-guru-quran-paud-sd/'],
-  ['IAIEE', '/program/iaiee/'],
-  ['Ushuluna', '/program/ushuluna/'],
-  ['DeenUp', '/program/deenup/'],
-  ['IAIS Home-Based Learning', '/program/homebased-learning/'],
-];
 
 const roles = [
   {
@@ -99,59 +85,20 @@ const communityValues = [
   ['Dikuatkan', 'Berjalan bersama laki-laki lain yang juga sedang memperbaiki diri.'],
 ];
 
-const whatsappUrl = 'https://wa.me/6285179676003';
-const consultUrl = 'https://berbagi.link/ypihsanuladab';
+const whatsappUrl = programContactUrl('father');
+const consultUrl = programContactUrl('father');
 ---
 
 <BaseLayout
   title="The Father Project - Menata Peran Ayah Muslim"
   description="Ruang belajar dan komunitas laki-laki Muslim dewasa untuk bertumbuh sebagai hamba, suami, ayah, dan pemimpin keluarga."
+  page="/program/the-father-project/"
+  contact={programContactUrl('father')}
 >
   <div class="hm-father">
-    <a class="hm-father-skip" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-father-masthead hm-masthead">
-      <a class="hm-father-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="50" height="50" />
-        <span>
-          <strong>Ihsanul Adab</strong>
-          <small>The Father Project</small>
-        </span>
-      </a>
-
-      <nav class="hm-father-nav" aria-label="Navigasi utama">
-        <a href="#peran">Empat Peran</a>
-        <a href="#perjalanan">Perjalanan Belajar</a>
-        <a href="#komunitas">Komunitas</a>
-      </nav>
-
-      <div class="hm-father-header-actions">
-        <details class="hm-father-program-menu">
-          <summary>
-            Program
-            <ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
-          </summary>
-          <div>
-            {programMenuItems.map(([label, href]) => <a href={href}>{label}</a>)}
-          </div>
-        </details>
-        <a class="hm-father-text-link" href={consultUrl}>
-          Konsultasi
-          <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
-        </a>
-      </div>
-    </header>
-
     <main id="konten">
-      <section class="hm-father-hero" aria-labelledby="father-title">
-        <img
-          src="/images/father-project-sukawana-hero.png"
-          alt="Seorang lelaki Muslim dewasa tampak dari belakang berjalan di jalur perkebunan teh Sukawana, Bandung Barat"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-        />
-        <div class="hm-father-hero-shade" aria-hidden="true"></div>
+      <section class="hm-father-hero scene-hero scene-hero--father" aria-labelledby="father-title">
+        <HeroScene name="father" label="Matahari terbit di kebun teh Sukawana, dengan jejak kaki besar dan kecil di satu jalan" />
         <div class="hm-father-hero-inner">
           <p class="hm-father-kicker">Ruang tumbuh laki-laki Muslim dewasa</p>
           <h1 id="father-title">The Father Project</h1>
@@ -164,16 +111,16 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
           <div class="hm-father-actions">
             <a class="hm-father-button hm-father-button-primary" href={consultUrl}>
               Mulai konsultasi
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
             <a class="hm-father-button hm-father-button-quiet" href="#peran">
               Lihat perjalanan
-              <Footprints size={18} strokeWidth={1.8} aria-hidden="true" />
+              <Footprints size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
           </div>
         </div>
         <p class="hm-father-hero-caption">
-          <Mountain size={16} strokeWidth={1.7} aria-hidden="true" />
+          <Mountain size={16} stroke-width={1.7} aria-hidden="true" />
           Sukawana, Bandung Barat
         </p>
       </section>
@@ -219,13 +166,13 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
           {roles.map(({ icon: Icon, label, title, detail }, index) => (
             <li style={'--role-index: ' + index}>
               <div class="hm-father-role-marker">
-                <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
+                <Icon size={24} stroke-width={1.7} aria-hidden="true" />
                 <span>{String(index + 1).padStart(2, '0')}</span>
               </div>
               <p>{label}</p>
               <h3>{title}</h3>
               <span>{detail}</span>
-              {index < roles.length - 1 && <ArrowRight class="hm-father-role-arrow" size={22} strokeWidth={1.6} aria-hidden="true" />}
+              {index < roles.length - 1 && <ArrowRight class="hm-father-role-arrow" size={22} stroke-width={1.6} aria-hidden="true" />}
             </li>
           ))}
         </ol>
@@ -262,7 +209,7 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
               <span>{number}</span>
               <h3>{title}</h3>
               <p>{detail}</p>
-              <CircleCheck size={22} strokeWidth={1.6} aria-hidden="true" />
+              <CircleCheck size={22} stroke-width={1.6} aria-hidden="true" />
             </article>
           ))}
         </div>
@@ -272,12 +219,12 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
         <div class="hm-father-growth-heading hm-father-reveal">
           <p class="hm-father-kicker">Perubahan yang diikhtiarkan</p>
           <h2>Ilmu diterjemahkan menjadi sikap yang dapat dirasakan keluarga.</h2>
-          <BookOpenCheck size={42} strokeWidth={1.4} aria-hidden="true" />
+          <BookOpenCheck size={42} stroke-width={1.4} aria-hidden="true" />
         </div>
         <ul>
           {outcomes.map((outcome) => (
             <li class="hm-father-reveal">
-              <ShieldCheck size={22} strokeWidth={1.7} aria-hidden="true" />
+              <ShieldCheck size={22} stroke-width={1.7} aria-hidden="true" />
               <span>{outcome}</span>
             </li>
           ))}
@@ -294,7 +241,7 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
             </p>
             <a class="hm-father-inline-link" href={whatsappUrl}>
               Tanya tentang komunitas
-              <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+              <MessageCircle size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
           </div>
           <div class="hm-father-community-values">
@@ -319,7 +266,7 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
         <ul>
           {audience.map((item) => (
             <li class="hm-father-reveal">
-              <UserRound size={22} strokeWidth={1.6} aria-hidden="true" />
+              <UserRound size={22} stroke-width={1.6} aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
@@ -328,7 +275,7 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
 
       <section class="hm-father-mentor hm-father-section">
         <div class="hm-father-mentor-label">
-          <UsersRound size={28} strokeWidth={1.6} aria-hidden="true" />
+          <UsersRound size={28} stroke-width={1.6} aria-hidden="true" />
           <p class="hm-father-kicker">Pembina dan pengajar</p>
         </div>
         <div>
@@ -345,68 +292,15 @@ const consultUrl = 'https://berbagi.link/ypihsanuladab';
           <div class="hm-father-actions">
             <a class="hm-father-button hm-father-button-primary" href={consultUrl}>
               Konsultasikan program
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
-            <a class="hm-father-button hm-father-button-outline" href={whatsappUrl}>
-              WhatsApp admin
-              <ExternalLink size={17} strokeWidth={1.8} aria-hidden="true" />
+            <a class="hm-father-button hm-father-button-outline" href="/program/">
+              Lihat program lain
+              <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="hm-father-footer">
-      <div class="hm-father-footer-close">
-        <p>Untuk rumah yang lebih tenang, ayah yang lebih hadir.</p>
-        <Mountain size={34} strokeWidth={1.3} aria-hidden="true" />
-      </div>
-      <div class="hm-father-footer-meta">
-        <a class="hm-father-brand" href="/">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="42" height="42" />
-          <span>
-            <strong>Yayasan Pendidikan Ihsanul Adab</strong>
-            <small>Mendidik dengan adab, menumbuhkan dengan ilmu.</small>
-          </span>
-        </a>
-        <nav aria-label="Navigasi footer">
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Program Lain</a>
-        </nav>
-        <p>© 2026 Ihsanul Adab</p>
-      </div>
-    </footer>
-
-    <nav class="hm-mobile-bottom-nav hm-father-bottom-nav" aria-label="Navigasi bawah">
-      <a href="/">
-        <House size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Beranda</span>
-      </a>
-      <a href="#peran">
-        <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Peran</span>
-      </a>
-      <a href="#perjalanan">
-        <Footprints size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Alur</span>
-      </a>
-      <a href="#komunitas">
-        <UsersRound size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Komunitas</span>
-      </a>
-      <details>
-        <summary>
-          <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-          <span>Menu</span>
-        </summary>
-        <div>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Semua Program</a>
-          <a href={consultUrl}>Konsultasi</a>
-        </div>
-      </details>
-    </nav>
   </div>
 </BaseLayout>

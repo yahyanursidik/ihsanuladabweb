@@ -1,0 +1,25 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+
+<svg class="scene" viewBox="0 0 600 400" role="img" aria-label={label}>
+  <rect width="600" height="400" fill="var(--art-wall-cyan)" />
+  <path d="M0 250l90-54 80 30 120-92 60 40 110-60 140 96v190H0z" fill="var(--art-wall-green)" />
+  <path d="M0 300c120-34 210-30 320-8s190 10 280-10v118H0z" fill="var(--art-leaf)" />
+  <path d="M96 340h408v26H96z" fill="var(--art-stone)" /><path d="M76 366h448v34H76z" fill="var(--art-stone-deep)" />
+  <path d="M128 150h344v190H128z" fill="var(--art-wall-warm)" />
+  <path d="M190 176h220v98H190z" fill="var(--art-wood-deep)" /><path d="M198 184h204v82H198z" fill="var(--art-green)" />
+  <g fill="var(--art-paper)" font-family="var(--font-display-ar)" font-weight="700" font-size="44" text-anchor="middle"><text x="248" y="242">بَ</text><text x="300" y="242">بِ</text><text x="352" y="242">بُ</text></g>
+  <path d="M198 274h204" stroke="var(--art-floor)" stroke-width="8" /><path d="M222 268h22v5h-22z" fill="var(--art-paper)" />
+  <g stroke="var(--art-wood)" stroke-width="14"><path d="M124 146v196M476 146v196" /></g><g stroke="var(--art-wood)" stroke-width="8"><path d="M124 196l34-44M476 196l-34-44" /></g>
+  <path d="M300 34L540 150H60z" fill="var(--art-roof)" /><path d="M300 34L540 150h-24L300 54 84 150H60z" fill="var(--art-roof-deep)" />
+  <g stroke="var(--art-roof-deep)" stroke-width="2" opacity=".6"><path d="M176 112h248M218 90h164M132 132h336" /></g>
+  <path d="M300 150v14" stroke="var(--art-line)" stroke-width="2" /><path d="M286 172c0-7 6-10 14-10s14 3 14 10z" fill="var(--art-gold)" />
+  <g fill="var(--art-wood)"><rect x="152" y="312" width="76" height="8" rx="3" /><rect x="262" y="312" width="76" height="8" rx="3" /><rect x="372" y="312" width="76" height="8" rx="3" /></g>
+  <g stroke="var(--art-wood-deep)" stroke-width="5" stroke-linecap="round"><path d="M162 320v20M218 320v20M272 320v20M328 320v20M382 320v20M438 320v20" /></g>
+  <g fill="var(--art-paper)" stroke="var(--art-line)" stroke-width="1.500" stroke-linejoin="round"><path d="M172 310c6-5 12-4 18 0 6-4 12-5 18 0v2h-36zM392 310c6-5 12-4 18 0 6-4 12-5 18 0v2h-36z" /></g>
+  <path d="M286 300l28 14M314 300l-28 14" stroke="var(--art-wood-deep)" stroke-width="4" stroke-linecap="round" /><path d="M300 300c-7-6-15-7-24-4l3 8c8-2 15 0 21 4 6-4 13-6 21-4l3-8c-9-3-17-2-24 4z" fill="var(--art-gold)" /><path d="M300 298c-6-5-13-6-20-4l2 7c7-1 13 0 18 4 5-4 11-5 18-4l2-7c-7-2-14-1-20 4z" fill="var(--art-paper)" />
+  <path d="M46 372V282M560 372v-70" stroke="var(--art-wood-deep)" stroke-width="7" stroke-linecap="round" />
+  <path d="M46 214c22 0 32 20 28 38 10 10 6 36-12 38-8 8-24 8-32 0-18-2-22-28-12-38-4-18 6-38 28-38z" fill="var(--art-green)" /><path d="M560 246c18 0 26 16 23 30 9 8 5 29-9 31-7 7-21 7-28 0-14-2-18-23-9-31-3-14 5-30 23-30z" fill="var(--art-green)" />
+</svg>
