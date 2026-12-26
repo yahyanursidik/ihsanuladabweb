@@ -1,0 +1,34 @@
+---
+/** A library of three arches: books on both sides, a moonlit garden in the middle. */
+const tones = ['berry', 'wall-blush', 'gold', 'plum-low', 'paper', 'green', 'roof', 'berry', 'leaf', 'wall-blush'];
+const row = (x: number, y: number, width: number, seed: number) => {
+  const books = []; let at = x; let i = seed;
+  while (at < x + width - 16) { const w = 13 + ((i * 7) % 12); const h = 62 + ((i * 13) % 26); books.push({ x: at, y: y - h, w: Math.min(w, x + width - at), h, tone: tones[i % tones.length] }); at += w + 2; i += 1 + (i % 2); if (i % 7 === 0) at += 24; }
+  return books;
+};
+const shelves = [286, 392, 498, 604];
+---
+<rect width="1600" height="800" fill="var(--art-plum)" />
+<path d="M0 0h1600v660H0z" fill="var(--art-plum-low)" />
+{[720, 1330].map((x, s) => (
+  <g>
+    <path d={`M${x} 660V240c0-80 50-130 115-130s115 50 115 130v420z`} fill="var(--art-plum)" />
+    {shelves.map((y, i) => <g>{(i === 0 ? row(x + 24, y, 186, 3 + s) : row(x + 8, y, 214, i * 4 + s * 3 + 1)).map((b) => <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="2" fill={`var(--art-${b.tone})`} />)}<path d={`M${x} ${y}h230v12H${x}z`} fill="var(--art-floor)" /></g>)}
+    <path d={`M${x} 660V240c0-80 50-130 115-130s115 50 115 130v420`} fill="none" stroke="var(--art-floor)" stroke-width="16" />
+  </g>
+))}
+{/* garden arch */}
+<path d="M990 660V250c0-104 62-170 150-170s150 66 150 170v410z" fill="var(--art-sky)" />
+<circle cx="1160" cy="220" r="74" fill="var(--art-glow)" /><circle cx="1184" cy="206" r="60" fill="var(--art-sky)" /><g fill="var(--art-glow)">{[[1050, 190], [1078, 300], [1234, 312], [1120, 340], [1030, 250]].map(([x, y]) => <circle cx={x} cy={y} r="4" />)}</g>
+<path d="M990 500c90-50 200-50 300-10v170H990z" fill="var(--art-hill-far)" /><path d="M990 570c110-40 200-30 300 0v90H990z" fill="var(--art-green)" />
+<path d="M1118 660c0-40 40-46 34-76s-20-30-14-56h10c-2 22 26 30 30 58s-6 40 10 74z" fill="var(--art-wall-warm)" />
+{[[1030, 590], [1062, 616], [1218, 586], [1250, 620], [1196, 626]].map(([x, y], i) => <g><path d={`M${x} ${y}v42`} stroke="var(--art-leaf)" stroke-width="5" /><path d={`M${x} ${y + 4}c-18 0-22-18-16-30 6 2 12 6 16 12 4-6 10-10 16-12 6 12 2 30-16 30z`} fill={i % 2 ? 'var(--art-wall-blush)' : 'var(--art-berry)'} /></g>)}
+<path d="M990 660V250c0-104 62-170 150-170s150 66 150 170v410" fill="none" stroke="var(--art-gold)" stroke-width="18" />
+{/* floor, ladder, reading table */}
+<path d="M0 660h1600v140H0z" fill="var(--art-wood-deep)" /><path d="M0 660h1600v10H0z" fill="var(--art-soil)" />
+<path d="M560 800l90-90h900l90 90z" fill="var(--art-berry)" /><path d="M612 786l62-62h854l60 62z" fill="none" stroke="var(--art-wall-blush)" stroke-width="4" />
+<path d="M1330 700l70-460M1396 712l70-460" stroke="var(--art-gold)" stroke-width="12" stroke-linecap="round" /><g stroke="var(--art-gold)" stroke-width="9">{[0, 1, 2, 3, 4, 5].map((i) => <path d={`M${1342 + i * 11} ${628 - i * 70}l66 10`} />)}</g>
+<path d="M850 636h300v18H850z" fill="var(--art-floor)" /><path d="M880 654l-12 110M1120 654l12 110" stroke="var(--art-floor)" stroke-width="14" stroke-linecap="round" />
+<path d="M936 632c22-16 44-14 64 0 20-14 42-16 64 0v6H936z" fill="var(--art-paper)" /><path d="M1000 632v6" stroke="var(--art-line)" stroke-width="3" />
+<path d="M886 636v-74" stroke="var(--art-gold)" stroke-width="7" /><path d="M852 566c0-34 14-48 34-48s34 14 34 48z" fill="var(--art-gold)" /><path d="M856 566h60l40 70H824z" fill="var(--art-glow)" opacity=".28" /><path d="M868 630h36v8h-36z" fill="var(--art-gold)" />
+<path d="M1088 604h34l-5 32h-24z" fill="var(--art-paper)" /><path d="M1105 604c-4-30-20-38-30-40 2 22 12 36 30 40zm0 0c0-34 10-46 24-52 4 24-4 44-24 52z" fill="var(--art-leaf)" />

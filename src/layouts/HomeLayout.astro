@@ -1,0 +1,29 @@
+---
+import SiteHead from '../components/SiteHead.astro';
+import Breadcrumb from '../components/site/Breadcrumb.astro';
+import BottomNav from '../components/site/BottomNav.astro';
+import Masthead from '../components/site/Masthead.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { homeCopy, localeMeta, type Locale } from '../i18n/home';
+import { pagePaths } from '../i18n/routes';
+import '../styles/home.css';
+
+/** Shell for the homepage and for the English and Arabic pages. `page` is the Indonesian path. */
+interface Props { locale: Locale; page: string; title: string; description: string; imageAlt?: string; contact?: string; noindex?: boolean }
+const { locale, page, title, description, imageAlt, contact, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale} dir={localeMeta[locale].dir}>
+  <head>
+    <SiteHead title={title} description={description} locale={locale} paths={pagePaths(page)} imageAlt={imageAlt} noindex={noindex} />
+  </head>
+  <body>
+    <a class="ia-skip" href="#konten">{homeCopy[locale].skip}</a>
+    <Masthead locale={locale} page={page} contact={contact} />
+    <Breadcrumb locale={locale} page={page} />
+    <div class="hm-home"><slot /></div>
+    <SiteFooter locale={locale} page={page} />
+    <BottomNav locale={locale} page={page} contact={contact} />
+  </body>
+</html>

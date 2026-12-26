@@ -1,41 +1,27 @@
 ---
+import HeroScene from '../components/illustrations/HeroScene.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   ArrowRight,
   BadgeCheck,
   BookOpen,
-  Building2,
-  ChevronDown,
   Compass,
-  ExternalLink,
-  GraduationCap,
   HeartHandshake,
   House,
-  Landmark,
   Library,
-  Menu,
   School,
-  ShieldCheck,
   Sprout,
-  UsersRound,
 } from '@lucide/astro';
+import HouseScene from '../components/illustrations/HouseScene.astro';
+import LegalRecord from '../components/site/LegalRecord.astro';
+import Nonprofit from '../components/site/Nonprofit.astro';
+import PlaceBand from '../components/site/PlaceBand.astro';
+import { contactUrl } from '../data/foundation';
+import { homeCopy } from '../i18n/home';
+import { siteCopy } from '../i18n/site';
 import '../styles/about-redesign.css';
 
-const consultationUrl = 'https://berbagi.link/ypihsanuladab';
-const lmsUrl = 'https://hub.ihsanuladab.or.id/';
-
-const programMenuItems = [
-  ['Semua Program', '/#program', 'Peta ekosistem belajar'],
-  ['Ihsanul Adab Parenting Academy', '/iapa/', 'Parenting Islami keluarga'],
-  ['The Father Project', '/program/the-father-project/', 'Komunitas ayah Muslim'],
-  ['The Fitrah Journey', '/program/the-fitrah-journey/', 'Ruang tumbuh muslimah'],
-  ['Headmaster & Teacher Academy', '/program/headmaster-teacher-academy/', 'Pengembangan guru dan sekolah'],
-  ['PKGQ PAUD & SD', '/program/kaderisasi-guru-quran-paud-sd/', 'Kaderisasi guru Al-Qur\'an'],
-  ['IAIEE', '/program/iaiee/', 'Konsultasi mutu pendidikan'],
-  ['Ushuluna', '/program/ushuluna/', 'Fondasi Islam bertahap'],
-  ['DeenUp', '/program/deenup/', 'Pembinaan remaja Muslim'],
-  ['IAIS Home-Based Learning', '/program/homebased-learning/', 'Sekolah Islam dari rumah'],
-];
+const consultationUrl = contactUrl(homeCopy.id.nav.contactMessage);
 
 const teamGroups = [
   {
@@ -45,9 +31,9 @@ const teamGroups = [
       ['Yahya Nursidik, S.Pd, M.T.', 'Pendiri dan Pembina Yayasan'],
       ['Dr. Muhammad Bisri Mustofa, S.Pd, M.Si', 'Ketua'],
       ['Agus Setiawan, S.Si', 'Staf Komunikasi, Informasi, dan Pelayanan Publik'],
-      ['Agus Gunawan, S.T, M.E', 'Executive Operation'],
-      ['Taufik Rendi Anggara, S.Si., M.T.', 'Executive Operation'],
-      ['Darizki Pratama, S.Kom, M.M.', 'Staf IT Department'],
+      ['Agus Gunawan, S.T, M.E', 'Bendahara'],
+      ['Taufik Rendi Anggara, S.Si., M.T.', 'Sekretaris'],
+      ['Darizki Pratama, S.Kom, M.M.', 'Ketua Pengawas'],
       ['Oktarian Iskandar, S.T., M.Sc.', 'Staf Khusus Sekretariat'],
     ],
   },
@@ -56,8 +42,8 @@ const teamGroups = [
     description: 'Membersamai kelas, pembinaan, kaderisasi, dan pelatihan sesuai bidang serta program masing-masing.',
     members: [
       ['Ustadz Heykal Syaban, Lc., M.Ag', 'Pembina dan Pengajar The Father Project dan Ushuluna'],
-      ['Ustadz Lanlan Tuhfatul Lanfas, Lc., M.A.', 'Pengajar'],
-      ['Ustadz Rendi Rustandi', 'Pembina dan Pengajar Program Kaderisasi Guru Al-Qur\'an PAUD dan SD'],
+      ['Ustadz Lanlan Tuhfatul Lanfas, B.A., M.A., Gr.', 'Pengajar'],
+      ['Ustadz Rendi Rustandi, S.Pd.I.', 'Pembina dan Pengajar Program Kaderisasi Guru Al-Qur\'an PAUD dan SD'],
       ['Dr. Azis Lukman Praja, M.Si', 'Pengajar dan Tim Pelatihan Headmaster & Teacher Academy'],
       ['Ustadzah Ishmahsarah Nur Alim, B.Ed.', 'Program The Fitrah Journey dan Pengajar'],
       ['Ustadz Muhammad Abid Alimuddin, B.A., M.Ed.', 'Pengajar Program Ushuluna'],
@@ -92,79 +78,17 @@ const coreValues = [
   ['Relevan tanpa kehilangan arah', 'Media dan metode modern digunakan secukupnya dengan tetap menjaga nilai dan batasan Islam.'],
 ];
 
-const footerLinks = [
-  ['Program', '/#program'],
-  ['Tentang Kami', '/tentang-kami/'],
-  ['Karir', '/karir-pengabdian/'],
-  ['Kontak', '/#kontak'],
-];
 ---
 
 <BaseLayout
   title="Tentang Kami - Yayasan Pendidikan Ihsanul Adab"
   description="Mengenal Yayasan Pendidikan Ihsanul Adab, arah pendidikan, prinsip kerja, tim, visi, dan nilai yang melandasi layanan untuk keluarga, pendidik, serta lembaga."
+  page="/tentang-kami/"
 >
   <div class="hm-about">
-    <a class="hm-skip-link" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-about-header hm-masthead">
-      <div class="hm-about-topline">
-        <p>Ekosistem pendidikan Islam untuk keluarga, pendidik, dan lembaga.</p>
-        <a href={consultationUrl}>
-          Konsultasi program
-          <ExternalLink size={15} aria-hidden="true" />
-        </a>
-      </div>
-
-      <div class="hm-about-nav">
-        <a class="hm-about-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab, kembali ke beranda">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="54" height="54" />
-          <span>
-            <strong>Ihsanul Adab</strong>
-            <small>Yayasan Pendidikan</small>
-          </span>
-        </a>
-
-        <nav class="hm-about-primary-nav" aria-label="Navigasi utama">
-          <a href="/">Beranda</a>
-          <a class="is-current" href="/tentang-kami/" aria-current="page">Tentang Kami</a>
-          <details>
-            <summary>
-              Program
-              <ChevronDown size={16} aria-hidden="true" />
-            </summary>
-            <div class="hm-about-program-panel">
-              {programMenuItems.map(([label, href, note]) => (
-                <a href={href}>
-                  <span>{label}</span>
-                  <small>{note}</small>
-                </a>
-              ))}
-            </div>
-          </details>
-          <a href="#tim">Tim</a>
-          <a href="#visi-misi">Visi dan Misi</a>
-          <a href="/karir-pengabdian/">Karir</a>
-        </nav>
-
-        <a class="hm-button hm-button-dark hm-about-lms" href={lmsUrl}>
-          Akses LMS
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-      </div>
-
-      <nav class="hm-about-subnav" aria-label="Navigasi bagian Tentang Kami">
-        <span>Di halaman ini</span>
-        <a href="#siapa-kami">Siapa kami</a>
-        <a href="#cara-kerja">Cara bekerja</a>
-        <a href="#tim">Tim</a>
-        <a href="#visi-misi">Visi dan misi</a>
-        <a href="#nilai">Nilai</a>
-      </nav>
-    </header>
-
     <main id="konten">
-      <section class="hm-about-hero" aria-labelledby="about-title">
+      <section class="hm-about-hero scene-hero scene-hero--about" aria-labelledby="about-title">
+        <HeroScene name="about" label="Rumah berlampu di perbukitan Bandung Barat saat fajar, dengan jalan menuju pintunya" />
         <div class="hm-about-hero-copy" data-reveal>
           <p class="hm-eyebrow">Tentang Yayasan Pendidikan Ihsanul Adab</p>
           <h1 id="about-title">Yayasan Pendidikan Ihsanul Adab</h1>
@@ -180,25 +104,11 @@ const footerLinks = [
             <a class="hm-text-link" href="#tim">Kenali tim kami</a>
           </div>
         </div>
-
-        <figure class="hm-about-hero-visual" data-reveal>
-          <img
-            src="/images/home-hero-garden-learning.png"
-            alt="Meja belajar dengan buku tertutup, kompas, lentera, tanaman, dan kartu alur kosong tanpa figur makhluk bernyawa"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          />
-          <figcaption>
-            <Compass size={17} aria-hidden="true" />
-            Arah yang jelas membantu setiap ikhtiar belajar tetap terjaga.
-          </figcaption>
-        </figure>
       </section>
 
       <section class="hm-about-summary" aria-label="Ringkasan yayasan">
         <dl class="hm-about-facts">
-          <div><dt>Status</dt><dd>Yayasan terdaftar</dd></div>
+          <div><dt>Status</dt><dd>Yayasan nirlaba terdaftar</dd></div>
           <div><dt>Jangkauan</dt><dd>Keluarga hingga lembaga</dd></div>
           <div><dt>Arah</dt><dd>Tauhid, adab, ilmu, amal</dd></div>
         </dl>
@@ -234,6 +144,12 @@ const footerLinks = [
           <article data-reveal><Library size={24} aria-hidden="true" /><div><h3>Masyarakat pembelajar</h3><p>Program fondasi Islam, komunitas, dan dakwah digital yang mudah diakses serta terjaga.</p></div></article>
         </div>
       </section>
+
+      <div class="ia-wrap ia-place-band">
+        <PlaceBand title="Satu rumah untuk seluruh keluarga." body={siteCopy.id.house.body + ' Pilih ruang di gambar untuk membaca programnya.'} link={{ label: 'Lihat semua program', href: '/program/' }}>
+          <HouseScene copy={homeCopy.id} base="/" />
+        </PlaceBand>
+      </div>
 
       <section class="hm-about-process" id="cara-kerja" aria-labelledby="process-title">
         <div class="hm-about-process-copy">
@@ -317,19 +233,8 @@ const footerLinks = [
         </ol>
       </section>
 
-      <section class="hm-about-trust" aria-labelledby="trust-title">
-        <div class="hm-trust-icon"><Landmark size={34} aria-hidden="true" /></div>
-        <div>
-          <p class="hm-eyebrow">Amanah lembaga</p>
-          <h2 id="trust-title">Pijakan resmi, pelayanan yang dapat dipertanggungjawabkan.</h2>
-          <p>Yayasan Pendidikan Ihsanul Adab terdaftar melalui Direktorat Jenderal Administrasi Hukum Umum dengan nomor <strong>AHU-0008837.AH.01.04.Tahun 2025</strong>.</p>
-        </div>
-        <ul>
-          <li><ShieldCheck size={18} aria-hidden="true" /> Amanah dan transparan</li>
-          <li><GraduationCap size={18} aria-hidden="true" /> Profesionalisme Islami</li>
-          <li><Building2 size={18} aria-hidden="true" /> Sistem yang terus diperbaiki</li>
-        </ul>
-      </section>
+      <div class="ia-band" id="nirlaba"><Nonprofit locale="id" /></div>
+      <div class="ia-legal-band" id="legalitas"><LegalRecord locale="id" board /></div>
 
       <section class="hm-about-cta" aria-labelledby="cta-title">
         <div>
@@ -339,37 +244,10 @@ const footerLinks = [
         </div>
         <div class="hm-about-cta-actions">
           <a class="hm-button hm-button-accent" href={consultationUrl}>Konsultasi program<ArrowRight size={17} aria-hidden="true" /></a>
-          <a class="hm-text-link hm-text-link-light" href="/#program">Lihat semua program</a>
+          <a class="hm-text-link hm-text-link-light" href="/program/">Lihat semua program</a>
         </div>
       </section>
     </main>
-
-    <footer class="hm-about-footer">
-      <div class="hm-about-footer-statement">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="48" height="48" />
-        <p>Mendidik dengan adab. Menumbuhkan dengan ilmu. Mengokohkan dengan amal.</p>
-      </div>
-      <nav aria-label="Navigasi footer">{footerLinks.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
-      <small>Yayasan Pendidikan Ihsanul Adab</small>
-    </footer>
-
-    <nav class="hm-mobile-bottom-nav" aria-label="Navigasi cepat mobile">
-      <a href="/"><House size={21} aria-hidden="true" /><span>Beranda</span></a>
-      <a class="is-current" href="#siapa-kami" aria-current="page"><Building2 size={21} aria-hidden="true" /><span>Profil</span></a>
-      <a href="#tim"><UsersRound size={21} aria-hidden="true" /><span>Tim</span></a>
-      <a href="#visi-misi"><Compass size={21} aria-hidden="true" /><span>Visi</span></a>
-      <details>
-        <summary><Menu size={21} aria-hidden="true" /><span>Menu</span></summary>
-        <div class="hm-mobile-more-panel">
-          <a href="#cara-kerja">Cara kami bekerja</a>
-          <a href="#nilai">Nilai inti</a>
-          <a href="/#program">Semua program</a>
-          <a href="/karir-pengabdian/">Karir dan pengabdian</a>
-          <a href={lmsUrl}>Akses LMS</a>
-          <a href={consultationUrl}>Konsultasi program</a>
-        </div>
-      </details>
-    </nav>
   </div>
 
   <script>

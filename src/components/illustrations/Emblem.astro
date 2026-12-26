@@ -1,0 +1,21 @@
+---
+import type { ProgramId } from '../../data/programs';
+
+/** Small sign for each program, drawn from the main object in its hero scene. */
+interface Props { name: ProgramId; size?: number; class?: string }
+const { name, size = 64, class: className } = Astro.props;
+const ground = { iapa: 'green', father: 'hill-far', fitrah: 'berry', ushuluna: 'olive-low', hbl: 'roof', deenup: 'teal-low', hta: 'navy-low', pkgq: 'hill-mid', iaiee: 'blue' }[name];
+---
+
+<svg class:list={['emblem', className]} viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" focusable="false">
+  <rect width="64" height="64" rx="10" fill={`var(--art-${ground})`} />
+  {name === 'iapa' && <Fragment><path d="M12 30L32 12l20 18v4H12z" fill="var(--art-gold)" /><path d="M20 40c0-4 2-6 6-6h12c4 0 6 2 6 6v4H20z" fill="var(--art-paper)" /><path d="M14 41c0-3 2-4 4-4s4 1 4 4v4h20v-4c0-3 2-4 4-4s4 1 4 4v11H14z" fill="var(--art-paper)" /><path d="M31.200 36h1.600v9h-1.600z" fill="var(--art-green)" /><path d="M17 52h5v3h-5zM42 52h5v3h-5z" fill="var(--art-gold)" /></Fragment>}
+  {name === 'father' && <Fragment><circle cx="32" cy="27" r="14" fill="var(--art-gold)" /><path d="M8 34l14-9 9 5 8-8 17 12v20H8z" fill="var(--art-sky)" /><path d="M8 40c14-6 30-7 48-2v18H8z" fill="var(--art-leaf)" /><path d="M35 37h4c3 7-10 9-6 19H19c0-10 18-11 16-19z" fill="var(--art-paper)" /></Fragment>}
+  {name === 'fitrah' && <Fragment><path d="M14 54V31c0-12 8-20 18-20s18 8 18 20v23z" fill="var(--art-plum)" stroke="var(--art-gold)" stroke-width="4" /><path d="M35 18a9 9 0 1 0 7 13 7.500 7.500 0 1 1-7-13z" fill="var(--art-glow)" /><path d="M32 54V44" stroke="var(--art-leaf)" stroke-width="3" /><path d="M32 46c-6 0-7-6-5-10 2 1 4 2 5 4 1-2 3-3 5-4 2 4 1 10-5 10z" fill="var(--art-wall-blush)" /></Fragment>}
+  {name === 'ushuluna' && <Fragment><path d="M10 43h13v11H10zM25 43h14v11H25zM41 43h13v11H41z" fill="var(--art-paper)" /><path d="M16 30h15v11H16zM33 30h15v11H33z" fill="var(--art-stone)" /><path d="M23 17h18v11H23z" fill="var(--art-gold)" /><path d="M32 8v5M22 11l3 4M42 11l-3 4" stroke="var(--art-glow)" stroke-width="2.500" stroke-linecap="round" /></Fragment>}
+  {name === 'hbl' && <Fragment><path d="M12 34h18v20H12z" fill="var(--art-paper)" /><path d="M16 54V46a5 5 0 0 1 10 0v8z" fill="var(--art-roof)" /><path d="M9 34l12-14 12 14z" fill="var(--art-gold)" /><path d="M34 38h18v16H34z" fill="var(--art-green)" /><path d="M43 42v8" stroke="var(--art-paper)" stroke-width="3.500" stroke-linecap="round" /><path d="M34 36a9 9 0 0 1 18 0z" fill="var(--art-glow)" /><path d="M41.500 21h3v6h-3z" fill="var(--art-paper)" /></Fragment>}
+  {name === 'deenup' && <Fragment><path d="M32 7l7 25-7 25-7-25z" fill="var(--art-gold)" /><path d="M7 32l25-7 25 7-25 7z" fill="var(--art-paper)" /><path d="M32 7l7 25h-14z" fill="var(--art-glow)" /><circle cx="32" cy="32" r="4" fill="var(--art-teal)" /><g fill="var(--art-glow)"><circle cx="15" cy="15" r="2" /><circle cx="50" cy="17" r="2.500" /><circle cx="48" cy="49" r="2" /></g></Fragment>}
+  {name === 'hta' && <Fragment><path d="M8 12h48v32H8z" fill="var(--art-floor)" /><path d="M11 15h42v26H11z" fill="var(--art-green)" /><path d="M23 37V28l9-7 9 7v9zM29 37v-6h6v6" fill="none" stroke="var(--art-paper)" stroke-width="2.500" stroke-linejoin="round" /><path d="M20 44l-5 11M44 44l5 11" stroke="var(--art-floor)" stroke-width="4" stroke-linecap="round" /><path d="M36 41h8v3h-8z" fill="var(--art-gold)" /></Fragment>}
+  {name === 'pkgq' && <Fragment><path d="M20 15v7M26 11v15M32 8v21M38 11v15M44 15v7" stroke="var(--art-gold)" stroke-width="3.500" stroke-linecap="round" /><path d="M23 40l18 16M41 40L23 56" stroke="var(--art-floor)" stroke-width="4" stroke-linecap="round" /><path d="M32 39c-6-6-14-7-23-6l3 11c8-1 14 0 20 5 6-5 12-6 20-5l3-11c-9-1-17 0-23 6z" fill="var(--art-paper)" /><path d="M32 39v10" stroke="var(--art-stone-deep)" stroke-width="1.500" /></Fragment>}
+  {name === 'iaiee' && <Fragment><path d="M32 28H12v24h20M32 14L10 28M18 34h7v8h-7z" fill="none" stroke="var(--art-paper)" stroke-width="2.500" stroke-linejoin="round" /><path d="M32 28h20v24H32z" fill="var(--art-paper)" /><path d="M32 13l24 15H32z" fill="var(--art-gold)" /><path d="M40 34h7v8h-7zM32 40h5v12h-5z" fill="var(--art-navy-low)" /><path d="M32 8v48" stroke="var(--art-glow)" stroke-width="2" stroke-dasharray="4 3" /></Fragment>}
+</svg>

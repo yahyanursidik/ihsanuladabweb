@@ -1,0 +1,30 @@
+---
+/** A family garden after sunset. The washing on the line tells who lives here. */
+---
+<rect width="1600" height="800" fill="var(--art-sky)" /><path d="M0 330h1600v250H0z" fill="var(--art-sky-low)" />
+<g fill="var(--art-glow)">{[[640, 80], [760, 170], [890, 60], [560, 210], [700, 270]].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}</g>
+<path d="M1012 96a54 54 0 1 0 50 74 44 44 0 1 1-50-74z" fill="var(--art-glow)" />
+<path d="M0 560c300-90 640-100 940-60s420-20 660-30v200H0z" fill="var(--art-hill-far)" />
+{/* house front */}
+<path d="M1190 280h410v350h-410z" fill="var(--art-wall-warm)" /><path d="M1130 300l190-150h280v150z" fill="var(--art-roof)" /><path d="M1130 300l190-150h40L1186 300z" fill="var(--art-roof-deep)" /><path d="M1190 300h410v16h-410z" fill="var(--art-wood-deep)" opacity=".4" />
+<path d="M1236 372h110v112h-110z" fill="var(--art-glow)" stroke="var(--art-wood-deep)" stroke-width="10" /><path d="M1291 372v112M1236 428h110" stroke="var(--art-wood-deep)" stroke-width="6" /><path d="M1226 484h130v12h-130z" fill="var(--art-wood)" /><path d="M1240 484c4-26 20-30 28-14 10-22 26-18 30 2 12-18 26-10 30 12z" fill="var(--art-leaf)" />
+<path d="M1412 366h124v264h-124z" fill="var(--art-glow)" stroke="var(--art-wood-deep)" stroke-width="12" /><path d="M1412 366l54 24v240h-54z" fill="var(--art-wood)" /><circle cx="1452" cy="510" r="6" fill="var(--art-gold)" />
+<path d="M1376 340v32" stroke="var(--art-line)" stroke-width="4" /><path d="M1360 382l16-14 16 14v30l-8 8h-16l-8-8z" fill="var(--art-gold)" />
+<path d="M1390 630h170v18h-170z" fill="var(--art-stone)" /><path d="M1374 648h202v18h-202z" fill="var(--art-stone-deep)" />
+{/* garden */}
+<path d="M0 660c300-60 700-70 1100-40s400 40 500 40v140H0z" fill="var(--art-green)" />
+<path d="M1390 666h170c-10 60-150 60-190 134h-230c40-90 230-70 250-134z" fill="var(--art-wall-warm)" opacity=".9" />
+<g transform="translate(145 98) scale(.85)">
+<path d="M700 200c70-6 118 34 122 90 40 20 48 80 10 112-30 30-90 26-132 24-60 8-128-4-146-46-26-46 0-92 34-104 4-46 50-74 112-76z" fill="var(--art-leaf)" /><path d="M700 200c70-6 118 34 122 90 40 20 48 80 10 112-30 30-90 26-132 24 70-40 90-160 0-226z" fill="var(--art-green)" />
+<path d="M684 410h32l8 250h-48z" fill="var(--art-wood-deep)" />
+</g>
+{/* washing line: father, mother, and two children */}
+<path d="M716 372c160 44 320 40 474 2" fill="none" stroke="var(--art-paper)" stroke-width="4" />
+<path d="M776 398l26-8c8 10 24 12 32 2l28 8 22 44-24 12-8-12v96h-62v-96l-8 12-26-14z" fill="var(--art-paper)" /><path d="M818 398v60" stroke="var(--art-stone-deep)" stroke-width="3" /><g fill="var(--art-stone-deep)"><circle cx="824" cy="418" r="3" /><circle cx="824" cy="436" r="3" /></g>
+<path d="M912 402l24-6c8 10 22 10 30 0l24 6 24 56-22 10-8-16 26 134H890l26-134-8 16-22-10z" fill="var(--art-berry)" /><path d="M894 566h114l4 20H890z" fill="var(--art-wall-blush)" />
+<path d="M1042 400l16-5c6 7 14 7 20 0l18 5 14 30-16 8-5-8v52h-42v-52l-5 8-16-8z" fill="var(--art-gold)" />
+<path d="M1122 392l12-4c4 6 12 6 16-1l14 4 10 24-12 6-4-6 10 44h-42l10-44-4 6-12-6z" fill="var(--art-cyan)" />
+<g fill="var(--art-wood)">{[[800, 384], [840, 388], [934, 390], [968, 392], [1056, 390], [1080, 388], [1132, 384], [1152, 381]].map(([x, y]) => <path d={`M${x - 3} ${y}h7v18h-7z`} />)}</g>
+{/* flower beds and a ball */}
+{[[920, 690], [1000, 720], [1080, 694], [840, 726], [1180, 676], [760, 700]].map(([x, y], i) => <g><path d={`M${x} ${y}v36M${x} ${y + 24}c-14-2-18-10-20-16 12 0 18 6 20 16zm0 0c14-2 18-10 20-16-12 0-18 6-20 16z`} stroke="var(--art-leaf)" stroke-width="4" fill="var(--art-leaf)" /><circle cx={x} cy={y - 4} r="13" fill={i % 2 ? 'var(--art-gold)' : 'var(--art-wall-blush)'} /><circle cx={x} cy={y - 4} r="5" fill="var(--art-roof)" /></g>)}
+<circle cx="1268" cy="704" r="24" fill="var(--art-roof)" /><path d="M1248 692c14 8 28 8 40 0M1246 714c14-8 32-8 44 0" stroke="var(--art-glow)" stroke-width="5" fill="none" />

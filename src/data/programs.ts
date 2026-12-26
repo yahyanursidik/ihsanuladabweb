@@ -9,11 +9,12 @@ type Program = {
   format: string;
   focus: string;
   summary: string;
-  image: string;
   sections: [string, string][];
   preparation: string[];
   questions: Question[];
   related: ProgramId[];
+  /** Participants pay nothing, so the last question does not ask about fees. */
+  scholarship?: boolean;
 };
 
 export const programs: Program[] = [
@@ -22,7 +23,6 @@ export const programs: Program[] = [
     audience: 'Ayah, ibu, dan pendamping anak', format: 'Webinar, kelas bertahap, dan tematik',
     focus: 'Pengasuhan, komunikasi, dan adab rumah',
     summary: 'Pahami kebutuhan anak, kelola respons orang tua, dan bangun rutinitas keluarga yang dapat dijalankan.',
-    image: '/images/iapa-family-garden-hero.png',
     sections: [['Pilihan kelas', '#program-iapa'], ['Pendekatan', '#pendekatan']],
     preparation: ['Catat usia anak dan satu situasi pengasuhan yang ingin diperbaiki.', 'Kenali rutinitas keluarga dan waktu belajar yang tersedia.', 'Pilih satu kebiasaan kecil yang ingin dilatih bersama pasangan atau pendamping anak.'],
     questions: [
@@ -36,7 +36,6 @@ export const programs: Program[] = [
     audience: 'Ayah, suami, dan calon ayah', format: 'Pembelajaran, refleksi, dan komunitas',
     focus: 'Kehadiran dan kepemimpinan keluarga',
     summary: 'Menata amanah sebagai hamba, suami, ayah, dan pemimpin melalui ilmu serta latihan dalam keseharian.',
-    image: '/images/father-project-sukawana-hero.png',
     sections: [['Peran ayah', '#peran'], ['Perjalanan', '#perjalanan']],
     preparation: ['Tentukan peran yang paling membutuhkan perhatian saat ini.', 'Catat satu tantangan komunikasi atau kehadiran di rumah tanpa membuka aib keluarga.', 'Siapkan waktu untuk belajar dan mencoba langkah perbaikan dalam rutinitas keluarga.'],
     questions: [
@@ -50,7 +49,6 @@ export const programs: Program[] = [
     audience: 'Akhwat dan muslimah dewasa', format: 'Kelas tematik, dua semester, dan mentoring',
     focus: 'Iman, diri, peran, dan amal muslimah',
     summary: 'Menjernihkan arah belajar, memahami diri, dan menata peran muslimah dengan adab serta langkah yang realistis.',
-    image: '/images/fitrah-journey-muslimah-hero.png',
     sections: [['Materi', '#materi'], ['Format belajar', '#format']],
     preparation: ['Kenali fase kehidupan dan kebutuhan belajar yang paling dekat.', 'Siapkan waktu belajar yang selaras dengan tanggung jawab harian.', 'Tulis pertanyaan secara umum dengan tetap menjaga privasi diri dan keluarga.'],
     questions: [
@@ -64,7 +62,6 @@ export const programs: Program[] = [
     audience: 'Muslim dewasa, pemula, dan mualaf', format: 'Audio, PDF, catatan, dan penerapan',
     focus: 'Tauhid, adab, dan ibadah dasar',
     summary: 'Mempelajari fondasi Islam dengan urutan yang terarah dan materi yang dapat disimak kembali di sela rutinitas.',
-    image: '/images/ushuluna-kai-forward-seat-hero.png',
     sections: [['Materi dasar', '#materi'], ['Cara belajar', '#metode']],
     preparation: ['Sediakan perangkat untuk menyimak audio dan membaca PDF.', 'Tentukan waktu belajar yang tenang dan dapat diulang secara konsisten.', 'Siapkan catatan untuk pertanyaan, istilah baru, dan langkah penerapan.'],
     questions: [
@@ -78,7 +75,6 @@ export const programs: Program[] = [
     audience: 'Anak usia 3-12 tahun dan orang tua', format: 'Belajar dari rumah bersama pendamping',
     focus: 'Ilmu Islam, akademik inti, dan kecakapan hidup',
     summary: 'Bangun ritme belajar anak dari rumah melalui panduan yang terarah dan keterlibatan aktif orang tua.',
-    image: '/images/homebased-learning-play-hero.png',
     sections: [['Jenjang', '#program-aktif'], ['Kurikulum', '#struktur']],
     preparation: ['Catat usia, pengalaman belajar, dan kebutuhan pendampingan anak.', 'Tentukan siapa yang mendampingi serta waktu yang tersedia di rumah.', 'Siapkan tempat belajar sederhana dan diskusikan ritme layar, bermain, gerak, serta istirahat.'],
     questions: [
@@ -92,7 +88,6 @@ export const programs: Program[] = [
     audience: 'Guru, kepala sekolah, dan calon pendidik', format: 'Webinar, workshop, dan pembinaan profesi',
     focus: 'Pengajaran, kepemimpinan, dan budaya sekolah',
     summary: 'Menguatkan pendidik dan pimpinan melalui pembahasan kasus sekolah serta alat kerja yang dapat diterapkan.',
-    image: '/images/hta-faceless-teacher-classroom-hero.png',
     sections: [['Pilihan program', '#program-hta'], ['Alur belajar', '#alur-belajar']],
     preparation: ['Pilih satu kasus kelas atau persoalan kepemimpinan yang ingin dibenahi.', 'Siapkan contoh perangkat ajar atau alur kerja tanpa data pribadi murid.', 'Tentukan langkah kecil yang dapat dicoba dan dievaluasi bersama tim.'],
     questions: [
@@ -103,16 +98,17 @@ export const programs: Program[] = [
   },
   {
     id: 'pkgq', name: 'PKGQ PAUD & SD', href: '/program/kaderisasi-guru-quran-paud-sd/', group: 'pendidik',
-    audience: 'Calon guru Al-Qur\'an PAUD dan SD', format: 'Pembinaan daring bertahap, dua tahun',
-    focus: 'Bacaan, adab, pedagogi, dan praktik',
-    summary: 'Menyiapkan amanah mengajar Al-Qur\'an anak melalui penguatan bacaan serta metode yang sesuai usia.',
-    image: '/images/pkgq-online-talaqqi-faceless-hero.png',
-    sections: [['Pilar belajar', '#kurikulum'], ['Alur kaderisasi', '#alur']],
-    preparation: ['Catat pengalaman belajar Al-Qur\'an dan pengalaman mengajar, jika ada.', 'Siapkan perangkat, mikrofon, koneksi, dan tempat yang tenang untuk talaqqi daring.', 'Pertimbangkan kesiapan murajaah, tugas praktik, dan pembinaan jangka panjang.'],
+    audience: 'Guru dan calon guru Al-Qur\'an PAUD dan SD', format: 'Daring, 3 bulan',
+    focus: 'Bacaan, keislaman, dan cara mengajar anak',
+    summary: 'Program penguatan guru Al-Qur\'an anak selama tiga bulan, dari memahami anak sampai praktik mengajar.',
+    sections: [['Empat materi', '#kurikulum'], ['Cara belajar', '#alur']],
+    scholarship: true,
+    preparation: ['Catat pengalaman belajar Al-Qur\'an dan pengalaman mengajar, jika ada.', 'Siapkan perangkat, mikrofon, koneksi, dan tempat yang tenang untuk talaqqi daring.', 'Luangkan waktu selama 12 pekan untuk sesi langsung, murajaah, dan tugas praktik.'],
     questions: [
-      { question: 'Apakah harus sudah memiliki hafalan tertentu?', answer: 'Halaman ini belum menetapkan batas hafalan atau persyaratan bacaan. Sampaikan kondisi Anda kepada admin untuk mendapatkan informasi persyaratan dan pemetaan awal yang berlaku.' },
-      { question: 'Mengapa pembinaan berlangsung dua tahun?', answer: 'Program dirancang bertahap untuk menguatkan bacaan, ilmu diniyah, adab, pedagogi anak, praktik, serta supervisi. Jadwal per tahap dan beban belajar dijelaskan oleh admin untuk angkatan yang tersedia.' },
-      { question: 'Apakah selesai program berarti langsung memperoleh pekerjaan?', answer: 'Program berfokus pada pembinaan kesiapan mengajar. Informasi tentang evaluasi, kelulusan, dokumen hasil belajar, atau peluang pengabdian perlu dikonfirmasi secara terpisah; kelulusan tidak berarti penempatan kerja otomatis.' },
+      { question: 'Apakah keempat materi harus diikuti?', answer: 'Ya. Keempatnya adalah satu program yang diselesaikan dalam satu periode selama tiga bulan, dengan satu sertifikat.' },
+      { question: 'Apakah harus sudah memiliki hafalan tertentu?', answer: 'Halaman ini belum menetapkan batas hafalan atau persyaratan bacaan. Peserta baru mengikuti orientasi dan asesmen awal. Sampaikan kondisi Anda kepada admin untuk mengetahui persyaratan yang berlaku.' },
+      { question: 'Saya belum memiliki kelas. Apakah bisa ikut praktik?', answer: 'Bisa. Praktik mengajar dapat dilakukan melalui simulasi dan dicatat sebagai simulasi. Peserta yang sudah mengajar dapat berpraktik di tempat mengajarnya dengan izin lembaga.' },
+      { question: 'Apakah sertifikatnya sama dengan sertifikat pendidik?', answer: 'Tidak. Ini sertifikat pelatihan internal yayasan, bukan sertifikasi pendidik dari negara. Kelulusan juga tidak berarti penempatan kerja otomatis.' },
     ], related: ['hta', 'hbl'],
   },
   {
@@ -120,7 +116,6 @@ export const programs: Program[] = [
     audience: 'Yayasan dan lembaga pendidikan Islam', format: 'Daring, kunjungan, atau kombinasi',
     focus: 'Diagnosis, prioritas, dan pendampingan mutu',
     summary: 'Memetakan kondisi lembaga dan mendampingi perbaikan kurikulum, supervisi, tata kelola, serta sistem mutu.',
-    image: '/images/iaiee-quality-assurance-hero.png',
     sections: [['Layanan', '#layanan'], ['Alur kerja', '#alur']],
     preparation: ['Ringkas profil lembaga, jenjang, jumlah tim, dan tantangan utama.', 'Tentukan penanggung jawab serta prioritas yang ingin dibahas saat penjajakan.', 'Siapkan daftar dokumen yang tersedia; sepakati akses dan kerahasiaan sebelum membagikan data.'],
     questions: [
@@ -134,7 +129,6 @@ export const programs: Program[] = [
     audience: 'Remaja usia 13-18 tahun', format: 'Materi ringkas dan komunitas terbimbing',
     focus: 'Iman, adab, pergaulan, dan kebiasaan digital',
     summary: 'Belajar menghadapi sekolah, keluarga, pertemanan, dan dunia digital dengan pegangan iman serta adab.',
-    image: '/images/deenup-teen-study-hero.png',
     sections: [['Materi', '#materi'], ['Tahap belajar', '#level']],
     preparation: ['Diskusikan minat mengikuti program bersama orang tua atau wali.', 'Pilih satu tantangan belajar, pertemanan, atau kebiasaan digital yang ingin diperbaiki.', 'Siapkan perangkat belajar dan waktu yang tidak mengganggu kewajiban sekolah serta ibadah.'],
     questions: [

@@ -4,42 +4,27 @@ import {
   ArrowRight,
   AudioLines,
   BookOpenCheck,
-  ChevronDown,
   CircleCheck,
   Compass,
   ExternalLink,
   FileText,
   Headphones,
   HeartHandshake,
-  House,
   Landmark,
-  Layers3,
-  Menu,
-  MessageCircle,
+  Layers,
   NotebookPen,
   Route,
   ShieldCheck,
   Sprout,
   TrainFront,
   UserRoundCheck,
-  Waypoints,
 } from '@lucide/astro';
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
 import '../../styles/ushuluna-redesign.css';
-
-const programMenuItems = [
-  ['Semua Program', '/#program'],
-  ['Ihsanul Adab Parenting Academy', '/iapa/'],
-  ['The Father Project', '/program/the-father-project/'],
-  ['The Fitrah Journey', '/program/the-fitrah-journey/'],
-  ['Headmaster & Teacher Academy', '/program/headmaster-teacher-academy/'],
-  ['Kaderisasi Guru Quran PAUD & SD', '/program/kaderisasi-guru-quran-paud-sd/'],
-  ['IAIEE', '/program/iaiee/'],
-  ['DeenUp', '/program/deenup/'],
-  ['IAIS Home-Based Learning', '/program/homebased-learning/'],
-];
 
 const studyRoute = [
   {
@@ -161,59 +146,20 @@ const continuations = [
   ['Kajian tematik', 'Melanjutkan pembelajaran aqidah, adab, akhlak, dan tema yang lebih khusus.'],
 ];
 
-const consultationUrl = 'https://berbagi.link/ypihsanuladab';
-const whatsappUrl = 'https://wa.me/6285179676003';
+const consultationUrl = programContactUrl('ushuluna');
 const lmsUrl = 'https://hub.ihsanuladab.or.id/';
 ---
 
 <BaseLayout
   title="Ushuluna - Fondasi Islam untuk Muslim Dewasa"
   description="Ushuluna membantu Muslim dewasa mempelajari tauhid, aqidah, ibadah, adab, dan manhaj secara bertahap melalui materi yang ringkas dan terarah."
+  page="/program/ushuluna/"
+  contact={programContactUrl('ushuluna')}
 >
   <div class="hm-ushuluna">
-    <a class="hm-ushuluna-skip" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-ushuluna-header hm-masthead">
-      <nav class="hm-ushuluna-nav hm-ushuluna-nav-left" aria-label="Navigasi program">
-        <a href="#fondasi">Fondasi</a>
-        <a href="#materi">Materi</a>
-      </nav>
-
-      <a class="hm-ushuluna-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="48" height="48" />
-        <span>
-          <strong>Ushuluna</strong>
-          <small>The Essentials of Islam</small>
-        </span>
-      </a>
-
-      <div class="hm-ushuluna-header-actions">
-        <details class="hm-ushuluna-program-menu">
-          <summary>
-            Program
-            <ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
-          </summary>
-          <div>
-            {programMenuItems.map(([label, href]) => <a href={href}>{label}</a>)}
-          </div>
-        </details>
-        <a class="hm-ushuluna-header-link" href={lmsUrl}>
-          Akses LMS
-          <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
-        </a>
-      </div>
-    </header>
-
     <main id="konten">
-      <section class="hm-ushuluna-hero" aria-labelledby="ushuluna-title">
-        <img
-          src="/images/ushuluna-kai-forward-seat-hero.png"
-          alt="Seorang ikhwan dewasa tampak dari belakang duduk searah dengan kursi kereta biru dan abu-abu sambil belajar melalui audio dan PDF"
-          width="1674"
-          height="936"
-          fetchpriority="high"
-        />
-        <div class="hm-ushuluna-hero-shade" aria-hidden="true"></div>
+      <section class="hm-ushuluna-hero scene-hero scene-hero--ushuluna" aria-labelledby="ushuluna-title">
+        <HeroScene name="ushuluna" label="Kereta Bandung - Jakarta melintas di atas jembatan bertiang batu" />
         <div class="hm-ushuluna-hero-inner">
           <p class="hm-ushuluna-kicker">Fondasi Islam untuk Muslim dewasa</p>
           <h1 id="ushuluna-title">Ushuluna</h1>
@@ -224,16 +170,16 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
           <div class="hm-ushuluna-actions">
             <a class="hm-ushuluna-button hm-ushuluna-button-primary" href={consultationUrl}>
               Mulai konsultasi
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
             <a class="hm-ushuluna-button hm-ushuluna-button-quiet" href="#rute-belajar">
               Lihat rute belajar
-              <ArrowDown size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowDown size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
           </div>
         </div>
         <p class="hm-ushuluna-hero-caption">
-          <TrainFront size={17} strokeWidth={1.7} aria-hidden="true" />
+          <TrainFront size={17} stroke-width={1.7} aria-hidden="true" />
           Bandung - Jakarta | belajar di sela perjalanan
         </p>
       </section>
@@ -249,12 +195,12 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
             {studyRoute.map(({ icon: Icon, number, title, body }, index) => (
               <li class="hm-ushuluna-reveal" style={'--route-order: ' + index}>
                 <div>
-                  <Icon size={24} strokeWidth={1.65} aria-hidden="true" />
+                  <Icon size={24} stroke-width={1.65} aria-hidden="true" />
                   <span>{number}</span>
                 </div>
                 <h3>{title}</h3>
                 <p>{body}</p>
-                {index < studyRoute.length - 1 && <ArrowRight class="hm-ushuluna-route-arrow" size={22} strokeWidth={1.6} aria-hidden="true" />}
+                {index < studyRoute.length - 1 && <ArrowRight class="hm-ushuluna-route-arrow" size={22} stroke-width={1.6} aria-hidden="true" />}
               </li>
             ))}
           </ol>
@@ -304,7 +250,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
           {foundations.map(({ icon: Icon, label, title, body }, index) => (
             <li class="hm-ushuluna-reveal">
               <div class="hm-ushuluna-foundation-marker">
-                <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                <Icon size={26} stroke-width={1.6} aria-hidden="true" />
                 <span>{String(index + 1).padStart(2, '0')}</span>
               </div>
               <p>{label}</p>
@@ -326,7 +272,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
             {learningStages.map(({ icon: Icon, index, title, lead, points }) => (
               <article class="hm-ushuluna-reveal">
                 <div class="hm-ushuluna-material-index">
-                  <Icon size={25} strokeWidth={1.6} aria-hidden="true" />
+                  <Icon size={25} stroke-width={1.6} aria-hidden="true" />
                   <span>{index}</span>
                 </div>
                 <div>
@@ -336,7 +282,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
                 <ul>
                   {points.map((point) => (
                     <li>
-                      <CircleCheck size={17} strokeWidth={1.75} aria-hidden="true" />
+                      <CircleCheck size={17} stroke-width={1.75} aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -349,33 +295,33 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
 
       <section class="hm-ushuluna-method hm-ushuluna-section" id="metode" aria-labelledby="method-title">
         <div class="hm-ushuluna-method-lead hm-ushuluna-reveal">
-          <Headphones size={42} strokeWidth={1.4} aria-hidden="true" />
+          <Headphones size={42} stroke-width={1.4} aria-hidden="true" />
           <p class="hm-ushuluna-kicker">Dirancang untuk ritme dewasa</p>
           <h2 id="method-title">Ringkas untuk diikuti, cukup terarah untuk membangun kebiasaan.</h2>
           <p>Belajar dapat ditempatkan di sela perjalanan, sebelum bekerja, atau setelah urusan rumah selesai tanpa kehilangan urutan.</p>
           <a href={lmsUrl} class="hm-ushuluna-inline-link">
             Buka LMS Ihsanul Adab
-            <ExternalLink size={17} strokeWidth={1.8} aria-hidden="true" />
+            <ExternalLink size={17} stroke-width={1.8} aria-hidden="true" />
           </a>
         </div>
         <div class="hm-ushuluna-method-grid">
           <article class="hm-ushuluna-reveal">
-            <AudioLines size={25} strokeWidth={1.6} aria-hidden="true" />
+            <AudioLines size={25} stroke-width={1.6} aria-hidden="true" />
             <h3>Materi audio</h3>
             <p>Mendukung peserta yang perlu belajar sambil berpindah tempat atau menjalani rutinitas.</p>
           </article>
           <article class="hm-ushuluna-reveal">
-            <FileText size={25} strokeWidth={1.6} aria-hidden="true" />
+            <FileText size={25} stroke-width={1.6} aria-hidden="true" />
             <h3>PDF pendamping</h3>
             <p>Memberi kerangka baca yang dapat ditandai dan dilihat kembali ketika peserta membutuhkan penguatan.</p>
           </article>
           <article class="hm-ushuluna-reveal">
-            <NotebookPen size={25} strokeWidth={1.6} aria-hidden="true" />
+            <NotebookPen size={25} stroke-width={1.6} aria-hidden="true" />
             <h3>Refleksi terjaga</h3>
             <p>Pertanyaan dan catatan diarahkan kepada muhasabah tanpa mendorong peserta membuka aib.</p>
           </article>
           <article class="hm-ushuluna-reveal">
-            <CircleCheck size={25} strokeWidth={1.6} aria-hidden="true" />
+            <CircleCheck size={25} stroke-width={1.6} aria-hidden="true" />
             <h3>Langkah amal</h3>
             <p>Setiap bagian ditutup dengan perbaikan ringan yang relevan dan dapat dilanjutkan.</p>
           </article>
@@ -387,12 +333,12 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
           <div class="hm-ushuluna-reveal">
             <p class="hm-ushuluna-kicker">Untuk siapa</p>
             <h2>Untuk Muslim yang ingin kembali menata dasar tanpa merasa dihakimi.</h2>
-            <UserRoundCheck size={44} strokeWidth={1.4} aria-hidden="true" />
+            <UserRoundCheck size={44} stroke-width={1.4} aria-hidden="true" />
           </div>
           <ul>
             {audience.map((item) => (
               <li class="hm-ushuluna-reveal">
-                <CircleCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+                <CircleCheck size={21} stroke-width={1.7} aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}
@@ -408,7 +354,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
         <ul>
           {principles.map((item) => (
             <li class="hm-ushuluna-reveal">
-              <ShieldCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+              <ShieldCheck size={21} stroke-width={1.7} aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
@@ -430,7 +376,7 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
-                <ArrowRight size={20} strokeWidth={1.6} aria-hidden="true" />
+                <ArrowRight size={20} stroke-width={1.6} aria-hidden="true" />
               </article>
             ))}
           </div>
@@ -440,79 +386,23 @@ const lmsUrl = 'https://hub.ihsanuladab.or.id/';
       <ProgramGuide id="ushuluna" />
       <section class="hm-ushuluna-cta" id="kontak">
         <div class="hm-ushuluna-section hm-ushuluna-cta-inner">
-          <Layers3 size={42} strokeWidth={1.4} aria-hidden="true" />
+          <Layers size={42} stroke-width={1.4} aria-hidden="true" />
           <p class="hm-ushuluna-kicker">Mulai dari yang paling mendasar</p>
           <h2>Mulai dari dasar. Lanjutkan dengan arah.</h2>
           <p>Ceritakan kebutuhan dan ritme belajar Anda. Admin akan membantu menjelaskan alur program dan langkah awal yang tersedia.</p>
           <div class="hm-ushuluna-actions">
             <a class="hm-ushuluna-button hm-ushuluna-button-primary" href={consultationUrl}>
               Konsultasikan program
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
-            <a class="hm-ushuluna-button hm-ushuluna-button-outline" href={whatsappUrl}>
-              WhatsApp admin
-              <ExternalLink size={17} strokeWidth={1.8} aria-hidden="true" />
+            <a class="hm-ushuluna-button hm-ushuluna-button-outline" href="/program/">
+              Lihat program lain
+              <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="hm-ushuluna-footer">
-      <div class="hm-ushuluna-footer-main">
-        <div>
-          <p class="hm-ushuluna-kicker">Ushuluna</p>
-          <h2>Kembali ke dasar. Menata arah. Menjaga amal.</h2>
-        </div>
-        <Route size={42} strokeWidth={1.3} aria-hidden="true" />
-      </div>
-      <div class="hm-ushuluna-footer-meta">
-        <a class="hm-ushuluna-brand" href="/">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="42" height="42" />
-          <span>
-            <strong>Ihsanul Adab</strong>
-            <small>Mendidik dengan adab, menumbuhkan dengan ilmu.</small>
-          </span>
-        </a>
-        <nav aria-label="Navigasi footer">
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Program Lain</a>
-        </nav>
-        <p>&copy; 2026 Ihsanul Adab</p>
-      </div>
-    </footer>
-
-    <nav class="hm-mobile-bottom-nav hm-ushuluna-bottom-nav" aria-label="Navigasi bawah Ushuluna">
-      <a href="/">
-        <House size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Beranda</span>
-      </a>
-      <a href="#rute-belajar">
-        <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Alur</span>
-      </a>
-      <a href="#materi">
-        <BookOpenCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Materi</span>
-      </a>
-      <a href={whatsappUrl}>
-        <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Tanya</span>
-      </a>
-      <details>
-        <summary>
-          <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-          <span>Menu</span>
-        </summary>
-        <div>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Semua Program</a>
-          <a href={lmsUrl}>Akses LMS</a>
-        </div>
-      </details>
-    </nav>
   </div>
 
   <script>

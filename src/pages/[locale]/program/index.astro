@@ -1,0 +1,9 @@
+---
+import ProgramsPage from '../../../components/program/ProgramsPage.astro';
+import { otherLocales } from '../../../i18n/routes';
+
+export const getStaticPaths = () => otherLocales.map((locale) => ({ params: { locale } }));
+const { locale } = Astro.params as { locale: (typeof otherLocales)[number] };
+---
+
+<ProgramsPage locale={locale} />

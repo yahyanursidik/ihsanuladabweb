@@ -1,4 +1,6 @@
 ---
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
@@ -13,96 +15,24 @@ import {
   CircleCheck,
   ClipboardCheck,
   Compass,
-  ExternalLink,
-  GraduationCap,
   HandHeart,
   HeartHandshake,
   House,
   LampDesk,
   Leaf,
-  Menu,
-  MessageCircle,
   NotebookTabs,
   Palette,
   Parentheses,
   Puzzle,
   School,
   ShieldCheck,
-  Sparkles,
   Sprout,
   SunMedium,
   UsersRound,
-  Waypoints,
 } from '@lucide/astro';
 import '../../styles/homebased-learning-redesign.css';
 
-const consultationUrl = 'https://berbagi.link/ypihsanuladab';
-const whatsappUrl = 'https://wa.me/6285179676003';
-const lmsUrl = 'https://hub.ihsanuladab.or.id/';
-
-const navItems = [
-  ['Beranda', '/'],
-  ['Tentang Kami', '/tentang-kami/'],
-  ['Karir & Pengabdian', '/karir-pengabdian/'],
-  ['Tentang HBL', '#tentang-hbl'],
-  ['Jenjang', '#program-aktif'],
-  ['Kurikulum', '#struktur'],
-  ['Orang Tua', '#orang-tua'],
-  ['Kontak', '#kontak'],
-];
-
-const programMenuItems = [
-  {
-    label: 'Semua Program',
-    href: '/#program',
-    note: 'Peta ekosistem belajar',
-  },
-  {
-    label: 'Ihsanul Adab Parenting Academy',
-    href: '/iapa/',
-    note: 'Parenting Islami keluarga',
-  },
-  {
-    label: 'The Father Project',
-    href: '/program/the-father-project/',
-    note: 'Komunitas ayah Muslim',
-  },
-  {
-    label: 'The Fitrah Journey',
-    href: '/program/the-fitrah-journey/',
-    note: 'Ruang tumbuh muslimah',
-  },
-  {
-    label: 'Headmaster & Teacher Academy',
-    href: '/program/headmaster-teacher-academy/',
-    note: 'Pengembangan guru dan sekolah',
-  },
-  {
-    label: 'PKGQ PAUD & SD',
-    href: '/program/kaderisasi-guru-quran-paud-sd/',
-    note: "Kaderisasi guru Al-Qur'an",
-  },
-  {
-    label: 'IAIEE',
-    href: '/program/iaiee/',
-    note: 'Konsultasi mutu pendidikan',
-  },
-  {
-    label: 'Ushuluna',
-    href: '/program/ushuluna/',
-    note: 'Fondasi Islam bertahap',
-  },
-  {
-    label: 'DeenUp',
-    href: '/program/deenup/',
-    note: 'Pembinaan remaja Muslim',
-  },
-  {
-    label: 'IAIS Home-Based Learning',
-    href: '/program/homebased-learning/',
-    note: 'Sekolah Islam dari rumah',
-  },
-];
+const consultationUrl = programContactUrl('hbl');
 
 const signals = [
   {
@@ -261,94 +191,16 @@ const guardrails = [
 <BaseLayout
   title="IAIS Home-Based Learning - Yayasan Pendidikan Ihsanul Adab"
   description="IAIS Home-Based Learning mendampingi keluarga Muslim menjalankan homeschooling Islami dari rumah dengan kurikulum, ritme, adab, dan pendampingan yang terarah."
+  page="/program/homebased-learning/"
+  contact={programContactUrl('hbl')}
 >
   <div class="hm-hbl">
-  <a class="skip-link hm-hbl-skip" href="#konten">Lewati ke konten utama</a>
-
-  <header class="site-header iais-site-header hm-hbl-header">
-    <div class="topbar iais-topbar">
-      <span>Belajar dari rumah, bertumbuh bersama keluarga</span>
-      <a href={consultationUrl}>
-        Konsultasi belajar anak
-        <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-      </a>
-    </div>
-
-    <div class="nav-shell">
-      <a class="brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="58" height="58" />
-        <span>
-          <strong>IAIS HBL</strong>
-          <small>Home-Based Learning</small>
-        </span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Navigasi IAIS Home-Based Learning">
-        <a href="/">Beranda</a>
-        <details class="nav-dropdown">
-          <summary>Program</summary>
-          <div class="nav-program-panel">
-            {programMenuItems.map((item) => (
-              <a href={item.href}>
-                <span>{item.label}</span>
-                <small>{item.note}</small>
-              </a>
-            ))}
-          </div>
-        </details>
-        <a href="#tentang-hbl">Tentang HBL</a>
-        <a href="#program-aktif">Jenjang</a>
-        <a href="#struktur">Kurikulum</a>
-        <a href="#orang-tua">Peran Orang Tua</a>
-      </nav>
-
-      <a class="nav-cta iais-nav-cta" href={lmsUrl}>
-        Akses LMS
-        <ExternalLink size={15} strokeWidth={1.8} aria-hidden="true" />
-      </a>
-
-      <details class="mobile-menu">
-        <summary aria-label="Buka menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </summary>
-        <div class="mobile-panel">
-          <a href="/">Beranda</a>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <div class="mobile-program-group">
-            <strong>Program</strong>
-            {programMenuItems.map((item) => (
-              <a href={item.href}>
-                <span>{item.label}</span>
-                <small>{item.note}</small>
-              </a>
-            ))}
-          </div>
-          {navItems.slice(3).map(([label, href]) => <a href={href}>{label}</a>)}
-          <a class="button primary" href={consultationUrl}>
-            Konsultasikan
-            <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
-          </a>
-        </div>
-      </details>
-    </div>
-  </header>
-
-  <main id="konten">
-    <section class="iais-hero" aria-labelledby="iais-title">
-      <img
-        src="/images/homebased-learning-play-hero.png"
-        alt="Anak laki-laki Muslim tampak dari belakang sedang menyusun balok kayu dan mainan konstruksi di ruang belajar rumah"
-        width="1674"
-        height="936"
-        fetchpriority="high"
-      />
-      <div class="iais-hero-shade" aria-hidden="true"></div>
+    <main id="konten">
+    <section class="iais-hero scene-hero scene-hero--hbl" aria-labelledby="iais-title">
+      <HeroScene name="hbl" label="Kota kecil dari balok kayu dan huruf hijaiah di meja keluarga" />
       <div class="iais-hero-content">
         <p class="eyebrow">Sekolah Islam berbasis keluarga</p>
-        <h1 id="iais-title">IAIS Home-Based Learning</h1>
+        <h1 id="iais-title">IAIS <span class="ia-nowrap">Home-Based</span> Learning</h1>
         <p>
           IAIS Home-Based Learning membantu keluarga Muslim menata kurikulum, adab,
           aktivitas bermain, dan rutinitas belajar agar pendidikan anak berjalan
@@ -357,15 +209,15 @@ const guardrails = [
         <div class="hero-actions">
           <a class="button primary" href={consultationUrl}>
             Konsultasi program
-            <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+            <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
           </a>
           <a class="button secondary" href="#cara-kerja">
             Lihat cara kerja
-            <ArrowDown size={18} strokeWidth={1.8} aria-hidden="true" />
+            <ArrowDown size={18} stroke-width={1.8} aria-hidden="true" />
           </a>
         </div>
         <div class="iais-hero-note">
-          <Boxes size={20} strokeWidth={1.7} aria-hidden="true" />
+          <Boxes size={20} stroke-width={1.7} aria-hidden="true" />
           <span>Bermain, membaca, berkarya, dan membantu di rumah sama-sama menjadi ruang belajar.</span>
         </div>
       </div>
@@ -380,12 +232,12 @@ const guardrails = [
         {signals.map(({ icon: Icon, step, title, body }, index) => (
           <li style={'--flow-order: ' + index}>
             <div>
-              <Icon size={25} strokeWidth={1.6} aria-hidden="true" />
+              <Icon size={25} stroke-width={1.6} aria-hidden="true" />
               <span>{step}</span>
             </div>
             <h3>{title}</h3>
             <p>{body}</p>
-            {index < signals.length - 1 && <ArrowRight class="iais-signal-arrow" size={23} strokeWidth={1.6} aria-hidden="true" />}
+            {index < signals.length - 1 && <ArrowRight class="iais-signal-arrow" size={23} stroke-width={1.6} aria-hidden="true" />}
           </li>
         ))}
       </ol>
@@ -410,7 +262,7 @@ const guardrails = [
           bisa dipertanggungjawabkan.
         </p>
         <div class="iais-intro-principle">
-          <LampDesk size={27} strokeWidth={1.5} aria-hidden="true" />
+          <LampDesk size={27} stroke-width={1.5} aria-hidden="true" />
           <p>Target disusun untuk membantu keluarga konsisten, bukan untuk memindahkan tekanan sekolah ke ruang keluarga.</p>
         </div>
       </div>
@@ -439,7 +291,7 @@ const guardrails = [
       <ul class="check-list">
         {audiences.map((audience) => (
           <li>
-            <CircleCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+            <CircleCheck size={21} stroke-width={1.7} aria-hidden="true" />
             <span>{audience}</span>
           </li>
         ))}
@@ -454,7 +306,7 @@ const guardrails = [
       <div class="iais-pillar-grid">
         {pillars.map(({ icon: Icon, title, body }) => (
           <article>
-            <Icon size={29} strokeWidth={1.5} aria-hidden="true" />
+            <Icon size={29} stroke-width={1.5} aria-hidden="true" />
             <h3>{title}</h3>
             <p>{body}</p>
           </article>
@@ -471,7 +323,7 @@ const guardrails = [
         {activePrograms.map(({ icon: Icon, ...program }) => (
           <article>
             <div class="iais-program-label">
-              <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+              <Icon size={24} stroke-width={1.6} aria-hidden="true" />
               <span>{program.age}</span>
             </div>
             <h3>{program.title}</h3>
@@ -479,14 +331,14 @@ const guardrails = [
             <ul>
               {program.points.map((point) => (
                 <li>
-                  <Check size={17} strokeWidth={2} aria-hidden="true" />
+                  <Check size={17} stroke-width={2} aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
             </ul>
             <a href={consultationUrl}>
               Tanyakan jenjang ini
-              <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={17} stroke-width={1.8} aria-hidden="true" />
             </a>
           </article>
         ))}
@@ -515,7 +367,7 @@ const guardrails = [
       <div class="iais-curriculum-grid">
         {curriculumTracks.map(({ icon: Icon, ...track }) => (
           <details>
-            <summary><Icon size={23} strokeWidth={1.6} aria-hidden="true" /><strong>{track.title}</strong><ArrowDown size={18} aria-hidden="true" /></summary>
+            <summary><Icon size={23} stroke-width={1.6} aria-hidden="true" /><strong>{track.title}</strong><ArrowDown size={18} aria-hidden="true" /></summary>
             <ul>
               {track.items.map((item) => <li>{item}</li>)}
             </ul>
@@ -542,22 +394,22 @@ const guardrails = [
       </div>
       <ol class="iais-day-rhythm" aria-label="Contoh ritme belajar harian">
         <li>
-          <SunMedium size={23} strokeWidth={1.6} aria-hidden="true" />
+          <SunMedium size={23} stroke-width={1.6} aria-hidden="true" />
           <span>Pagi</span>
           <strong>Ibadah dan kesiapan diri</strong>
         </li>
         <li>
-          <BookOpenCheck size={23} strokeWidth={1.6} aria-hidden="true" />
+          <BookOpenCheck size={23} stroke-width={1.6} aria-hidden="true" />
           <span>Inti</span>
           <strong>Literasi dan numerasi</strong>
         </li>
         <li>
-          <Boxes size={23} strokeWidth={1.6} aria-hidden="true" />
+          <Boxes size={23} stroke-width={1.6} aria-hidden="true" />
           <span>Eksplorasi</span>
           <strong>Bermain dan berkarya</strong>
         </li>
         <li>
-          <Leaf size={23} strokeWidth={1.6} aria-hidden="true" />
+          <Leaf size={23} stroke-width={1.6} aria-hidden="true" />
           <span>Hidup</span>
           <strong>Gerak dan tanggung jawab rumah</strong>
         </li>
@@ -572,7 +424,7 @@ const guardrails = [
       <ul class="check-list">
         {parentRoles.map((item) => (
           <li>
-            <CircleCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+            <CircleCheck size={21} stroke-width={1.7} aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
@@ -588,7 +440,7 @@ const guardrails = [
         {flow.map(({ icon: Icon, ...item }, index) => (
           <article>
             <div>
-              <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+              <Icon size={24} stroke-width={1.6} aria-hidden="true" />
               <span>{String(index + 1).padStart(2, '0')}</span>
             </div>
             <h3>{item.title}</h3>
@@ -606,7 +458,7 @@ const guardrails = [
       <div class="iais-guardrail-list">
         {guardrails.map((item) => (
           <span>
-            <ShieldCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+            <ShieldCheck size={21} stroke-width={1.7} aria-hidden="true" />
             <span>{item}</span>
           </span>
         ))}
@@ -626,70 +478,15 @@ const guardrails = [
       <div class="cta-actions">
         <a class="button primary" href={consultationUrl}>
           Konsultasi program
-          <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+          <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
         </a>
-        <a class="button secondary" href={whatsappUrl}>
-          WhatsApp admin
-          <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+        <a class="button secondary" href="/program/">
+          Lihat program lain
+          <ArrowRight size={17} aria-hidden="true" />
         </a>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="footer-statement">
-      <p class="eyebrow">IAIS Home-Based Learning</p>
-      <h2>Rumah yang tenang. Ritme yang terarah. Anak yang tumbuh dengan adab.</h2>
-      <House size={42} strokeWidth={1.35} aria-hidden="true" />
-    </div>
-    <div class="footer-meta">
-      <a class="footer-brand" href="/">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="44" height="44" />
-        <div>
-          <p>Yayasan Pendidikan Ihsanul Adab</p>
-          <span>Mendidik dengan adab. Menumbuhkan dengan ilmu.</span>
-        </div>
-      </a>
-      <nav aria-label="Navigasi footer IAIS Home-Based Learning">
-        {navItems.map(([label, href]) => <a href={href}>{label}</a>)}
-      </nav>
-      <div>
-        <a href={lmsUrl}>Akses LMS</a>
-        <span>&copy; 2026 Ihsanul Adab</span>
-      </div>
-    </div>
-  </footer>
-
-  <nav class="hm-mobile-bottom-nav hm-hbl-bottom-nav" aria-label="Navigasi bawah IAIS HBL">
-    <a href="/">
-      <House size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Beranda</span>
-    </a>
-    <a href="#cara-kerja">
-      <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Alur</span>
-    </a>
-    <a href="#program-aktif">
-      <GraduationCap size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Jenjang</span>
-    </a>
-    <a href={whatsappUrl}>
-      <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Tanya</span>
-    </a>
-    <details>
-      <summary>
-        <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Menu</span>
-      </summary>
-      <div>
-        <a href="/tentang-kami/">Tentang Kami</a>
-        <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-        <a href="/#program">Semua Program</a>
-        <a href={lmsUrl}>Akses LMS</a>
-      </div>
-    </details>
-  </nav>
 
   <script>
     const hblRevealTargets = document.querySelectorAll(

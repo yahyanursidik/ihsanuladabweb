@@ -1,0 +1,22 @@
+---
+import { homeCopy, localeMeta, type Locale } from '../../i18n/home';
+import { localHref } from '../../i18n/routes';
+
+/** What a visitor asks about a nonprofit, answered in plain words. The page must contain #legalitas. */
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = homeCopy[locale].nonprofit;
+const links = { programs: localHref('/program/', locale), support: `${localeMeta[locale].path}#dukung`, legal: '#legalitas' };
+---
+
+<div class="ia-nonprofit ia-wrap">
+  <header>
+    <h2 id="nonprofit-title">{t.title}</h2>
+    <p>{t.body}</p>
+  </header>
+  <ul class="ia-answers">
+    {t.answers.map((item) => (
+      <li><h3>{item.title}</h3><p>{item.body}</p><a class="ia-link" href={links[item.to]}>{item.action}</a></li>
+    ))}
+  </ul>
+</div>

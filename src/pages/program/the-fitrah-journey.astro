@@ -4,39 +4,24 @@ import {
   ArrowRight,
   BookHeart,
   BookOpenCheck,
-  ChevronDown,
   CircleCheck,
   Compass,
-  ExternalLink,
   Flower2,
   HeartHandshake,
   House,
   LibraryBig,
-  Menu,
-  MessageCircle,
   NotebookPen,
   ShieldCheck,
   Sparkles,
   Sprout,
   UsersRound,
-  Waypoints,
 } from '@lucide/astro';
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
 import '../../styles/fitrah-journey-redesign.css';
-
-const programMenuItems = [
-  ['Semua Program', '/#program'],
-  ['Ihsanul Adab Parenting Academy', '/iapa/'],
-  ['The Father Project', '/program/the-father-project/'],
-  ['Headmaster & Teacher Academy', '/program/headmaster-teacher-academy/'],
-  ['Kaderisasi Guru Quran PAUD & SD', '/program/kaderisasi-guru-quran-paud-sd/'],
-  ['IAIEE', '/program/iaiee/'],
-  ['Ushuluna', '/program/ushuluna/'],
-  ['DeenUp', '/program/deenup/'],
-  ['IAIS Home-Based Learning', '/program/homebased-learning/'],
-];
 
 const questions = [
   'Bagaimana menata hati ketika banyak peran terasa datang bersamaan?',
@@ -138,59 +123,19 @@ const guardrails = [
   'Media pembelajaran dipilih secara hati-hati, santun, dan relevan dengan kebutuhan muslimah.',
 ];
 
-const consultationUrl = 'https://berbagi.link/ypihsanuladab';
-const whatsappUrl = 'https://wa.me/6285179676003';
+const consultationUrl = programContactUrl('fitrah');
 ---
 
 <BaseLayout
   title="The Fitrah Journey - Ruang Tumbuh Muslimah"
   description="Program belajar dan komunitas bagi akhwat dan muslimah dewasa untuk menata iman, memahami diri, menguatkan peran, dan menjaga amal secara bertahap."
+  page="/program/the-fitrah-journey/"
+  contact={programContactUrl('fitrah')}
 >
   <div class="hm-fitrah">
-    <a class="hm-fitrah-skip" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-fitrah-header hm-masthead">
-      <a class="hm-fitrah-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="48" height="48" />
-        <span>
-          <strong>Ihsanul Adab</strong>
-          <small>The Fitrah Journey</small>
-        </span>
-      </a>
-
-      <nav class="hm-fitrah-nav" aria-label="Navigasi utama">
-        <a href="#perjalanan">Perjalanan</a>
-        <a href="#materi">Materi</a>
-        <a href="#format">Format</a>
-      </nav>
-
-      <div class="hm-fitrah-header-actions">
-        <details class="hm-fitrah-program-menu">
-          <summary>
-            Program
-            <ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
-          </summary>
-          <div>
-            {programMenuItems.map(([label, href]) => <a href={href}>{label}</a>)}
-          </div>
-        </details>
-        <a class="hm-fitrah-header-cta" href={consultationUrl}>
-          Konsultasi
-          <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
-        </a>
-      </div>
-    </header>
-
     <main id="konten">
-      <section class="hm-fitrah-hero" aria-labelledby="fitrah-title">
-        <img
-          src="/images/fitrah-journey-library-hero-extra-long.png"
-          alt="Seorang muslimah dewasa tampak dari belakang sedang belajar di perpustakaan dengan khimar rose-taupe yang sangat panjang, lebar, dan longgar"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-        />
-        <div class="hm-fitrah-hero-shade" aria-hidden="true"></div>
+      <section class="hm-fitrah-hero scene-hero scene-hero--fitrah" aria-labelledby="fitrah-title">
+        <HeroScene name="fitrah" label="Perpustakaan tiga lengkung dengan rak buku, meja baca, dan taman di bawah bulan" />
         <div class="hm-fitrah-hero-inner">
           <p class="hm-fitrah-kicker">Ruang tumbuh akhwat dan muslimah dewasa</p>
           <h1 id="fitrah-title">The Fitrah Journey</h1>
@@ -201,16 +146,16 @@ const whatsappUrl = 'https://wa.me/6285179676003';
           <div class="hm-fitrah-actions">
             <a class="hm-fitrah-button hm-fitrah-button-primary" href={consultationUrl}>
               Konsultasikan program
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
             <a class="hm-fitrah-button hm-fitrah-button-quiet" href="#perjalanan">
               Lihat perjalanan
-              <ArrowDown size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowDown size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
           </div>
         </div>
         <p class="hm-fitrah-hero-note">
-          <LibraryBig size={17} strokeWidth={1.7} aria-hidden="true" />
+          <LibraryBig size={17} stroke-width={1.7} aria-hidden="true" />
           Belajar daring, bertahap, dan didampingi
         </p>
       </section>
@@ -260,12 +205,12 @@ const whatsappUrl = 'https://wa.me/6285179676003';
           {journey.map(({ icon: Icon, number, title, body }, index) => (
             <li class="hm-fitrah-reveal" style={'--fitrah-order: ' + index}>
               <div class="hm-fitrah-flow-marker">
-                <Icon size={25} strokeWidth={1.65} aria-hidden="true" />
+                <Icon size={25} stroke-width={1.65} aria-hidden="true" />
                 <span>{number}</span>
               </div>
               <h3>{title}</h3>
               <p>{body}</p>
-              {index < journey.length - 1 && <ArrowRight class="hm-fitrah-flow-arrow" size={22} strokeWidth={1.6} aria-hidden="true" />}
+              {index < journey.length - 1 && <ArrowRight class="hm-fitrah-flow-arrow" size={22} stroke-width={1.6} aria-hidden="true" />}
             </li>
           ))}
         </ol>
@@ -283,7 +228,7 @@ const whatsappUrl = 'https://wa.me/6285179676003';
             {learningTracks.map(({ icon: Icon, label, title, body, topics }, index) => (
               <article class="hm-fitrah-reveal">
                 <div class="hm-fitrah-track-index">
-                  <Icon size={24} strokeWidth={1.65} aria-hidden="true" />
+                  <Icon size={24} stroke-width={1.65} aria-hidden="true" />
                   <span>{String(index + 1).padStart(2, '0')}</span>
                 </div>
                 <div>
@@ -294,7 +239,7 @@ const whatsappUrl = 'https://wa.me/6285179676003';
                 <ul>
                   {topics.map((topic) => (
                     <li>
-                      <CircleCheck size={17} strokeWidth={1.8} aria-hidden="true" />
+                      <CircleCheck size={17} stroke-width={1.8} aria-hidden="true" />
                       <span>{topic}</span>
                     </li>
                   ))}
@@ -307,7 +252,7 @@ const whatsappUrl = 'https://wa.me/6285179676003';
 
       <section class="hm-fitrah-principles hm-fitrah-section" aria-labelledby="principles-title">
         <div class="hm-fitrah-principle-lead hm-fitrah-reveal">
-          <ShieldCheck size={40} strokeWidth={1.45} aria-hidden="true" />
+          <ShieldCheck size={40} stroke-width={1.45} aria-hidden="true" />
           <p class="hm-fitrah-kicker">Adab dan batas program</p>
           <h2 id="principles-title">Lembut dalam membersamai, jelas dalam menjaga arah.</h2>
           <p>Rasa aman dibangun dengan batas yang sehat, bukan dengan membiarkan pembahasan berjalan tanpa tuntunan.</p>
@@ -315,7 +260,7 @@ const whatsappUrl = 'https://wa.me/6285179676003';
         <ul>
           {guardrails.map((item) => (
             <li class="hm-fitrah-reveal">
-              <ShieldCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+              <ShieldCheck size={21} stroke-width={1.7} aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
@@ -332,7 +277,7 @@ const whatsappUrl = 'https://wa.me/6285179676003';
           {formats.map(({ icon: Icon, title, tag, body }, index) => (
             <article class="hm-fitrah-reveal">
               <div>
-                <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                <Icon size={26} stroke-width={1.6} aria-hidden="true" />
                 <span>{String(index + 1).padStart(2, '0')}</span>
               </div>
               <p>{tag}</p>
@@ -352,7 +297,7 @@ const whatsappUrl = 'https://wa.me/6285179676003';
           <ul>
             {audience.map((item) => (
               <li class="hm-fitrah-reveal">
-                <CircleCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+                <CircleCheck size={21} stroke-width={1.7} aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}
@@ -369,69 +314,16 @@ const whatsappUrl = 'https://wa.me/6285179676003';
           <div class="hm-fitrah-actions">
             <a class="hm-fitrah-button hm-fitrah-button-primary" href={consultationUrl}>
               Konsultasikan program
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
             </a>
-            <a class="hm-fitrah-button hm-fitrah-button-outline" href={whatsappUrl}>
-              WhatsApp admin
-              <ExternalLink size={17} strokeWidth={1.8} aria-hidden="true" />
+            <a class="hm-fitrah-button hm-fitrah-button-outline" href="/program/">
+              Lihat program lain
+              <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="hm-fitrah-footer">
-      <div class="hm-fitrah-footer-statement">
-        <p>Pulang kepada fitrah, bertumbuh dalam ilmu, menjaga langkah dengan adab.</p>
-        <Flower2 size={34} strokeWidth={1.35} aria-hidden="true" />
-      </div>
-      <div class="hm-fitrah-footer-meta">
-        <a class="hm-fitrah-brand" href="/">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="42" height="42" />
-          <span>
-            <strong>Yayasan Pendidikan Ihsanul Adab</strong>
-            <small>Mendidik dengan adab, menumbuhkan dengan ilmu.</small>
-          </span>
-        </a>
-        <nav aria-label="Navigasi footer">
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Program Lain</a>
-        </nav>
-        <p>© 2026 Ihsanul Adab</p>
-      </div>
-    </footer>
-
-    <nav class="hm-mobile-bottom-nav hm-fitrah-bottom-nav" aria-label="Navigasi bawah The Fitrah Journey">
-      <a href="/">
-        <House size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Beranda</span>
-      </a>
-      <a href="#perjalanan">
-        <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Alur</span>
-      </a>
-      <a href="#materi">
-        <BookOpenCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Materi</span>
-      </a>
-      <a href={whatsappUrl}>
-        <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Tanya</span>
-      </a>
-      <details>
-        <summary>
-          <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-          <span>Menu</span>
-        </summary>
-        <div>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <a href="/#program">Semua Program</a>
-          <a href={consultationUrl}>Konsultasi Program</a>
-        </div>
-      </details>
-    </nav>
   </div>
 
   <script>

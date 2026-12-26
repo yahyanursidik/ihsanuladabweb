@@ -1,28 +1,32 @@
 ---
+import { contactUrl } from '../data/foundation';
+import HeroScene from '../components/illustrations/HeroScene.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
-  ArrowRight, BadgeCheck, BookOpenCheck, BriefcaseBusiness, Building2, ChevronDown,
-  Clock3, Compass, ExternalLink, GraduationCap, HeartHandshake, House, Landmark,
-  Menu, MessagesSquare, Send, Settings, ShieldCheck, UserRoundSearch, Waypoints,
+  ArrowRight,
+  BadgeCheck,
+  BookOpenCheck,
+  BriefcaseBusiness,
+  Clock3,
+  Compass,
+  GraduationCap,
+  HeartHandshake,
+  MessagesSquare,
+  Send,
+  Settings,
+  ShieldCheck,
+  UserRoundSearch,
+  Waypoints,
 } from '@lucide/astro';
+import Doorstep from '../components/illustrations/Doorstep.astro';
+import LogoMark from '../components/site/LogoMark.astro';
+import FoundationNote from '../components/site/FoundationNote.astro';
+import PlaceBand from '../components/site/PlaceBand.astro';
+import { homeCopy } from '../i18n/home';
 import '../styles/career-redesign.css';
 
-const whatsappUrl = 'https://wa.me/6285179676003';
-const applyUrl = 'https://berbagi.link/ypihsanuladab';
-const lmsUrl = 'https://hub.ihsanuladab.or.id/';
-
-const programMenuItems = [
-  ['Semua Program', '/#program', 'Peta ekosistem belajar'],
-  ['Ihsanul Adab Parenting Academy', '/iapa/', 'Parenting Islami keluarga'],
-  ['The Father Project', '/program/the-father-project/', 'Komunitas ayah Muslim'],
-  ['The Fitrah Journey', '/program/the-fitrah-journey/', 'Ruang tumbuh muslimah'],
-  ['Headmaster & Teacher Academy', '/program/headmaster-teacher-academy/', 'Pengembangan guru dan sekolah'],
-  ['PKGQ PAUD & SD', '/program/kaderisasi-guru-quran-paud-sd/', 'Kaderisasi guru Al-Qur\'an'],
-  ['IAIEE', '/program/iaiee/', 'Konsultasi mutu pendidikan'],
-  ['Ushuluna', '/program/ushuluna/', 'Fondasi Islam bertahap'],
-  ['DeenUp', '/program/deenup/', 'Pembinaan remaja Muslim'],
-  ['IAIS Home-Based Learning', '/program/homebased-learning/', 'Sekolah Islam dari rumah'],
-];
+const whatsappUrl = contactUrl('Assalamu’alaikum, saya ingin bertanya tentang karir dan pengabdian di Ihsanul Adab.');
+const applyUrl = contactUrl('Assalamu’alaikum, saya ingin berkontribusi di Ihsanul Adab. Jalur yang saya minati:');
 
 const contributionPaths = [
   {
@@ -81,59 +85,17 @@ const startingSteps = [
   { title: 'Selaraskan bersama', body: 'Diskusikan kebutuhan, batas peran, dan bentuk kontribusi yang mungkin dijalankan.', icon: MessagesSquare },
 ];
 
-const footerLinks = [
-  ['Tentang Kami', '/tentang-kami/'],
-  ['Program', '/#program'],
-  ['Pilihan Peran', '#pilihan-peran'],
-  ['WhatsApp', whatsappUrl],
-];
 ---
 
 <BaseLayout
   title="Karir & Pengabdian - Yayasan Pendidikan Ihsanul Adab"
   description="Temukan jalur karir, relawan, magang, pendidikan, operasional, dan pengabdian bersama Yayasan Pendidikan Ihsanul Adab."
+  page="/karir-pengabdian/"
 >
   <div class="hm-career">
-    <a class="hm-career-skip" href="#konten">Lewati ke konten utama</a>
-
-    <header class="hm-career-header hm-masthead" data-career-header>
-      <div class="hm-career-banner">
-        <p>Kontribusi terbaik dimulai dari niat yang lurus dan peran yang jelas.</p>
-        <a href="#pilihan-peran">Lihat jalur pengabdian <ArrowRight size={15} aria-hidden="true" /></a>
-      </div>
-
-      <div class="hm-career-nav">
-        <a class="hm-career-brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab, kembali ke beranda">
-          <img src="/images/logo-ihsanul-adab.png" alt="" width="52" height="52" />
-          <span><strong>Ihsanul Adab</strong><small>Karir dan Pengabdian</small></span>
-        </a>
-
-        <nav class="hm-career-primary-nav" aria-label="Navigasi utama">
-          <a href="/">Beranda</a>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <details>
-            <summary>Program <ChevronDown size={16} aria-hidden="true" /></summary>
-            <div class="hm-career-program-panel">
-              {programMenuItems.map(([label, href, note]) => (
-                <a href={href}><span>{label}</span><small>{note}</small></a>
-              ))}
-            </div>
-          </details>
-          <a href="#pilihan-peran">Pilihan Peran</a>
-          <a href="#alur">Cara Memulai</a>
-          <a href="#nilai-pengabdian">Nilai</a>
-        </nav>
-
-        <a class="hm-career-button hm-career-button-dark hm-career-nav-cta" href={applyUrl}>
-          Sampaikan Minat
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-      </div>
-    </header>
-
     <main id="konten">
-      <section class="hm-career-hero" aria-labelledby="career-title">
-        <img class="hm-career-hero-image" src="/images/hta-leadership-workspace-hero.png" alt="Ruang kerja pendidikan dengan buku, catatan, laptop, dan papan perencanaan" width="1918" height="820" fetchpriority="high" />
+      <section class="hm-career-hero scene-hero scene-hero--careers" aria-labelledby="career-title">
+        <HeroScene name="careers" label="Meja panjang dengan lima bangku kosong, satu untuk setiap jalur kontribusi" />
         <div class="hm-career-hero-copy">
           <p class="hm-career-kicker">Karir dan Pengabdian</p>
           <h1 id="career-title" data-career-title>Karir &amp; Pengabdian</h1>
@@ -159,6 +121,12 @@ const footerLinks = [
         </aside>
       </section>
 
+      <div class="ia-wrap ia-place-band">
+        <PlaceBand title={homeCopy.id.support.title} body="Datang untuk mengajar, membuat media, mengelola kegiatan, atau belajar melayani. Yayasan ini nirlaba, dan setiap peran membantu keluarga lain belajar.">
+          <Doorstep label={homeCopy.id.support.art} />
+        </PlaceBand>
+      </div>
+
       <section class="hm-career-map-section" id="peta-kontribusi" aria-labelledby="map-title">
         <header class="hm-career-section-head">
           <p class="hm-career-kicker">Peta kontribusi</p>
@@ -172,7 +140,7 @@ const footerLinks = [
             <div class="hm-career-map-axis hm-career-map-axis-y" aria-hidden="true"></div>
 
             <div class="hm-career-map-hub">
-              <img src="/images/logo-ihsanul-adab.png" alt="" width="54" height="54" />
+              <LogoMark width={36} />
               <span>Ihsanul Adab</span>
               <small>Pendidikan dan dakwah</small>
             </div>
@@ -290,6 +258,8 @@ const footerLinks = [
         </ul>
       </section>
 
+      <FoundationNote />
+
       <section class="hm-career-cta" id="kontak" aria-labelledby="cta-title">
         <div>
           <p class="hm-career-kicker">Ambil langkah pertama</p>
@@ -305,39 +275,6 @@ const footerLinks = [
         </div>
       </section>
     </main>
-
-    <footer class="hm-career-footer">
-      <div class="hm-career-footer-brand">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="64" height="64" />
-        <div>
-          <strong>Ihsanul Adab</strong>
-          <p>Ruang pengabdian untuk pendidikan yang dijalani dengan niat, adab, dan tanggung jawab.</p>
-        </div>
-      </div>
-      <nav aria-label="Navigasi footer">
-        {footerLinks.map(([label, href]) => <a href={href}>{label}</a>)}
-        <a href={lmsUrl}>LMS</a>
-      </nav>
-      <small>Yayasan Pendidikan Ihsanul Adab</small>
-    </footer>
-
-    <nav class="hm-mobile-bottom-nav" aria-label="Navigasi cepat mobile">
-      <a href="/"><House size={21} aria-hidden="true" /><span>Beranda</span></a>
-      <a class="is-current" href="#pilihan-peran" aria-current="page"><BriefcaseBusiness size={21} aria-hidden="true" /><span>Peran</span></a>
-      <a href="#alur"><Waypoints size={21} aria-hidden="true" /><span>Alur</span></a>
-      <a href="#nilai-pengabdian"><ShieldCheck size={21} aria-hidden="true" /><span>Nilai</span></a>
-      <details>
-        <summary><Menu size={21} aria-hidden="true" /><span>Menu</span></summary>
-        <div class="hm-career-mobile-panel">
-          <a href="/tentang-kami/">Tentang kami</a>
-          <a href="#peta-kontribusi">Peta kontribusi</a>
-          <a href="/#program">Semua program</a>
-          <a href={lmsUrl}>Akses LMS</a>
-          <a href={whatsappUrl}>Hubungi tim</a>
-          <a href={applyUrl}>Sampaikan minat</a>
-        </div>
-      </details>
-    </nav>
   </div>
 
   <script>

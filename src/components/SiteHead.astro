@@ -1,0 +1,73 @@
+---
+import { Font } from 'astro:assets';
+import { foundation } from '../data/foundation';
+import { homeCopy, localeMeta, locales, type Locale } from '../i18n/home';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  /** Path of this page in each language. */
+  paths: Record<Locale, string>;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+}
+const { title, description, locale = 'id', paths, image = `/images/og-${locale}.png`, imageAlt = homeCopy[locale].meta.ogAlt, noindex = false } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': absolute('/#organization'),
+  name: 'Ihsanul Adab',
+  legalName: foundation.legalName,
+  alternateName: 'مؤسسة إحسان الأدب التعليمية',
+  url: absolute('/'),
+  logo: absolute('/images/logo-ihsanul-adab.png'),
+  description: homeCopy[locale].meta.description,
+  foundingDate: foundation.established,
+  email: foundation.email,
+  telephone: foundation.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: foundation.address.street,
+    addressLocality: foundation.address.locality,
+    addressRegion: foundation.address.region,
+    postalCode: foundation.address.postalCode,
+    addressCountry: foundation.address.country,
+  },
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'AHU', name: 'Minister of Law decree', value: foundation.decree },
+    { '@type': 'PropertyValue', propertyID: 'NIB', name: 'Nomor Induk Berusaha', value: foundation.nib },
+  ],
+  sameAs: [foundation.instagram, foundation.linkedin],
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#087765" />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{!noindex && locales.map((code) => <link rel="alternate" hreflang={code} href={absolute(paths[code])} />)}
+{!noindex && <link rel="alternate" hreflang="x-default" href={absolute(paths.en)} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={localeMeta[locale].og} />
+{locales.filter((code) => code !== locale).map((code) => <meta property="og:locale:alternate" content={localeMeta[code].og} />)}
+<meta property="og:image" content={absolute(image)} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/images/logo-ihsanul-adab.png" />
+<Font cssVariable="--font-newsreader" preload={locale === 'ar' ? false : [{ weight: 700, subset: 'latin' }]} />
+<Font cssVariable="--font-plex-sans" preload={locale === 'ar' ? false : [{ weight: 400, subset: 'latin' }]} />
+<Font cssVariable="--font-plex-mono" />
+<Font cssVariable="--font-amiri" preload={locale === 'ar' ? [{ weight: 700, subset: 'arabic' }] : false} />
+<Font cssVariable="--font-plex-arabic" preload={locale === 'ar' ? [{ weight: 400, subset: 'arabic' }] : false} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />

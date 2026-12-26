@@ -1,0 +1,88 @@
+---
+import { ChevronDown, Languages, MessageCircle } from '@lucide/astro';
+import Emblem from '../illustrations/Emblem.astro';
+import LogoMark from './LogoMark.astro';
+import { contactUrl, foundation } from '../../data/foundation';
+import { programs } from '../../data/programs';
+import { homeCopy, localeMeta, locales, programCopy, type Locale } from '../../i18n/home';
+import { localHref, pagePaths } from '../../i18n/routes';
+
+/** Shared header. `page` is the Indonesian path of the current page. */
+interface Props { locale: Locale; page: string; contact?: string }
+const { locale, page, contact } = Astro.props;
+const t = homeCopy[locale];
+const home = localeMeta[locale].path;
+const about = '/tentang-kami/';
+const all = '/program/';
+const paths = pagePaths(page);
+const inPrograms = page === all || programs.some((program) => program.href === page);
+const groups = (['keluarga', 'anak', 'dewasa', 'pendidik'] as const).map((key) => ({ key, label: t.catalogue.groups[key], items: programs.filter((program) => program.group === key) }));
+---
+
+<header class="ia-masthead">
+  <div class="ia-wrap ia-masthead__row">
+    <a class="ia-brand" href={home}>
+      <LogoMark width={30} />
+      <span><strong>Ihsanul Adab</strong><small>{t.brandKind}</small></span>
+    </a>
+    <nav class="ia-masthead__nav" aria-label={t.nav.label}>
+      <details data-menu>
+        <summary data-current={inPrograms ? '' : undefined}>{t.nav.programs}<ChevronDown size={18} aria-hidden="true" /></summary>
+        <div class="ia-programs">
+          <div class="ia-wrap">
+            <div class="ia-programs__groups">
+              {groups.map((group) => (
+                <section aria-labelledby={`menu-${group.key}`}>
+                  <h2 id={`menu-${group.key}`}>{group.label}</h2>
+                  <ul>
+                    {group.items.map((program) => (
+                      <li><a href={localHref(program.href, locale)} aria-current={page === program.href ? 'page' : undefined}>
+                        <Emblem name={program.id} size={40} />
+                        <span><strong><bdi>{program.name}</bdi></strong><small>{locale === 'id' ? program.audience : programCopy[locale][program.id].audience}</small></span>
+                      </a></li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            <a class="ia-link" href={localHref(all, locale)}>{t.nav.allPrograms}</a>
+          </div>
+        </div>
+      </details>
+      <a href={localHref(about, locale)} aria-current={page === about ? 'page' : undefined}>{t.nav.about}</a>
+      <a href={page === '/' || page === about ? '#legalitas' : `${home}#legalitas`}>{t.nav.legal}</a>
+      <a href={foundation.lms}>{t.nav.lms}</a>
+    </nav>
+    <nav class="ia-languages" aria-label={t.nav.language}>
+      <Languages size={18} aria-hidden="true" />
+      {locales.map((code) => (
+        <a href={paths[code]} lang={code} hreflang={code} aria-current={code === locale ? 'true' : undefined}>
+          <span class="ia-languages__long">{localeMeta[code].label}</span>
+          <span class="ia-languages__short" aria-hidden="true">{code === 'ar' ? 'ع' : code.toUpperCase()}</span>
+        </a>
+      ))}
+    </nav>
+    <a class="ia-button ia-masthead__contact" href={contact ?? contactUrl(t.nav.contactMessage)}><MessageCircle size={18} aria-hidden="true" />{t.nav.contact}</a>
+  </div>
+</header>
+
+<script>
+  // Every disclosure menu: the program list in the header and the menu in the bottom bar.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-menu]')];
+  menus.forEach((menu) => menu.addEventListener('toggle', () => {
+    if (menu.open) menus.forEach((other) => { if (other !== menu) other.open = false; });
+  }));
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    menus.forEach((menu) => { if (!menu.contains(target) || target.closest('a')) menu.open = false; });
+  });
+  document.addEventListener('focusin', (event) => {
+    menus.forEach((menu) => { if (menu.open && !menu.contains(event.target as Node)) menu.open = false; });
+  });
+  document.addEventListener('keydown', (event) => {
+    const menu = menus.find((item) => item.open);
+    if (event.key !== 'Escape' || !menu) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>

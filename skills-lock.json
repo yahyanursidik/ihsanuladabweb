@@ -1,11 +1,12 @@
 {
-  "version": 1,
   "skills": {
     "hallmark": {
-      "source": "nutlope/hallmark",
-      "sourceType": "github",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
       "skillPath": "skills/hallmark/SKILL.md",
-      "computedHash": "d3a20aae61e43793d74932c92b63bcad5882e73ec1c8545b858910fd95b25136"
+      "source": "nutlope/hallmark",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

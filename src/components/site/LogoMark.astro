@@ -1,0 +1,11 @@
+---
+/** The foundation's mark, drawn after public/images/logo-ihsanul-adab.png. */
+interface Props { width?: number; class?: string }
+const { width = 44, class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="164 20 574 860" width={width} height={Math.round(width * 1.5)} aria-hidden="true" focusable="false">
+  <path fill="var(--logo-green)" d="M460 34L341 126Q318 141 319 165L318 223C318 244 349 281 374 275Q378 273 388 267L422 243C446 229 445 243 445 253Q442 268 424 280L200 436Q174 456 169 491L169 631Q174 664 200 686L453 864Q482 883 481 848L481 726Q479 696 454 674L336 592C313 573 313 546 335 528L452 446Q479 424 481 394L481 48Q479 26 464 30Z" />
+  <path fill="var(--logo-gold)" d="M537 183L536 341Q538 359 554 374L702 474Q726 492 730 452L729 333Q726 307 703 288L558 188Q532 171 537 206Z" />
+  <path fill="var(--logo-green)" d="M553 426L704 532Q727 553 729 580L729 716Q724 734 709 731L449 550Q437 537 450 526L502 489C522 473 532 443 529 432Q536 412 553 426Z" />
+</svg>

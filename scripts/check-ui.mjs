@@ -10,7 +10,7 @@ let origin = process.env.UI_ORIGIN || 'http://127.0.0.1:4331';
 let server;
 if (process.env.UI_STATIC === '1') {
   const root = resolve('dist');
-  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4' };
+  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
   server = createServer(async (request, response) => {
     try {
       let file = resolve(root, `.${decodeURIComponent(new URL(request.url, 'http://localhost').pathname)}`);
@@ -25,10 +25,15 @@ if (process.env.UI_STATIC === '1') {
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   origin = `http://127.0.0.1:${server.address().port}`;
 }
-const allRoutes = ['/', '/tentang-kami/', '/karir-pengabdian/', '/iapa/', ...[
+const homeRoutes = ['/', '/en/', '/ar/'];
+const inner = ['/program/', '/iapa/', ...[
   'the-father-project', 'the-fitrah-journey', 'ushuluna', 'homebased-learning',
   'headmaster-teacher-academy', 'kaderisasi-guru-quran-paud-sd', 'iaiee', 'deenup',
 ].map((slug) => `/program/${slug}/`)];
+const allRoutes = [
+  ...homeRoutes, '/tentang-kami/', '/karir-pengabdian/', ...inner,
+  ...['/en', '/ar'].flatMap((prefix) => ['/about/', '/careers/', ...inner].map((path) => prefix + path)),
+];
 const routes = process.env.UI_ROUTES ? process.env.UI_ROUTES.split(',') : allRoutes;
 const widths = (process.env.UI_WIDTHS || '320,375,414,768,1440').split(',').map(Number);
 let browser;
@@ -38,8 +43,11 @@ await mkdir('.hallmark/ui-review', { recursive: true });
 
 try {
   browser = await chromium.launch({ headless: true });
+  // Each worker keeps its own page and takes the next route from the queue.
+  const queue = [...routes];
+  const work = async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  for (const route of routes) {
+  for (let route = queue.shift(); route; route = queue.shift()) {
     for (const width of widths) {
       const errors = [];
       const onError = (error) => errors.push(error.message);
@@ -53,6 +61,32 @@ try {
         await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 2500))]);
         await Promise.race([Promise.all([...document.images].map((img) => img.decode().catch(() => {}))), new Promise((done) => setTimeout(done, 5000))]);
       });
+      // Program pages fold their sections on phones. Check that first, then open all of them for the rest.
+      const foldErrors = [];
+      const openAll = page.locator('.fold-all button:visible');
+      if (await openAll.count()) {
+        const folds = page.locator('.fold-button');
+        const states = () => folds.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-expanded')));
+        const first = await states();
+        const marked = await folds.evaluateAll((buttons) => buttons.map((button) => !!button.closest('[data-fold-open]')));
+        if (first.some((state, index) => (state === 'true') !== (index === 0 || marked[index]))) foldErrors.push('Folds do not start with only the first and the marked sections open');
+        const closed = first.indexOf('false');
+        await folds.nth(closed).focus();
+        await page.keyboard.press('Enter');
+        if ((await states())[closed] !== 'true') foldErrors.push('Fold keyboard open');
+        await page.keyboard.press('Enter');
+        if ((await states())[closed] !== 'false') foldErrors.push('Fold keyboard close');
+        const link = page.locator('.program-jump a').first();
+        await link.click();
+        const hidden = await page.evaluate(() => {
+          const target = document.getElementById(location.hash.slice(1));
+          return !target || !!target.closest('.is-folded') || target.getBoundingClientRect().top > innerHeight * .5;
+        });
+        if (hidden) foldErrors.push('Contents link does not open its section');
+        await openAll.click();
+        if ((await states()).includes('false')) foldErrors.push('Open all');
+        await page.evaluate(() => { history.replaceState(null, '', location.pathname); scrollTo(0, 0); });
+      } else if (route.match(/^\/(iapa|program\/.+)\/$/) && width <= 768) foldErrors.push('Folds missing');
       const result = await page.evaluate(() => {
         const visible = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
         const elements = [...document.querySelectorAll('body *')].filter(visible);
@@ -62,7 +96,7 @@ try {
           for (let parent = el.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
             const style = getComputedStyle(parent);
             const bounds = parent.getBoundingClientRect();
-            if (['hidden', 'clip'].includes(style.overflowX) && bounds.left >= -1 && bounds.right <= innerWidth + 1) return false;
+            if (['hidden', 'clip', 'auto', 'scroll'].includes(style.overflowX) && bounds.left >= -1 && bounds.right <= innerWidth + 1) return false;
           }
           return true;
         }).filter((el) => !el.closest('[class*="skip"], [aria-hidden="true"], astro-dev-toolbar'));
@@ -70,8 +104,8 @@ try {
           .filter((el) => !document.getElementById(el.getAttribute('href').slice(1)))
           .map((el) => el.getAttribute('href'));
         const images = [...document.images].filter((el) => el.complete && !el.naturalWidth).map((el) => el.getAttribute('src'));
-        const bottom = document.querySelector('.hm-mobile-bottom-nav, .hm-iaiee-bottom-nav');
-        const nav = document.querySelector('body > div > header, body > header');
+        const bottom = document.querySelector('.ia-bottom-nav');
+        const nav = document.querySelector('.ia-masthead');
         const navOverlaps = nav ? [...nav.querySelectorAll('a, summary')].filter(visible).flatMap((a, i, links) => links.slice(i + 1).filter((b) => {
           if (a.contains(b) || b.contains(a)) return false;
           const ra = a.getBoundingClientRect(); const rb = b.getBoundingClientRect();
@@ -168,12 +202,20 @@ try {
           }
         }
       }
-      const menu = page.locator('header details:visible, nav[aria-label*="bawah"] details:visible').first();
+      const menu = page.locator('.ia-bottom-nav details:visible');
       if (await menu.count()) {
         await menu.locator('summary').click();
         const open = await menu.getAttribute('open');
         await page.keyboard.press('Escape');
         result.menuEscape = open !== null && (await menu.getAttribute('open')) === null;
+      }
+      const programs = page.locator('.ia-masthead__nav details:visible');
+      if (await programs.count()) {
+        await programs.locator('summary').click();
+        const panel = await page.locator('.ia-programs').boundingBox();
+        result.programMenu = await page.locator('.ia-programs li a:visible').count() === 9 && panel.x >= 0 && panel.x + panel.width <= width + 1 && panel.y + panel.height <= 901;
+        await page.keyboard.press('Escape');
+        result.programMenu &&= (await programs.getAttribute('open')) === null;
       }
       if (width === 375 || width === 1440) {
         await page.screenshot({ path: `.hallmark/ui-review/${route.replaceAll('/', '_') || 'home'}-${width}.png`, fullPage: true });
@@ -181,17 +223,17 @@ try {
         const guide = page.locator('.program-preparation');
         if (await guide.count()) await guide.screenshot({ path: `.hallmark/ui-review/${route.replaceAll('/', '_')}-${width}-guide.png` });
       }
-      result.interactionErrors = [];
+      result.interactionErrors = foldErrors;
       if (width === 375) {
-        if (route === '/') {
-          const query = page.locator('[data-program-finder] input');
-          const group = page.locator('[data-program-finder] select');
+        if (route.endsWith('/program/')) {
+          const query = page.locator('[data-program-finder] input[type="search"]');
+          const group = page.locator('[data-program-finder] input[value="pendidik"]');
           const items = page.locator('[data-program-result]:visible');
           await query.fill('Ushuluna');
           if (await items.count() !== 1) result.interactionErrors.push('Program search');
-          await query.fill(''); await group.selectOption('pendidik');
+          await query.fill(''); await group.check();
           if (await items.count() !== 3) result.interactionErrors.push('Audience filter');
-          await page.locator('[data-program-finder]').screenshot({ path: '.hallmark/ui-review/program-finder-375.png' });
+          await page.locator('[data-program-finder]').screenshot({ path: `.hallmark/ui-review/${route.replaceAll('/', '_')}-program-finder-375.png` });
           await query.fill('tidak-ada-program-ini');
           if (await items.count() || !(await page.locator('[data-program-empty]').isVisible())) result.interactionErrors.push('Empty state');
           await page.locator('[data-program-reset]').click();
@@ -211,21 +253,17 @@ try {
           await page.keyboard.press('Enter');
           if (await curriculum.getAttribute('open') !== null) result.interactionErrors.push('Curriculum keyboard close');
         }
-        const disclosures = page.locator('header details:visible, nav[aria-label*="bawah"] details:visible');
-        if (await disclosures.count() > 1) {
-          await disclosures.first().locator('summary').click();
-          await disclosures.last().locator('summary').click();
-          if (await page.locator('header details[open], nav[aria-label*="bawah"] details[open]').count() !== 1) result.interactionErrors.push('Exclusive menus');
-          await page.keyboard.press('Escape');
-        }
       }
       page.off('pageerror', onError);
       report.push({ route, width, status: response.status(), ...result, errors });
     }
   }
+  await page.close();
+  };
+  await Promise.all(Array.from({ length: Number(process.env.UI_WORKERS || 4) }, work));
   await writeFile('.hallmark/ui-review/report.json', JSON.stringify(report, null, 2));
   if (layout.length) await writeFile('.hallmark/ui-review/layout.json', JSON.stringify(layout, null, 2));
-  const findings = report.filter((r) => r.status !== 200 || r.rootOverflow || r.overflow.length || r.brokenAnchors.length || r.images.length || r.navOverlaps.length || r.h1Count !== 1 || r.errors.length || r.menuEscape === false || r.contrast.length || r.interactionErrors.length || r.narrowText?.length || r.layoutErrors?.length || (r.width <= 414 && !r.bottomVisible));
+  const findings = report.filter((r) => r.status !== 200 || r.rootOverflow || r.overflow.length || r.brokenAnchors.length || r.images.length || r.navOverlaps.length || r.h1Count !== 1 || r.errors.length || r.menuEscape === false || r.programMenu === false || r.contrast.length || r.interactionErrors.length || r.narrowText?.length || r.layoutErrors?.length || (r.width <= 414 && !r.bottomVisible));
   const unique = findings.filter((r, index) => findings.findIndex((other) => other.route === r.route && JSON.stringify({ ...other, width: 0 }) === JSON.stringify({ ...r, width: 0 })) === index);
   console.log(JSON.stringify({ checked: report.length, findings: unique }, null, 2));
   process.exitCode = findings.length ? 1 : 0;

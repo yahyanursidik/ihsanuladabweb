@@ -1,0 +1,43 @@
+---
+import { foundation } from '../../data/foundation';
+import { homeCopy, type Locale } from '../../i18n/home';
+
+/** Registration numbers with links to the government registers. `board` adds the governing organs (About pages only). */
+interface Props { locale: Locale; board?: boolean }
+const { locale, board = false } = Astro.props;
+const t = homeCopy[locale].legal;
+const values = { decree: foundation.decree, register: foundation.register, nib: foundation.nib };
+const valueOf = (key: string) => values[key as keyof typeof values];
+---
+
+<div class="ia-legal ia-wrap">
+  <div class="ia-legal__lead">
+    <h2 id="legal-title">{t.title}</h2>
+    <p>{t.body}</p>
+    <div class="ia-actions">
+      <a class="ia-button" href={foundation.registryUrl} rel="noopener">{t.verify}</a>
+      <a class="ia-link" href={foundation.ossUrl} rel="noopener">{t.verifyNib}</a>
+    </div>
+  </div>
+  <div class="ia-legal__record">
+    <p class="ia-legal__name" lang="id" dir="ltr">{foundation.legalName}</p>
+    <table>
+      <caption class="ia-hidden">{t.tableCaption}</caption>
+      <tbody>
+        {t.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.label}</th>
+            <td>
+              {row.value ? <strong>{row.value}</strong> : <strong><bdi dir="ltr">{valueOf(row.key)}</bdi></strong>}
+              <span>{row.note}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {board && <h3>{t.boardTitle}</h3>}
+    {board && <dl class="ia-board">
+      {foundation.board.map((member) => <div><dt>{t.roles[member.role]}</dt><dd><bdi lang="id">{member.name}</bdi></dd></div>)}
+    </dl>}
+  </div>
+</div>

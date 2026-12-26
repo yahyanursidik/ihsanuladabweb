@@ -1,298 +1,76 @@
 ---
+import { programContactUrl } from '../../data/programs';
+import HeroScene from '../../components/illustrations/HeroScene.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramOverview from '../../components/ProgramOverview.astro';
 import ProgramGuide from '../../components/ProgramGuide.astro';
+import { assessmentWeek, subjects, practiceWeeks, tracks } from '../../data/pkgq';
 import {
   ArrowDown,
   ArrowRight,
   AudioLines,
+  Award,
   BookOpenCheck,
   CalendarRange,
   CircleCheck,
   ClipboardCheck,
   Compass,
-  ExternalLink,
-  Headphones,
-  House,
-  Menu,
-  MessageCircle,
-  Mic,
+  HeartHandshake,
+  PencilLine,
   Presentation,
-  ShieldCheck,
-  Sprout,
-  Target,
-  UserRoundCheck,
   Video,
-  Waypoints,
 } from '@lucide/astro';
 import '../../styles/pkgq-redesign.css';
 
-const consultationUrl = 'https://berbagi.link/ypihsanuladab';
-const whatsappUrl = 'https://wa.me/6285179676003';
-const lmsUrl = 'https://hub.ihsanuladab.or.id/';
-
-const navItems = [
-  ['Beranda', '/'],
-  ['Tentang Kami', '/tentang-kami/'],
-  ['Karir & Pengabdian', '/karir-pengabdian/'],
-  ['Tentang PKGQ', '#tentang-pkgq'],
-  ['Pilar', '#kurikulum'],
-  ['Alur Kaderisasi', '#alur'],
-  ['Tim Pengajar', '#tim-pengajar'],
-  ['Kontak', '#kontak'],
-];
-
-const programMenuItems = [
-  {
-    label: 'Semua Program',
-    href: '/#program',
-    note: 'Peta ekosistem belajar',
-  },
-  {
-    label: 'Ihsanul Adab Parenting Academy',
-    href: '/iapa/',
-    note: 'Parenting Islami keluarga',
-  },
-  {
-    label: 'The Father Project',
-    href: '/program/the-father-project/',
-    note: 'Komunitas ayah Muslim',
-  },
-  {
-    label: 'The Fitrah Journey',
-    href: '/program/the-fitrah-journey/',
-    note: 'Ruang tumbuh muslimah',
-  },
-  {
-    label: 'Headmaster & Teacher Academy',
-    href: '/program/headmaster-teacher-academy/',
-    note: 'Pengembangan guru dan sekolah',
-  },
-  {
-    label: 'PKGQ PAUD & SD',
-    href: '/program/kaderisasi-guru-quran-paud-sd/',
-    note: 'Kaderisasi guru Al-Qur\'an',
-  },
-  {
-    label: 'IAIEE',
-    href: '/program/iaiee/',
-    note: 'Konsultasi mutu pendidikan',
-  },
-  {
-    label: 'Ushuluna',
-    href: '/program/ushuluna/',
-    note: 'Fondasi Islam bertahap',
-  },
-  {
-    label: 'DeenUp',
-    href: '/program/deenup/',
-    note: 'Pembinaan remaja Muslim',
-  },
-  {
-    label: 'IAIS Home-Based Learning',
-    href: '/program/homebased-learning/',
-    note: 'Sekolah Islam dari rumah',
-  },
-];
-
-const needs = [
-  'Banyak anak belajar Al-Qur\'an, tetapi belum selalu dibimbing dengan metode yang sesuai usia.',
-  'Calon guru butuh penguatan bacaan, hafalan, adab mengajar, dan ilmu pendidikan anak.',
-  'Lembaga PAUD dan SD membutuhkan guru Al-Qur\'an yang rapi, sabar, amanah, dan siap mendampingi anak.',
-  'Pembelajaran Al-Qur\'an perlu menjaga cinta anak kepada kalamullah, bukan hanya mengejar target.',
-];
+const consultationUrl = programContactUrl('pkgq');
 
 const audiences = [
   'Calon guru Al-Qur\'an untuk jenjang PAUD dan SD.',
   'Alumni pesantren, mahasiswa, atau pembelajar dewasa yang ingin mengajar anak.',
-  'Asatidz dan ustadzah yang ingin meningkatkan kapasitas mengajar anak-anak.',
-  'Pengelola lembaga yang sedang menyiapkan kader guru Al-Qur\'an internal.',
+  'Asatidz dan ustadzah yang ingin memperkuat kemampuan mengajar anak.',
+  'Pengelola lembaga yang sedang menyiapkan guru Al-Qur\'an internal.',
 ];
 
-const pillars = [
-  {
-    icon: AudioLines,
-    title: 'Tahsin, tashih, dan tahfizh',
-    body: 'Menguatkan bacaan, ketelitian, dan kedekatan peserta dengan Al-Qur\'an sebelum membimbing anak.',
-  },
-  {
-    icon: Compass,
-    title: 'Ilmu diniyah dan adab',
-    body: 'Membekali calon guru dengan fondasi keislaman, adab penuntut ilmu, dan sikap amanah sebagai pendidik.',
-  },
-  {
-    icon: Sprout,
-    title: 'Pedagogi PAUD dan SD',
-    body: 'Mempelajari karakter usia dini dan sekolah dasar agar pengajaran lebih lembut, jelas, dan bertahap.',
-  },
-  {
-    icon: Presentation,
-    title: 'Praktik mengajar dan supervisi',
-    body: 'Peserta diarahkan menyusun aktivitas, berlatih mengajar, menerima masukan, dan memperbaiki cara membimbing.',
-  },
-];
-
-const learningPath = [
-  {
-    icon: Compass,
-    phase: 'Orientasi dan tashih',
-    body: 'Menata niat, adab belajar, memetakan kualitas bacaan, serta menyusun kebiasaan murajaah yang realistis.',
-  },
-  {
-    icon: Headphones,
-    phase: 'Talaqqi dan penguatan',
-    body: 'Mengikuti pembinaan bacaan, tahsin, tashih, tahfizh, serta penguatan ilmu diniyah secara bertahap.',
-  },
-  {
-    icon: BookOpenCheck,
-    phase: 'Pedagogi anak',
-    body: 'Memahami karakter PAUD dan SD, menyusun aktivitas sesuai usia, serta menjaga suasana belajar yang hangat dan tertib.',
-  },
-  {
-    icon: Presentation,
-    phase: 'Praktik mengajar',
-    body: 'Melatih pembukaan, penyampaian, koreksi bacaan, evaluasi sederhana, dan komunikasi dengan orang tua atau lembaga.',
-  },
-  {
-    icon: ClipboardCheck,
-    phase: 'Supervisi dan portofolio',
-    body: 'Menerima masukan, memperbaiki alur kelas, dan merapikan bukti kesiapan mengajar sebagai pijakan tindak lanjut.',
-  },
-];
-
-const outcomes = [
-  'Memiliki bacaan yang lebih terjaga dan siap terus dibina.',
-  'Mampu menyusun pembelajaran Al-Qur\'an yang sesuai karakter anak PAUD dan SD.',
-  'Memahami adab guru, komunikasi kelas, dan cara membangun suasana belajar yang aman.',
-  'Siap mengajar dengan rencana, evaluasi, dan sikap profesional yang Islami.',
-];
-
-const teachers = [
-  ['Ustadz Rendi Rustandi', 'Pembina dan Pengajar'],
-  ['Ustadz Lanlan Tuhfatul Lanfas, Lc., M.A.', 'Pengajar'],
-  ['Dr. H. Azis Lukman Praja, M.Si.', 'Pengajar'],
-  ['Yahya Nursidik, S.Pd, M.T.', 'Pengajar'],
-];
+const weekKind = (week: number) => (week === assessmentWeek ? 'assessment' : practiceWeeks.includes(week) ? 'practice' : 'live');
+const weekKinds = {
+  live: { icon: Video, name: 'Sesi langsung', note: '8 sesi, masing-masing 90 menit' },
+  practice: { icon: PencilLine, name: 'Praktik mandiri', note: '3 pekan untuk mencoba dan merefleksikan' },
+  assessment: { icon: ClipboardCheck, name: 'Asesmen akhir', note: '1 pekan untuk menilai hasil karya' },
+};
+const subjectIcons = [HeartHandshake, PencilLine, Compass, Presentation];
+const trackIcons = { quran: AudioLines, teaching: Presentation, faith: BookOpenCheck };
 ---
 
 <BaseLayout
   title="Program Kaderisasi Guru Al-Qur'an (PKGQ) PAUD dan SD - Yayasan Pendidikan Ihsanul Adab"
-  description="PKGQ PAUD dan SD menyiapkan calon guru Al-Qur'an untuk anak usia dini dan sekolah dasar melalui pembinaan tahsin, adab, ilmu diniyah, pedagogi, dan praktik mengajar."
+  description="Program penguatan guru Al-Qur'an PAUD dan SD. Satu program tiga bulan dengan empat materi: memahami anak, merancang pembelajaran, mendampingi anak, dan praktik mengajar."
+  page="/program/kaderisasi-guru-quran-paud-sd/"
+  contact={programContactUrl('pkgq')}
 >
   <div class="hm-pkgq">
-  <a class="skip-link hm-pkgq-skip" href="#konten">Lewati ke konten utama</a>
-
-  <header class="site-header hm-pkgq-header">
-    <div class="topbar">
-      <div class="topbar-inner">
-        <span>Kaderisasi guru Al-Qur'an untuk PAUD dan SD</span>
-        <a href={consultationUrl}>
-          Konsultasi program
-          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-
-    <div class="nav-shell">
-      <a class="brand" href="/" aria-label="Yayasan Pendidikan Ihsanul Adab">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="58" height="58" />
-        <span>
-          <strong>PKGQ</strong>
-          <small>Guru Al-Qur'an PAUD & SD</small>
-        </span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Navigasi PKGQ PAUD dan SD">
-        <a href="/">Beranda</a>
-        <details class="nav-dropdown">
-          <summary aria-label="Buka daftar program">Program</summary>
-          <div class="nav-program-panel">
-            {programMenuItems.map((item) => (
-              <a
-                href={item.href}
-                aria-current={item.href === '/program/kaderisasi-guru-quran-paud-sd/' ? 'page' : undefined}
-              >
-                <span>{item.label}</span>
-                <small>{item.note}</small>
-              </a>
-            ))}
-          </div>
-        </details>
-        <a href="#tentang-pkgq" data-section-link="tentang-pkgq">Tentang</a>
-        <a href="#kurikulum" data-section-link="kurikulum">Kurikulum</a>
-        <a href="#alur" data-section-link="alur">Alur</a>
-        <a href="#tim-pengajar" data-section-link="tim-pengajar">Pengajar</a>
-      </nav>
-
-      <a class="nav-cta" href={lmsUrl}>
-        Akses LMS
-        <ExternalLink size={15} strokeWidth={1.8} aria-hidden="true" />
-      </a>
-
-      <details class="mobile-menu">
-        <summary aria-label="Buka menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </summary>
-        <div class="mobile-panel">
-          <a href="/">Beranda</a>
-          <a href="/tentang-kami/">Tentang Kami</a>
-          <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-          <div class="mobile-program-group">
-            <strong>Program</strong>
-            {programMenuItems.map((item) => (
-              <a href={item.href}>
-                <span>{item.label}</span>
-                <small>{item.note}</small>
-              </a>
-            ))}
-          </div>
-          <a href="#tentang-pkgq">Tentang PKGQ</a>
-          <a href="#kurikulum">Kurikulum</a>
-          <a href="#alur">Alur</a>
-          <a href="#tim-pengajar">Tim Pengajar</a>
-          <a class="button primary" href={consultationUrl}>
-            Konsultasi program
-            <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
-          </a>
-        </div>
-      </details>
-    </div>
-    <div class="page-progress" aria-hidden="true"><span></span></div>
-  </header>
-
-  <main id="konten">
-    <section class="pkgq-hero" aria-labelledby="pkgq-title">
-      <img
-        src="/images/pkgq-online-talaqqi-faceless-hero.png"
-        alt="Guru ikhwan tampak dari belakang mengikuti talaqqi daring melalui audio dan materi pembelajaran tanpa tampilan wajah"
-        width="1674"
-        height="936"
-        fetchpriority="high"
-      />
-      <div class="pkgq-hero-shade" aria-hidden="true"></div>
+    <main id="konten">
+    <section class="pkgq-hero scene-hero scene-hero--pkgq" aria-labelledby="pkgq-title">
+      <HeroScene name="pkgq" label="Gelombang suara menghubungkan jendela guru dan jendela murid di atas mushaf yang terbuka" />
       <div class="pkgq-hero-content">
-        <p class="eyebrow">Program kaderisasi dua tahun</p>
-        <h1 id="pkgq-title">Kaderisasi Guru Al-Qur'an PAUD &amp; SD</h1>
+        <p class="eyebrow">Program penguatan guru selama 3 bulan</p>
+        <h1 id="pkgq-title">Kaderisasi Guru <span class="ia-nowrap">Al-Qur'an</span> PAUD &amp; SD</h1>
         <p>
-          PKGQ membina calon guru Al-Qur'an PAUD dan SD melalui talaqqi, penguatan
-          diniyah, pedagogi anak, praktik mengajar, dan supervisi agar proses belajar
-          lebih lembut, tertib, dan dapat dipertanggungjawabkan.
+          Dalam satu periode, Anda belajar memahami anak, merancang pembelajaran,
+          mendampingi yang kesulitan, dan mempraktikkan cara mengajar yang baik.
         </p>
         <div class="hero-signals" aria-label="Ringkasan program">
-          <span><CalendarRange size={16} strokeWidth={1.8} aria-hidden="true" />2 tahun</span>
-          <span><Sprout size={16} strokeWidth={1.8} aria-hidden="true" />PAUD & SD</span>
-          <span><Video size={16} strokeWidth={1.8} aria-hidden="true" />Daring</span>
+          <span><CalendarRange size={16} stroke-width={1.8} aria-hidden="true" />3 bulan</span>
+          <span><Award size={16} stroke-width={1.8} aria-hidden="true" />Beasiswa</span>
+          <span><Video size={16} stroke-width={1.8} aria-hidden="true" />Daring</span>
         </div>
         <div class="hero-actions">
           <a class="button primary" href={consultationUrl}>
             Konsultasi program
-            <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+            <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
           </a>
-          <a class="button secondary" href="#alur">
-            Lihat alur kaderisasi
-            <ArrowDown size={18} strokeWidth={1.8} aria-hidden="true" />
+          <a class="button secondary" href="#kurikulum">
+            Lihat empat materi
+            <ArrowDown size={18} stroke-width={1.8} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -302,212 +80,133 @@ const teachers = [
     <section class="section pkgq-intro" id="tentang-pkgq">
       <div>
         <p class="eyebrow">Tentang PKGQ</p>
-        <h2>Guru Al-Qur'an anak perlu dibina sebelum diminta membina.</h2>
+        <h2>Tiga bulan untuk menguatkan cara Anda mengajar.</h2>
       </div>
       <div class="stack">
         <p>
-          Mengajar Al-Qur'an kepada anak PAUD dan SD bukan hanya soal menyampaikan bacaan.
-          Guru perlu memahami adab, tahapan belajar anak, cara menjaga motivasi, dan cara
-          membangun rutinitas yang membuat anak dekat dengan kalamullah.
+          Mengajar Al-Qur'an kepada anak bukan hanya soal menyampaikan bacaan. Guru perlu
+          memahami anak, merancang pembelajaran, mendampingi yang kesulitan, dan terus
+          memperbaiki cara mengajarnya.
         </p>
         <p>
-          PKGQ dirancang sebagai program pembinaan bertahap untuk calon pendidik yang ingin
-          mengajar dengan lebih siap: bacaan dibina, ilmu diperkuat, metode dipelajari, dan
-          praktik mengajar diarahkan.
+          PKGQ menguatkan semua kemampuan itu dalam satu periode selama 12 pekan. Setiap
+          materi menghasilkan karya yang dapat langsung Anda pakai saat mengajar.
         </p>
         <div class="pkgq-intro-note">
-          <Mic size={26} strokeWidth={1.55} aria-hidden="true" />
-          <p>Talaqqi menjaga proses koreksi tetap langsung, sedangkan pedagogi membantu peserta menyampaikan bacaan sesuai kesiapan anak.</p>
+          <Award size={26} stroke-width={1.55} aria-hidden="true" />
+          <p>Peserta belajar dengan beasiswa. Tanyakan kepada admin jadwal pembukaan yang sedang berjalan.</p>
         </div>
       </div>
     </section>
 
-    <section class="section pkgq-needs" aria-labelledby="pkgq-needs-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">Kebutuhan yang dijawab</p>
-        <h2 id="pkgq-needs-title">Bacaan yang terjaga. Metode yang memahami anak.</h2>
+    <section class="section pkgq-subjects" id="kurikulum" data-fold-open>
+      <div class="section-heading">
+        <p class="eyebrow">Empat materi</p>
+        <h2>Semua dipelajari dalam satu periode.</h2>
       </div>
-      <div class="pkgq-need-grid">
-        {needs.map((need, index) => (
-          <article>
-            <div>
-              <Target size={21} strokeWidth={1.6} aria-hidden="true" />
-              <span>{String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <p>{need}</p>
-          </article>
-        ))}
+      <ol class="pkgq-subject-list">
+        {subjects.map((subject, index) => {
+          const Icon = subjectIcons[index];
+          return (
+            <li>
+              <article class="pkgq-subject">
+                <div class="pkgq-subject-name">
+                  <Icon size={27} stroke-width={1.55} aria-hidden="true" />
+                  <p>Materi {index + 1}</p>
+                </div>
+                <div class="pkgq-subject-body">
+                  <h3>{subject.title}</h3>
+                  <p>{subject.promise}</p>
+                  <p class="pkgq-subject-result"><strong>Hasil karya:</strong> {subject.result}</p>
+                </div>
+                <ul aria-label="Pokok bahasan">{subject.points.map((point) => <li>{point}</li>)}</ul>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="pkgq-certificate-note">Peserta yang lulus menerima satu sertifikat. Ini sertifikat pelatihan internal yayasan, bukan sertifikasi pendidik dari negara.</p>
+    </section>
+
+    <section class="section pkgq-structure" id="alur">
+      <div>
+        <p class="eyebrow">Cara belajar</p>
+        <h2>Dua belas pekan dengan ritme yang jelas.</h2>
+        <p>Belajar melalui sesi langsung, PDF, rekaman, tugas, dan LMS. Kelulusan dinilai dari bukti kemampuan, bukan sekadar kehadiran.</p>
+      </div>
+      <div>
+        <ol class="pkgq-weeks" aria-label="Pola 12 pekan">
+          {Array.from({ length: 12 }, (_, index) => {
+            const kind = weekKinds[weekKind(index + 1)];
+            const Icon = kind.icon;
+            return <li data-kind={weekKind(index + 1)}><Icon size={20} stroke-width={1.7} aria-hidden="true" /><span aria-hidden="true">{index + 1}</span><span class="ia-hidden">Pekan {index + 1}: {kind.name}</span></li>;
+          })}
+        </ol>
+        <dl class="pkgq-legend">
+          {Object.entries(weekKinds).map(([key, { name, note }]) => <div data-kind={key}><dt>{name}</dt><dd>{note}</dd></div>)}
+        </dl>
+        <p class="pkgq-structure-note">Hitungan ini untuk materi keguruan. Pembinaan Al-Qur'an dan keislaman dijadwalkan tersendiri.</p>
       </div>
     </section>
 
-    <section class="section pkgq-audience">
+    <section class="section pkgq-tracks" id="tim-pengajar">
+      <div class="section-heading">
+        <p class="eyebrow">Tiga jalur pembinaan</p>
+        <h2>Bacaan, keislaman, dan cara mengajar tumbuh bersama.</h2>
+      </div>
+      <div class="pkgq-track-grid">
+        {tracks.map((track) => {
+          const Icon = trackIcons[track.id];
+          return (
+            <article>
+              <Icon size={27} stroke-width={1.55} aria-hidden="true" />
+              <h3>{track.title}</h3>
+              <p>{track.body}</p>
+              <ul aria-label="Pengampu">{track.teachers.map((teacher) => <li>{teacher}</li>)}</ul>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="section pkgq-audience" id="untuk-siapa">
       <div>
         <p class="eyebrow">Untuk siapa?</p>
-        <h2>Untuk calon guru Al-Qur'an anak.</h2>
+        <h2>Untuk guru dan calon guru Al-Qur'an anak.</h2>
+        <p>Peserta baru mengikuti orientasi dan asesmen awal sebelum mulai belajar.</p>
       </div>
       <ul class="check-list">
         {audiences.map((audience) => (
           <li>
-            <CircleCheck size={21} strokeWidth={1.7} aria-hidden="true" />
+            <CircleCheck size={21} stroke-width={1.7} aria-hidden="true" />
             <span>{audience}</span>
           </li>
         ))}
       </ul>
     </section>
 
-    <section class="section pkgq-features" id="kurikulum">
-      <div class="section-heading">
-        <p class="eyebrow">Pilar kurikulum</p>
-        <h2>Empat bekal utama untuk calon guru Al-Qur'an PAUD dan SD.</h2>
-      </div>
-      <div class="pkgq-feature-grid">
-        {pillars.map(({ icon: Icon, title, body }, index) => (
-          <article>
-            <div>
-              <Icon size={27} strokeWidth={1.55} aria-hidden="true" />
-              <span>{String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="section pkgq-structure" id="alur">
-      <div>
-        <p class="eyebrow">Alur pembinaan</p>
-        <h2>Lima tahap menuju kesiapan mengajar.</h2>
-      </div>
-      <ol class="pkgq-path-list" aria-label="Alur kaderisasi guru Al-Qur'an">
-        {learningPath.map(({ icon: Icon, ...item }, index) => (
-          <li style={'--path-order: ' + index}>
-            <div>
-              <div class="pkgq-path-marker">
-                <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-                <span>{String(index + 1).padStart(2, '0')}</span>
-              </div>
-              <h3>{item.phase}</h3>
-              <p>{item.body}</p>
-            </div>
-            {index < learningPath.length - 1 && <ArrowRight class="pkgq-path-arrow" size={22} strokeWidth={1.6} aria-hidden="true" />}
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="section pkgq-outcomes">
-      <div class="section-heading compact">
-        <p class="eyebrow">Kompetensi yang diikhtiarkan</p>
-        <h2>Bekal untuk menunaikan amanah mengajar.</h2>
-      </div>
-      <div class="pkgq-outcome-grid">
-        {outcomes.map((outcome) => (
-          <span>
-            <ShieldCheck size={21} strokeWidth={1.7} aria-hidden="true" />
-            <span>{outcome}</span>
-          </span>
-        ))}
-      </div>
-    </section>
-
-    <section class="section pkgq-teachers" id="tim-pengajar">
-      <div class="section-heading">
-        <p class="eyebrow">Tim Pengajar</p>
-        <h2>Pengajar yang membersamai proses Anda.</h2>
-      </div>
-      <div class="team-grid">
-        {teachers.map(([name, role]) => (
-          <article class="team-card">
-            <div aria-hidden="true">
-              <UserRoundCheck size={28} strokeWidth={1.5} />
-            </div>
-            <h3>{name}</h3>
-            <p>{role}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
     <ProgramGuide id="pkgq" />
     <section class="cta pkgq-cta" id="kontak">
       <div>
         <p class="eyebrow">Ingin menyiapkan diri menjadi guru Al-Qur'an anak?</p>
-        <h2>Konsultasikan rencana belajar Anda sebelum memilih program.</h2>
+        <h2>Ceritakan pengalaman Anda, kami bantu menyiapkan langkahnya.</h2>
         <p>
-          Tim Ihsanul Adab siap membantu menjelaskan alur PKGQ, kesiapan peserta,
-          format pembelajaran, dan informasi pembukaan angkatan berikutnya.
+          Tim Ihsanul Adab membantu menjelaskan jadwal pembukaan, asesmen awal, beban
+          belajar, dan ketentuan beasiswanya.
         </p>
       </div>
       <div class="cta-actions">
         <a class="button primary" href={consultationUrl}>
           Konsultasi program
-          <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+          <ArrowRight size={18} stroke-width={1.8} aria-hidden="true" />
         </a>
-        <a class="button secondary" href={whatsappUrl}>
-          WhatsApp admin
-          <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+        <a class="button secondary" href="/program/">
+          Lihat program lain
+          <ArrowRight size={17} aria-hidden="true" />
         </a>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="footer-statement">
-      <div>
-        <p class="eyebrow">PKGQ PAUD & SD</p>
-        <h2>Menjaga bacaan. Memahami anak. Menunaikan amanah dengan adab.</h2>
-      </div>
-      <BookOpenCheck size={44} strokeWidth={1.3} aria-hidden="true" />
-    </div>
-    <div class="footer-meta">
-      <a class="footer-brand" href="/">
-        <img src="/images/logo-ihsanul-adab.png" alt="" width="44" height="44" />
-        <div>
-          <p>Yayasan Pendidikan Ihsanul Adab</p>
-          <span>Mendidik dengan adab. Menumbuhkan dengan ilmu.</span>
-        </div>
-      </a>
-      <nav aria-label="Navigasi footer PKGQ">
-        {navItems.map(([label, href]) => <a href={href}>{label}</a>)}
-      </nav>
-      <div>
-        <a href={lmsUrl}>Akses LMS</a>
-        <span>&copy; 2026 Ihsanul Adab</span>
-      </div>
-    </div>
-  </footer>
-
-  <nav class="hm-mobile-bottom-nav hm-pkgq-bottom-nav" aria-label="Navigasi bawah PKGQ">
-    <a href="/">
-      <House size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Beranda</span>
-    </a>
-    <a href="#kurikulum" data-section-link="kurikulum">
-      <BookOpenCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Pilar</span>
-    </a>
-    <a href="#alur" data-section-link="alur">
-      <Waypoints size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Alur</span>
-    </a>
-    <a href={whatsappUrl}>
-      <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-      <span>Tanya</span>
-    </a>
-    <details>
-      <summary>
-        <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
-        <span>Menu</span>
-      </summary>
-      <div>
-        <a href="/tentang-kami/">Tentang Kami</a>
-        <a href="/karir-pengabdian/">Karir & Pengabdian</a>
-        <a href="/#program">Semua Program</a>
-        <a href={lmsUrl}>Akses LMS</a>
-      </div>
-    </details>
-  </nav>
 
   <script>
     const pkgqRevealTargets = document.querySelectorAll(
@@ -533,59 +232,6 @@ const teachers = [
 
       pkgqRevealTargets.forEach((item) => pkgqObserver.observe(item));
     }
-
-    const pkgqHeader = document.querySelector('.hm-pkgq-header');
-    const pkgqProgress = document.querySelector('.hm-pkgq .page-progress span');
-    const pkgqSectionLinks = [...document.querySelectorAll('.hm-pkgq [data-section-link]')];
-    const pkgqSections = pkgqSectionLinks
-      .map((link) => document.getElementById(link.getAttribute('data-section-link') || ''))
-      .filter((section, index, collection) => section && collection.indexOf(section) === index);
-    const pkgqDetails = [...document.querySelectorAll('.hm-pkgq .nav-dropdown, .hm-pkgq .hm-pkgq-bottom-nav details')];
-
-    const syncPkgqNavigation = () => {
-      const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollRange > 0 ? Math.min(window.scrollY / scrollRange, 1) : 0;
-      pkgqProgress?.style.setProperty('transform', `scaleX(${progress})`);
-      pkgqHeader?.classList.toggle('is-scrolled', window.scrollY > 16);
-
-      const marker = Math.max(
-        (pkgqHeader?.getBoundingClientRect().height || 0) + 32,
-        window.innerHeight * 0.4,
-      );
-      let activeId = '';
-      pkgqSections.forEach((section) => {
-        if (section.getBoundingClientRect().top <= marker) activeId = section.id;
-      });
-
-      pkgqSectionLinks.forEach((link) => {
-        const isActive = link.getAttribute('data-section-link') === activeId;
-        link.classList.toggle('is-active', isActive);
-        if (isActive) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    };
-
-    pkgqDetails.forEach((detail) => {
-      detail.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => detail.removeAttribute('open'));
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      pkgqDetails.forEach((detail) => {
-        if (!detail.contains(event.target)) detail.removeAttribute('open');
-      });
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      pkgqDetails.forEach((detail) => detail.removeAttribute('open'));
-    });
-
-    window.addEventListener('scroll', syncPkgqNavigation, { passive: true });
-    window.addEventListener('resize', syncPkgqNavigation);
-    document.fonts?.ready.then(syncPkgqNavigation);
-    syncPkgqNavigation();
   </script>
   </div>
 </BaseLayout>

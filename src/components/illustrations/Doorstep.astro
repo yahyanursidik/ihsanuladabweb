@@ -1,0 +1,33 @@
+---
+import Sandals from './Sandals.astro';
+interface Props { label: string }
+const { label } = Astro.props;
+---
+
+<svg class="scene" viewBox="0 0 600 520" role="img" aria-label={label}>
+  <rect width="600" height="520" fill="var(--art-green)" />
+  <g stroke="var(--art-hill-far)" stroke-width="2"><path d="M0 70h176M424 70h176M0 140h176M424 140h176M0 210h176M424 210h176M0 280h176M424 280h176M0 350h176M424 350h176" /></g>
+  <path d="M0 392h600v128H0z" fill="var(--art-stone)" /><path d="M0 392h600v12H0z" fill="var(--art-stone-deep)" />
+  <path d="M224 392h152l92 128H132z" fill="var(--art-glow)" opacity=".75" />
+  <path d="M176 36h248v356H176z" fill="var(--art-wood-deep)" /><path d="M192 96h216v296H192z" fill="var(--art-glow)" />
+  <path d="M192 50h216v34H192z" fill="var(--art-glow)" /><g stroke="var(--art-wood-deep)" stroke-width="4"><path d="M219 50v34M246 50v34M273 50v34M300 50v34M327 50v34M354 50v34M381 50v34M192 67h216" /></g>
+  {/* hallway beyond the door */}
+  <path d="M248 392V190h104v202z" fill="var(--art-wall-warm)" /><path d="M248 392l-14 0 14-30h104l14 30z" fill="var(--art-floor)" />
+  <path d="M276 208h48v40h-48z" fill="var(--art-wood)" /><path d="M281 213h38v30h-38z" fill="var(--art-paper)" /><path d="M300 219c7 5 9 9 9 17h-18c0-8 2-12 9-17z" fill="var(--art-green)" />
+  <path d="M272 318h56v7h-56z" fill="var(--art-wood-deep)" /><path d="M278 325v37M322 325v37" stroke="var(--art-wood-deep)" stroke-width="5" /><path d="M282 311h26v7h-26zM285 304h26v7h-26z" fill="var(--art-berry)" /><path d="M285 304h26v7h-26z" fill="var(--art-gold)" />
+  {/* open leaves */}
+  <path d="M192 96l52 26v250l-52 20z" fill="var(--art-wood)" /><path d="M408 96l-52 26v250l52 20z" fill="var(--art-wood)" />
+  <g fill="var(--art-wood-deep)" opacity=".4"><path d="M201 118l34 16v92l-34-6zM201 244l34 3v104l-34 12zM399 118l-34 16v92l34-6zM399 244l-34 3v104l34 12z" /></g>
+  <circle cx="238" cy="244" r="5" fill="var(--art-gold)" /><circle cx="362" cy="244" r="5" fill="var(--art-gold)" />
+  {/* lantern */}
+  <path d="M112 0v84" stroke="var(--art-line)" stroke-width="3" /><path d="M88 104l24-22 24 22v46l-10 12H98l-10-12z" fill="var(--art-gold)" /><path d="M96 110h32v36H96z" fill="var(--art-glow)" /><path d="M112 110v36M96 128h32" stroke="var(--art-wood-deep)" stroke-width="3" />
+  {/* plants */}
+  <path d="M66 420l8-62h64l8 62z" fill="var(--art-roof)" /><path d="M106 358c-4-60-40-78-62-82 2 42 26 74 62 82zm0 0c-2-76 22-104 42-116 10 50-6 96-42 116zm0 0c-14-54-14-92-2-128 14 42 16 88 2 128z" fill="var(--art-leaf)" />
+  <path d="M470 420l7-50h54l7 50z" fill="var(--art-paper)" /><path d="M504 370c-3-46-30-60-48-64 2 34 20 58 48 64zm0 0c0-50 18-72 40-82 6 40-8 70-40 82zm0 0c-10-40-10-68 0-96 10 32 10 66 0 96z" fill="var(--art-leaf)" />
+  {/* mat and sandals */}
+  <path d="M206 416h188l22 34H184z" fill="var(--art-berry)" /><path d="M214 421h172l14 24H200z" fill="none" stroke="var(--art-wall-blush)" stroke-width="2" />
+  <Sandals x={176} y={458} scale={1.45} sole="var(--art-wood-deep)" strap="var(--art-gold)" />
+  <Sandals x={250} y={462} scale={1.25} sole="var(--art-berry)" strap="var(--art-paper)" />
+  <Sandals x={318} y={468} scale={0.95} sole="var(--art-green)" strap="var(--art-gold)" />
+  <Sandals x={374} y={472} scale={0.75} sole="var(--art-roof)" strap="var(--art-paper)" />
+</svg>
